@@ -96,7 +96,7 @@ Never publish the working tree: `backup/`, `docs/`, `README.md`, `CLAUDE.md`,
 
 | Header | Value | Why |
 |---|---|---|
-| `Content-Security-Policy` | `frame-ancestors 'none'` | `frame-ancestors` is **ignored** in a `<meta>` CSP, so the per-page meta policies cannot deliver it. Without it the homepage — the glass that takes a press-and-drag, the contact CTAs — can be framed and overlaid. Header-level only; keep the meta CSP as defense in depth. |
+| `Content-Security-Policy` | `frame-ancestors 'none'` | `frame-ancestors` is **ignored** in a `<meta>` CSP, so the per-page meta policies cannot deliver it. Without it the pages — Both looked flat's glass that takes a press-and-drag, the contact pages' ways to send — can be framed and overlaid. Header-level only; keep the meta CSP as defense in depth. |
 | `X-Content-Type-Options` | `nosniff` | The site serves JS with SRI; MIME sniffing must not be able to reinterpret a response. |
 | `Referrer-Policy` | `no-referrer` | The site makes zero external requests by design; referrers must not leak on outbound clicks either. |
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` | Nothing on the site uses these. Say so at the origin. |
@@ -3178,6 +3178,105 @@ exist, or named as a directory. As the build's, it named the working directory, 
 passes for a build. An empty path now prints the usage; a report that cannot be written there says so; neither asks the origin anything. Four cases are
 added to the test, which fail on the probe as it was; its site has an `index.html` at its root, as the repository does; 10 mutations are caught and the
 control passes. A report in a folder this user may not write is not checked. The verification identity alone moved, and one CY-ART-001 receipt is appended.
+
+## 5au. What read as accidental: a first visit that moved, a word alone, a film run back to its start, a glass that took a hand it could not answer — 2026-11-28
+
+Build `4B2E2CEA6373C706` (`#reading_ink_4B2E2CEA6373C706`, `#film_settle_4B2E2CEA6373C706`). It follows the live `A5959C81CF4FA717`.
+
+**The direction** (pasted, 2026-11-28): the site must feel authored, nothing accidental, buggy or unfinished; keep the film, its restraint
+and its minimalism; no generic SaaS UI, no marketing copy, no new dependency; no console errors or warnings, false affordances, layout
+shifts or dead code. Two of its optional asks were not taken. Narrative markers (timestamps, versions, transmission marks) would bring
+back the document register retired on 2026-10-21, and *intentional ambiguity* cannot reach the claims, which ship with their conditions.
+A loading state and an ending were already there: the film's first frame until it plays, its last with Replay.
+
+**How it was looked at.** First a sweep of the live build in Chrome 158: 25 addresses (the 404 at a depth among them) at 13 windows from
+2560 × 1440 to 320 × 256. It recorded every console level, DevTools issues, exceptions, failed requests, CSP violations, layout shifts
+with their sources, sideways overflow, clipped and overlapping text, pointers on what is not a control, controls a pointer cannot
+reach, and buttons with no listener. Then four reviews (the film, Both looked flat, the rooms, the production surface). A second agent
+verified each review against the live build and the candidate, and a completeness critic followed. The agents ran on Sonnet 5.5, at the
+owner's direction of the same day. The live build was clean on these counts:
+- no exception, CSP violation, unhandled rejection or request leaving the origin;
+- no sideways scroll, control a pointer cannot reach, or pointer on what is not a control;
+- no randomness or time in served code, and nothing fetched over http.
+
+**What was wrong, and what changed.**
+- *A first visit to a room moved* (CLS counted whole on cold loads: mobile emulation marks every early shift as input).
+  - The cause: with the identity's type the header takes two rows up to 451 px in English and 439 in Arabic. A first paint lays the
+    page out in the fallback face, which is narrower and kept one row 10 px further. When the face arrived, the links took their
+    second row and the whole page moved 35 px.
+  - On the live build at 9 Mbit/s: 0.15–0.16 at 446 px in English (contact, ADII, the brief, the 404) and 0.31 at 430 px in
+    Arabic. At 1.47 Mbit/s it reached 0.40.
+  - The header now takes those rows by width, the same ones the face gives it. A room's label and the Arabic links have the line
+    their face gives them, where it had grown 3 px and 1 px on arrival.
+  - Cold, at 9 Mbit/s and 360 to 768 px, every room is under 0.07 (the Arabic About at 375 px went from 0.21 to 0.04). The front
+    doors and Both looked flat are at 0.
+  - Preloading the rooms' faces was built and measured, then taken out. It cost 100–120 ms of first paint and bought 0.001.
+    `font-display: optional` ended the shift but drew a first visit's room in Times and Geeza Pro.
+  - `tools/probe-arrival.py` holds it in a new step, `swap`: at 424–460 px the header is as tall with the faces blocked as with them
+    loaded, on both front doors, contact pages and flat pages. It fails on all six on the live build and passes on all six on this one.
+- *A word alone.*
+  - On phones the statement read *Keep control of what / changes.*, and ADII's headline ended on *decision.* at every width from
+    1024 to 2560. The film's note ended on *product.*, and five room headlines ended on one word.
+  - Two no-break spaces fix the statement and ADII's headline. `text-wrap: balance` fixes the note and the rooms' and Both looked
+    flat's headings.
+  - Balance had split CytherCAD's figure (*1 of / 384*). A projected figure is now kept whole, and ADII's room headline breaks after
+    its first sentence, as the front door's does.
+  - Prose in the legal pages keeps its words as written, and some of its lines end on one word.
+- *A film that stalled ran back to its opening.*
+  - Dropping the source let the poster it had, the first frame, stand until the final frame downloaded: about 1 s on a 1.35 Mbit/s
+    link.
+  - The film's own frame now holds until the final one has decoded. On a slow link that frame stands 1.7 to 1.9 s, and the final
+    frame comes 0.5 to 0.9 s later than it did, since the film downloads beside it until then.
+- *A phone turned while the film played* ended on the other orientation's film, cropped, and Replay played that film again (§5ad
+  records that the right composition should stand). An ended film now keeps its frame only when it is this orientation's.
+- *Replay for a film never seen.*
+  - The button read *Replay* after GUARD, a refused play or an anchor, when the film had not played.
+  - It now reads *Play the film* until the film has played on the page, and *Replay* after. This changes the wording that
+    `docs/architecture.md` and §5ad recorded.
+- *The posters drew from the top down.*
+  - They were baseline JPEGs, so on a slow link the frame came in bands behind a hard edge. All four are now progressive, transcoded
+    without loss (pixels equal, `djpeg` to the byte).
+  - At 600 kbit/s the whole composition stood at reduced sharpness by 1.9 to 2.5 s in two runs, where the live build's last band
+    filled at 3.4 to 3.8 s. IMG-027's receipt is amended.
+- *Both looked flat's glass took a hand it could not answer.*
+  - It showed the grab and took a finger's swipe before its plates loaded and in its fallback, the still, where nothing moved.
+  - Its reading read an instrument that was not drawn, and after a lost context showed its last value.
+  - Both the hand and the reading now come only once the glass answers.
+- *The contact pages.*
+  - Over HTTPS every load logged Mixed Content and a DevTools issue, script or none: the form's target was `mailto:`. The target is
+    now the no-script button's own `formaction`, so the pages load silent, and the no-script press works as before. Chrome's *Form is
+    not secure* page still comes first, which no page can change.
+  - The page's own links (the header's *Talk to us*, the footer's *Contact*) reloaded the page and dropped what was written. They now
+    take the visitor to the first question. The script's hash in the policy follows.
+- *Small things.*
+  - A solid way on darkened on hover by 1.16:1 and now lightens to graphite.
+  - The verbatim summaries were 22 px tall and did not say they open. They are 26 px with ↓ and ↑.
+  - Two rules no room matched are deleted.
+  - Comments in served pages that read as drafts (unreviewed legal text, *for the owner to refine*, the cancelled Alinma plan) are
+    trimmed. The facts stay in CLAUDE.md.
+  - `js/film.js`'s last comment promised a fallback the passage took with it. It now says what `no-js` is for.
+
+**Checked, on this build.**
+- `tools/probe-ink.py` (CY-SEM-003): PASS, 5,952 element samples over 24 profiles, worst 4.99:1 (Chrome/158.0.8127.37).
+  `tools/probe-settle.py` (CY-TEMP-001): PASS; the worker holds this build and serves it offline. Both recorded.
+- `tools/probe-arrival.py`: PASS, 235 rows, its new `swap` step among them. That step was first written under the name of the
+  probe's own list of results, which it hid, and crashed on its first record. Running it on both builds before relying on it found
+  that.
+- `tools/probe-flat.py`: PASS. `tools/probe-ios.py`: PASS, 30 rows (iPhone 16 Pro Max, the Simulator's WebKit; not a phone).
+- `tools/probe-return.py`: PASS, 31 rows. With `--from` the live build, the one row §5at describes fails, and only that one: a
+  worker older than 2026-11-06 answered the first load from its cache, and the live one fetches it.
+- `./verify.sh` passes; the contact scripts' hashes in their policies follow the scripts (`tools/test-site.py`).
+- Before this build was recorded, its predecessor (`6671082A39D2EDB7`, the same less the Arabic links' line) was observed and
+  recorded in the working tree only. Its receipts were discarded before admission when `swap` found the 1 px.
+
+**Not changed, the owner's.**
+- Chrome's *preloaded but not used* warning when the front door opens past the film (an anchor, a room's way back, Save-Data), and its
+  first frame downloaded for nothing. The alternative is to keep that frame as the still's poster when the film has not played.
+- On a slow link a room's body text still reflows when its face arrives: ADII at 440–446 px about 0.2 at 1.47 Mbit/s. Fallback faces
+  sized to the identity's (`size-adjust`) would end it; they would have to be measured per platform.
+
+**Not done, and not claimed.** No real phone, no Safari on macOS, no screen reader. The iOS Simulator's WebKit only through
+`tools/probe-ios.py`.
 
 ## 5e. CY-TEMP-002 — the unfamiliar-viewer review (protocol)
 

@@ -11,25 +11,27 @@
 /* the identity kit's Paper and Ink (cyther-studies/cyther-rod/cytherai/identity: #f4f1ea, #16161a), its graphite and slate as the softer inks;
    the accent is ink (the kit keeps amber for what is being checked, red for what was found false); a lifted ground under a field or an
    artifact, and a field's edge */
-:root{color-scheme:light;--ground:#f4f1ea;--ink:#16161a;--dim:#6b675f;--soft:#4a4741;--warm:#16161a;--rule:#16161a24;--hover:#000;--lift:#ebe7dd;--edge:#807a70;--wrong:#b33a26}
+:root{color-scheme:light;--ground:#f4f1ea;--ink:#16161a;--dim:#6b675f;--soft:#4a4741;--warm:#16161a;--rule:#16161a24;--hover:#4a4741;--lift:#ebe7dd;--edge:#807a70;--wrong:#b33a26}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:Public,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--warm);outline-offset:6px}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* the front door's header and lockup, the same links on every page (2026-11-07), kept in view on its own ground; where its links do not fit
    beside the brand they take a second row, and in a window too short to spare it, it scrolls away */
 header{position:sticky;top:0;z-index:5;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;row-gap:10px;padding:10px 5vw;background:var(--ground);border-bottom:1px solid #d4cec2}
 html{scroll-padding-top:80px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){header{position:static}}
+@media(max-width:451px){.side:lang(en){flex-basis:100%}}@media(max-width:439px){.side:lang(ar){flex-basis:100%}:lang(ar) .top{line-height:19px}}   /* where the identity's type takes a second row, the links take it from the first paint: a first visit lays the page out in the
+   fallback face, narrower, which kept one row 10 px further and gave way when the face arrived, the whole page 35 px down; and the
+   Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28) */
 .talk{color:var(--ink);border:1px solid #16161a66;padding:6px 12px}.top[aria-current]{color:var(--ink);border-color:var(--ink)}
 .side{display:flex;align-items:center;gap:24px}
 .wordmark{display:inline-flex;align-items:center}.logo{display:block;height:34px;width:auto}
 .top{font-size:14px;color:var(--soft);border-bottom:1px solid var(--rule);padding-block:3px 4px}.top:hover{color:var(--warm);border-color:var(--warm)}
 main{max-width:calc(1296px + 10vw);padding:48px 5vw 0}   /* from the edge the header, the footer and the front door start at */
-.label{display:block;font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-h1{font-family:News,serif;font-weight:300;font-size:clamp(32px,3.2vw,46px);line-height:1.06;letter-spacing:-.02em;margin:18px 0 0}
+.label{display:block;font-family:Plex,monospace;font-size:12px;line-height:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}:lang(ar) .label{line-height:18px}   /* the height each face gives it: left to the face, it grew 3 px when the Arabic one arrived, and the page under it moved (2026-11-28) */
+h1{font-family:News,serif;font-weight:300;font-size:clamp(32px,3.2vw,46px);line-height:1.06;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance}h1 [data-m]{white-space:nowrap}
 .by{font-size:15px;margin-top:14px}.by a,.by [lang=en]{white-space:nowrap}   /* whose work the evidence is, under its headline; a name or its link kept whole */
-h2{font-family:News,serif;font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0 0 20px}
+h2{font-family:News,serif;font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
 p{font-size:17px;line-height:1.55;color:var(--soft);margin:18px 0 0;max-width:48ch}
 .limit{font-size:14px;color:var(--dim);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
 /* the arrival: what the evidence is, what it shows and its limit, beside the evidence itself; on a phone the evidence
@@ -40,14 +42,14 @@ figure{margin:0}video{display:block;width:100%;aspect-ratio:16/9;background:var(
 figcaption{margin-top:12px;font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 section{margin-top:96px;padding-top:40px;border-top:1px solid var(--rule)}
 /* the artifact as text, verbatim: quiet, opened on request */
-details{margin-top:24px;max-width:46rem}summary{cursor:pointer;display:inline-block;font-size:15px;border-bottom:1px solid var(--edge);padding-bottom:4px}summary:hover{color:var(--warm);border-color:var(--warm)}
+details{margin-top:24px;max-width:46rem}summary{cursor:pointer;display:inline-block;font-size:15px;border-bottom:1px solid var(--edge);padding-block:3px 4px}summary::after{content:" ↓";content:" ↓"/""}details[open]>summary::after{content:" ↑";content:" ↑"/""}summary:hover{color:var(--warm);border-color:var(--warm)}
 details h3{font-family:Public,sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin:32px 0 8px}
 details li,details p{font-size:15px;line-height:1.6;color:var(--soft);max-width:none}details ol,details ul{padding-inline-start:22px}
 pre,code,table{font-family:Plex,monospace;font-size:12.5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);background:var(--lift);border:1px solid var(--rule);padding:12px 14px}
 table{display:block;overflow-x:auto;border-collapse:collapse;color:var(--soft);margin:8px 0}th,td{text-align:start;padding-block:5px;padding-inline:0 16px;border-bottom:1px solid var(--rule)}th{color:var(--dim);font-weight:400}
 /* an evidence room's record beside its arrival (CytherCAD's figures), on the lifted ground; words set as a table (an
    engine's verdicts, a record's facts); a section's own numbered list */
-.record{background:var(--lift);border:1px solid var(--rule);padding:16px 20px 14px}.record .outcome{margin:0 0 6px;max-width:none;font-family:Plex,monospace;font-size:12.5px;color:var(--ink)}.record table{display:table;width:100%;margin:0}.record td{color:var(--ink);text-align:end;white-space:nowrap;padding-inline-end:0}
+.record{background:var(--lift);border:1px solid var(--rule);padding:16px 20px 14px}.record table{display:table;width:100%;margin:0}.record td{color:var(--ink);text-align:end;white-space:nowrap;padding-inline-end:0}
 .words{max-width:46rem;margin-top:24px}.words th{color:var(--ink);vertical-align:top;white-space:nowrap}.words td{font:15px/1.55 Public,sans-serif}
 section>:is(ol,ul){max-width:46rem;padding-inline-start:22px;margin:16px 0 0;color:var(--soft)}section>:is(ol,ul)>li{font-size:15px;line-height:1.6;margin-top:8px}
 .team{list-style:none;margin:0;padding:0;max-width:46rem}.team li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
