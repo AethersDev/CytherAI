@@ -14,7 +14,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offse
 .mono{font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 header{position:absolute;top:0;inset-inline:0;height:92px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:var(--paper);border-bottom:1px solid var(--hairline)}
 .side{display:flex;align-items:center;gap:24px}
-.note{position:absolute;inset-inline-start:5vw;bottom:18px;margin:0;color:var(--dim)}
+.note{position:absolute;inset-inline-start:5vw;bottom:18px;margin:0;color:var(--dim);text-wrap:balance}
 .wordmark{display:inline-flex;align-items:center}.logo{display:block;height:34px;width:auto}
 .top{font-size:14px;color:var(--graphite);border-bottom:1px solid #16161a24;padding-block:3px 4px}.top:hover{color:var(--pen);border-color:var(--pen)}
 /* the film's stage; 100vh first for an engine without svh, which would drop the height and collapse it. --peek: how much of the
@@ -43,10 +43,13 @@ header{position:absolute;top:0;inset-inline:0;height:92px;z-index:3;display:flex
    not fit beside the brand they take a second row. Where the window is too short to spare it, it scrolls away */
 .bar{position:fixed;height:auto;min-height:64px;flex-wrap:wrap;column-gap:24px;row-gap:10px;padding-block:10px}
 .side .talk{color:var(--pen);border:1px solid #16161a66;padding:6px 12px}
+@media(max-width:451px){.side:lang(en){flex-basis:100%}}@media(max-width:439px){.side:lang(ar){flex-basis:100%}:lang(ar) .top{line-height:19px}}   /* where the identity's type takes a second row, the links take it from the first paint: a first visit lays the page out in the
+   fallback face, narrower, which kept one row 10 px further and gave way when the face arrived, the whole page 35 px down; and the
+   Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28) */
 html{scroll-padding-top:72px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){html{scroll-padding-top:0}}   /* what focus or an anchor brings in view stands clear of the bar, in one row or two */
 /* the page on paper: the principle, the three systems, the invitation. Each system is a row, its name, what it is for, then what it
    does, its condition and its route, always on show; narrow, they stack */
-.paper{position:relative;padding:0 5vw;background:var(--paper);color:var(--ink);--ground:var(--paper);--ink:#16161a;--soft:#4a4741;--dim:#6b675f;--warm:#16161a;--rule:#807a70;--hover:#000}
+.paper{position:relative;padding:0 5vw;background:var(--paper);color:var(--ink);--ground:var(--paper);--ink:#16161a;--soft:#4a4741;--dim:#6b675f;--warm:#16161a;--rule:#807a70;--hover:#4a4741}
 .paper>section{max-width:1296px}.paper small{display:block;color:var(--dim)}
 /* its label stands in the strip under the film. Brought to the top it stops 52 px down at every width, behind the shortest header (56 px, one row), so
    none of the film shows, and its label 98 px down, clear of the tallest (94 px, two rows): the rows follow the words, not the width */

@@ -18,21 +18,29 @@ const GUARD = 6000;  // ms the film may take to start before its final frame sta
 const STALL = 2000;  // ms the film may then fall behind real time, in all, while the page is visible, before its final frame stands
                      // in: short pauses count together (on Slow 4G they stretched its 12 s to 21)
 let timer = 0, guard = 0, last = 0, at = 0, behind = 0, started = false, enlisted = false;
+const again = replay.textContent;   // Replay's word once the film has played here; until then the button offers to play it (2026-11-28)
 
 /* the poster is the frame the visitor is about to see: the film's first until it plays (until 2026-11-25 its last, so the
-   film's ending showed for a moment before its opening), its last when it will not play, and then nothing downloads */
+   film's ending showed for a moment before its opening), its last when it will not play, and then nothing downloads. The
+   film's own frame holds until that last one is ready: dropped at once, the poster it had, its first frame, stood between
+   them on a slow link, the film run back to its opening (the review of 2026-11-28) */
 function source(load) {
   const p = portrait.matches;
   v.poster = new URL(load ? (p ? "film/nightfall-portrait-open.jpg" : "film/nightfall-landscape-open.jpg")
                           : (p ? "film/nightfall-portrait.jpg" : "film/nightfall-landscape.jpg"), root).href;
   if (load) v.src = new URL(p ? "film/nightfall-portrait.mp4" : "film/nightfall-landscape.mp4", root).href;
-  else if (v.hasAttribute("src")) { v.removeAttribute("src"); v.load(); }
+  else if (v.hasAttribute("src")) {
+    const drop = () => { if (body.dataset.state === "still") { v.removeAttribute("src"); v.load(); } };
+    const frame = new Image(); frame.src = v.poster;
+    frame.decode().then(drop, drop);   // a frame that cannot be had (an EncodingError) drops the source all the same
+  }
 }
-/* an ended film keeps its last frame; one stopped short of its end gives way to the poster, the same composition */
+/* an ended film keeps its last frame, if it is this orientation's (a phone turned while it played ended on the other's,
+   cropped); one stopped short of its end gives way to the poster, the same composition */
 function still(e) {
   clearInterval(timer); clearTimeout(guard); v.pause();
-  if (!(e && e.type === "ended")) source(false);
-  body.dataset.state = "still"; replay.hidden = false;
+  if (!(e && e.type === "ended" && v.src.includes(portrait.matches ? "-portrait." : "-landscape."))) source(false);
+  body.dataset.state = "still"; replay.hidden = false; replay.textContent = started ? again : replay.dataset.play;
   enlist();
 }
 function tick() {
@@ -73,10 +81,11 @@ function enlist() {
    which restores even the top: Chrome without its back-forward cache replayed the film to a visitor back from the
    contact page): that is not the visitor's moment */
 const how = (performance.getEntriesByType("navigation")[0] || {}).type;
-if (stillMotion) { replay.textContent = replay.dataset.play; still(); }
-else if (location.hash.length > 1 || scrollY > innerHeight / 4 || how === "back_forward") still();
+if (stillMotion || location.hash.length > 1 || scrollY > innerHeight / 4 || how === "back_forward") still();
 else film();
 
-/* last: an engine that throws above keeps .no-js, and its CSS shows the film's last frame */
+/* last: it tells the probes this script ran to its end (tools/probe-settle.py). An engine that throws above keeps it, and the
+   stage its dark ground under the statement: no rule draws on it since the passage retired (2026-11-25), and one that drew the
+   last frame would show the ending first, wherever the script runs after the first paint */
 document.documentElement.classList.remove("no-js");
 })();

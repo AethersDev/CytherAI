@@ -16,7 +16,7 @@
 /* behind the words and the close's, a darkness opaque under them and soft at its edges (a shadow, not a filter: nothing to
    recompute as the page scrolls) */
 :is(.say,.close>div)::before{content:"";position:absolute;inset:-14px -22px;z-index:-1;pointer-events:none;background:#07070a;box-shadow:0 0 28px 22px #07070a}
-.say .big{font-family:News,serif;font-weight:300;font-size:clamp(30px,3.6vw,54px);line-height:1.08;letter-spacing:-.02em;color:var(--ink);text-shadow:0 2px 28px #07070a,0 0 2px #07070a}
+.say .big{font-family:News,serif;font-weight:300;font-size:clamp(30px,3.6vw,54px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;color:var(--ink);text-shadow:0 2px 28px #07070a,0 0 2px #07070a}
 .say p{font-size:17px;line-height:1.55;color:var(--soft);margin:14px 0 0;max-width:48ch;text-shadow:0 1px 14px #07070a,0 0 2px #07070a}
 .say p.big{margin:0}.say .route{margin-top:14px}
 /* the close: the principle, over the sequence's last frame, where the opening's words stood */
@@ -30,17 +30,21 @@
 /* the instrument: in the page's flow, on the ground; the plates blended at the computed reflectance (js/flat.js) */
 #bench{position:relative;z-index:2;background:var(--ground);padding:120px 5vw 96px}
 #bench small{display:block;color:var(--warm)}
-#bench h2{font-family:News,serif;font-weight:300;font-size:clamp(34px,4.4vw,66px);line-height:1.04;letter-spacing:-.02em;margin:16px 0 0}
+#bench h2{font-family:News,serif;font-weight:300;font-size:clamp(34px,4.4vw,66px);line-height:1.04;letter-spacing:-.02em;margin:16px 0 0;text-wrap:balance}
 #bench p{font-size:17px;line-height:1.55;color:var(--soft);max-width:52ch;margin:18px 0 0}#bench .cond{font-size:14px;color:var(--dim)}
 /* centred, and never taller than the window less 140 px: the glass takes a finger's every swipe that starts on it (touch-action,
    since the gesture its words ask for is up and down), so there is always a margin to scroll the page by. On a phone on its
    side it stood 427 px tall in a 390 px window, with 42 px beside it (the review of 2026-11-06). 280 px: a floor at 400% zoom */
 #bench figure{margin:40px auto 0;width:min(100%,1180px,max(280px,(100vh - 140px)*16/9));width:min(100%,1180px,max(280px,(100svh - 140px)*16/9))}
-#press,#bench .fallback{display:block;width:100%;aspect-ratio:16/9;background:var(--lift,#111118);touch-action:none;cursor:grab}
-#press:active{cursor:grabbing}#press:focus-visible{outline:2px solid var(--warm);outline-offset:6px}#bench .fallback{display:none;height:auto}
+#press,#bench .fallback{display:block;width:100%;aspect-ratio:16/9;background:var(--lift,#111118)}
+/* the glass takes a hand only once it answers one: before its plates load, and in its fallback, the still, it showed the grab and kept the
+   finger's swipe, and nothing moved (2026-11-28) */
+.pressable #press{touch-action:none;cursor:grab}.pressable #press:active{cursor:grabbing}#press:focus-visible{outline:2px solid var(--warm);outline-offset:6px}#bench .fallback{display:none;height:auto}
 .no-press #press{display:none}.no-press #bench .fallback{display:block}
 /* the reading stays in view while any of the glass does, over its foot on its own ground; never upper-cased: µm is not MM */
 #bench figcaption{position:sticky;bottom:0;margin-top:4px;padding-block:10px;background:var(--ground);color:var(--soft);font-size:12px;text-transform:none;letter-spacing:.02em}
+body:not(.pressable) #reading,.no-press #reading{visibility:hidden}   /* a reading only of glass that is drawn: before its plates, and under the still
+   that stands in for it, the caption read an instrument that was not there, after a lost context its last reading (2026-11-28) */
 /* the close carries a sentence before its statement and one after it */
 .close p{font-size:17px;line-height:1.55;color:var(--soft);max-width:50ch;margin:0}.close p+h2{margin-top:22px}.close h2+p{margin-top:20px}
 .lost{display:none}.no-press .lost{display:inline}

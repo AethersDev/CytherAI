@@ -33,6 +33,10 @@ layout   At nineteen windows, 320×256 (400% zoom) to 2560×1440: the statement 
          clear of it and of each other, each system's words clear of each other, no sideways scroll; and, opened on the principle, none
          of the film under the header and the principle's label clear of it, however many rows the header's words take.
 targets  Each link or control a pointer takes outside a sentence is at least 24 × 24 CSS px (WCAG 2.2, 2.5.8).
+swap     The header takes its rows from the first paint: at the widths round where its words wrap, it is as tall with the faces
+         blocked (the fallback a cold first paint lays out in) as with them loaded, on both front doors, contact pages and
+         Both looked flat. Until 2026-11-28 the narrower fallback kept one row 10 px further, and the face's arrival moved
+         the whole page 35 px (CLS 0.15 to 0.31 on a cold visit at 430 px in Arabic and 446 in English).
 
 Serves <dist-dir> as probe-settle.py does. Writes <out-dir>/arrival.json; exits 0 on PASS, 1 on FAIL.
 """
@@ -387,12 +391,29 @@ def targets(tab, origin):
             record("targets", not small, page=path, width=spec[0], below_24=small)
 
 
+
+def swap(tab, origin):
+    head = "Math.round(document.querySelector('header').getBoundingClientRect().height)"
+    for path in ("/", "/ar/", "/contact.html", "/ar/contact.html", "/flat/", "/ar/flat.html"):
+        seen = {}
+        for blocked in (False, True):
+            tab.send("Network.setBlockedURLs", urls=["*.woff2"] if blocked else [])
+            fresh(tab, (480, 800, 2, True), origin + path)
+            tab.js("document.fonts.ready.then(() => 1)")
+            for w in range(424, 462, 2):
+                view(tab, (w, 800, 2, True)); time.sleep(0.03)
+                seen.setdefault(w, []).append(tab.js(head))
+        tab.send("Network.setBlockedURLs", urls=[])
+        moved = {w: hs for w, hs in seen.items() if hs[0] != hs[1]}
+        record("swap", not moved, page=path, loaded_vs_fallback_px=moved)
+
+
 httpd = ps.serve(DIST, 0)
 origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, route, read, anchor, bar, nav, ghost, edges, contact, layout, targets):
+    for step in (paint, opening, route, read, anchor, bar, nav, ghost, edges, contact, layout, targets, swap):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)

@@ -89,17 +89,22 @@ run them under jsc, the manifest first. Their public surface is an inventory
 
 `js/film.js` runs once the document is parsed.
 
-1. It removes `no-js`. The statement and its two links need no script: the markup shows them (`.landing.on`) from the first paint, over the film, the `h1` and its links exposed to everyone from the start (until 2026-11-05 they waited for the film's 10.6th second). The film's text alternative is
+1. It removes `no-js` once it has run to its end, which is what the probes read (`tools/probe-settle.py`); no rule draws on it
+   since the passage retired, so an engine that throws keeps the stage's dark ground under the statement. The statement and its two links need no script: the markup shows them (`.landing.on`) from the first paint, over the film, the `h1` and its links exposed to everyone from the start (until 2026-11-05 they waited for the film's 10.6th second). The film's text alternative is
    a `.sr` paragraph before it. The header's mark is the CytherAI logo, one image of
    `assets/logo/cytherai-ink.svg`, on the paper header (`tools/render-mark.py`; `cytherai.svg`, in the sheet's Ink, is the cards'); `tools/test-site.py` holds every header to it and it to the computed mark.
 2. It picks the film and its poster by orientation (`film/nightfall-landscape.mp4` or
    `film/nightfall-portrait.mp4`) and plays it muted. Reduced motion, and a request to save data or a connection the browser calls 2G or estimates under 1 Mbit/s, skip straight to the still state with *Play the film* and download no film (the latter three no worker either: never "3g" by itself, `docs/deploy.md` §5ag, §5ai); a refused play, a media error, or no
-   start within `GUARD` (6 s) does the same with *Replay*.
+   start within `GUARD` (6 s) does the same. The button says *Play the film* until the film has played on the page and *Replay*
+   after (2026-11-28; until then *Replay* for a film that had never played too).
 3. While the film plays, an 80 ms interval adds up how far it has fallen behind real time since it started, while the page is
    visible (a hidden page's time does not count), so short pauses count together; past `STALL` (2 s) the film gives way to the
-   still state at once: it drops its source, so the poster, its final frame, stands, and a late download cannot restart it.
+   still state at once: once its final frame has decoded it drops its source, so the poster, that frame, stands, and a late
+   download cannot restart it. Until then the film's own frame holds: dropped at once, the poster it had, its first frame, stood
+   between them on a slow link (2026-11-28).
    Until it plays, the poster is its first frame (until 2026-11-25 its last, so its ending showed before its opening).
-4. At the end (`ended`) `still()` stops the interval, holds the last frame and shows Replay. The film never restarts on its own.
+4. At the end (`ended`) `still()` stops the interval, holds the last frame if it is this orientation's film (a phone turned
+   while it played ended on the other's, cropped, until 2026-11-28) and shows Replay. The film never restarts on its own.
    It plays on while any of it shows under the header; once none does (`IntersectionObserver`) it is done. A page that opens past
    it (an anchor, a restored scroll) never plays it.
 5. Once the film is still, the service worker registers from the root and is asked to take

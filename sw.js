@@ -3,7 +3,7 @@
  * reads what is published; a file named by its bytes (?v=) from the cache. No install prompts. No app-store energy. Just offline capability.
  */
 
-var CACHE = 'cytherai-substrate-A5959C81CF4FA717';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
+var CACHE = 'cytherai-substrate-4B2E2CEA6373C706';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
 
 /* "/" when the worker is served from the origin root, as docs/deploy.md requires. */
 var SCOPE = new URL('./', self.location).pathname;
@@ -24,8 +24,8 @@ var ASSETS = [
   // the front door: its script, its stylesheet, the final composition it stands on when the film
   // cannot play (offline included), and the fonts it draws
   // its type with (shared with adii/)
-  'js/film.js?v=34588b709edd',
-  'css/film.css?v=45372368e5c2',
+  'js/film.js?v=0c3ad3e6295b',
+  'css/film.css?v=c2c13b0daf68',
   'film/nightfall-landscape.jpg',
   'film/nightfall-portrait.jpg',
   'adii/fonts/newsreader-variable.woff2',
@@ -34,7 +34,7 @@ var ASSETS = [
   'fonts/ibm-plex-sans-arabic-300.woff2',
   'fonts/ibm-plex-sans-arabic-400.woff2',
   // the stylesheet of the rooms: the contact pages, the About pages, the brief and the legal pages above draw with it
-  'css/room.css?v=247383ab29e1',
+  'css/room.css?v=76cb8a39b2d2',
   'manifest.webmanifest',
   // the logo in every header (tools/render-mark.py), named by its bytes like the stylesheets
   'assets/logo/cytherai-ink.svg?v=d84165ce30d6',
