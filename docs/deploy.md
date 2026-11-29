@@ -3205,11 +3205,18 @@ owner's direction of the same day. The live build was clean on these counts:
     page out in the fallback face, which is narrower and kept one row 10 px further. When the face arrived, the links took their
     second row and the whole page moved 35 px.
   - On the live build at 9 Mbit/s: 0.15–0.16 at 446 px in English (contact, ADII, the brief, the 404) and 0.31 at 430 px in
-    Arabic. At 1.47 Mbit/s it reached 0.40.
+    Arabic. At 1.47 Mbit/s it reached 0.40. (A sample of rooms. That 0.40 added two bursts of one load, more than a second
+    apart, where the metric keeps the larger. Every page, by the metric's rule, is measured below: 0.44 at the most.)
   - The header now takes those rows by width, the same ones the face gives it. A room's label and the Arabic links have the line
     their face gives them, where it had grown 3 px and 1 px on arrival.
-  - Cold, at 9 Mbit/s and 360 to 768 px, every room is under 0.07 (the Arabic About at 375 px went from 0.21 to 0.04). The front
-    doors and Both looked flat are at 0.
+  - Cold, at 9 Mbit/s, no page of this build reaches 0.08 at any of ten widths from 360 to 1440 px, where the build before it
+    reached 0.44 (the measurement of 2026-11-29, below). The Arabic About at 375 px went from 0.21 to 0.04.
+  - Until 2026-11-29 that line read *every room is under 0.07* and *the front doors and Both looked flat are at 0*. The first
+    was ten rooms (the contact page, ADII, CytherCAD, About, the brief and the 404; in Arabic the contact page, ADII, About and
+    the privacy policy) at seven widths (360, 375, 390, 430, 440, 446 and 768 px) on the candidate before the last
+    (`6671082A39D2EDB7`). It holds for those rooms and widths on this build too (the largest is 0.0635), and it left out the
+    Arabic CytherCAD room, which is 0.079 at 412 px, a width it left out as well. The second was a run on the first candidate
+    (`18B2DC0F148173D2`), which itself showed the Arabic front door at 0.018 at 360 px, where it still is.
   - Preloading the rooms' faces was built and measured, then taken out. It cost 100–120 ms of first paint and bought 0.001.
     `font-display: optional` ended the shift but drew a first visit's room in Times and Geeza Pro.
   - `tools/probe-arrival.py` holds it in a new step, `swap`: at 424–460 px the header is as tall with the faces blocked as with them
@@ -3245,7 +3252,9 @@ owner's direction of the same day. The live build was clean on these counts:
 - *The contact pages.*
   - Over HTTPS every load logged Mixed Content and a DevTools issue, script or none: the form's target was `mailto:`. The target is
     now the no-script button's own `formaction`, so the pages load silent, and the no-script press works as before. Chrome's *Form is
-    not secure* page still comes first, which no page can change.
+    not secure* page still comes first (*Go back*, *Send anyway*), and Chrome logs the Mixed Content then, at the press. Until
+    2026-11-29 this line said no page can change that, which was not tested: a press was, with the target on the form and on the
+    button.
   - The page's own links (the header's *Talk to us*, the footer's *Contact*) reloaded the page and dropped what was written. They now
     take the visitor to the first question. The script's hash in the policy follows.
 - *Small things.*
@@ -3269,14 +3278,105 @@ owner's direction of the same day. The live build was clean on these counts:
 - Before this build was recorded, its predecessor (`6671082A39D2EDB7`, the same less the Arabic links' line) was observed and
   recorded in the working tree only. Its receipts were discarded before admission when `swap` found the 1 px.
 
-**Not changed, the owner's.**
+**Not changed, the owner's.** (Both are taken up under *Settled on 2026-11-29*, below.)
 - Chrome's *preloaded but not used* warning when the front door opens past the film (an anchor, a room's way back, Save-Data), and its
   first frame downloaded for nothing. The alternative is to keep that frame as the still's poster when the film has not played.
 - On a slow link a room's body text still reflows when its face arrives: ADII at 440–446 px about 0.2 at 1.47 Mbit/s. Fallback faces
   sized to the identity's (`size-adjust`) would end it; they would have to be measured per platform.
 
+**Settled on 2026-11-29**, by a review of the released build that the owner pasted (by its own account it read the repository, and
+neither ran the live check again nor changed a file). It keeps the build as released. Settling these three changes no served
+byte, so the build and its receipts stand.
+- *The front door opened past the film keeps the film's final frame* and offers *Play the film*. The review accepts, for this
+  release, the first frame downloaded for nothing on that route. Chrome's *preloaded but not used* warning is that download
+  reported, and stays with it.
+- *The no-script hand-off stays.* It carries the three answers into a draft, and the address stands on the page. Chrome's page
+  before the hand-off is accepted. The claim is this and no more: over HTTPS the contact pages load with no console message and
+  no DevTools issue, and a press without script goes through Chrome's *Form is not secure* page. Both were observed again on this
+  build that day (Chrome 158; a local server whose certificate a flag accepts): the load in each language at 1440 and 390 px,
+  with script and without, and the press in each language at 1440 px.
+- *The shift a late face still makes stays open*, as a typography follow-up. The review named one case to test again when
+  fallback faces are tried, ADII at 440–446 px on the slow link, and would narrow the figure above to *under 0.07 in every room
+  tested on a cold load at 9 Mbit/s, from 360 to 768 px*. That is true of the ten rooms and seven widths the figure came from,
+  on this build too. It is not the line now, because every page was then measured and one room outside that sample is 0.079.
+  The measurement found the review's case, and larger ones beside it.
+
+**The shift, measured on the released build** (2026-11-29).
+- *How.* All 21 pages at ten widths (360, 375, 390, 412, 430, 440, 446, 768, 1024 and 1440 px), two cold loads each, the worker
+  bypassed and the cache off. Each build is served from this machine and the link is Chrome's emulation: 9 Mbit/s with 85 ms of
+  latency, or 1.47 Mbit/s with 562 ms and the processor slowed four times. A load is read once its faces have loaded and no
+  shift has come for 1.5 s. Its score is its largest burst of shifts, as the metric defines it (shifts under a second apart,
+  five seconds at most), counted whole as above. On this build that is a load's every shift added, to 0.0002. On the build
+  before, on the slow link, it is not: six Arabic pages at 430 px shifted twice, more than a second apart, and adding the two
+  would put 10 of its cells over 0.25 below, where there are 4. A cell is a page at a width, and keeps the larger of its two
+  loads (they agree within 0.003). The build it replaced (`A5959C81CF4FA717`) was measured the same way: 1,680 loads in all.
+  Chrome 158 on macOS, so the faces a first paint falls back to are this system's; another platform's differ.
+- *What the score counts* (web.dev, *Cumulative Layout Shift*; the Layout Instability draft of 8 November 2026): the share of
+  the window that moved, times the farthest any one thing in it travelled, across or down, over the window's longer side. A run
+  of text counts by where its first line starts, once that is 3 px away. So a run that starts on another line counts by its
+  way across the page: a link, or a Latin name in Arabic text, which is marked as a run of its own. 0.1 or less is called good,
+  over 0.25 poor.
+- *What a visitor sees on the slow link* (one load each of ADII at 446 px and the Arabic privacy policy at 768 px, a frame about
+  every 0.35 s): the words drawn in the fallback face, then again in each of the identity's faces as it arrives. The shift came
+  2.6 to 2.7 s in, between a frame in which the running text's face was still loading and the next, in which it had loaded: the
+  sans on ADII, the Arabic on the Arabic privacy policy.
+
+| link | build | cells of 210 at 0.1 or more | over 0.25 | largest |
+|---|---|---|---|---|
+| 9 Mbit/s | before | 20 | 7 | 0.44, the Arabic CytherCAD room at 430 px |
+| 9 Mbit/s | this | 0 | 0 | 0.079, the Arabic CytherCAD room at 412 px |
+| 1.47 Mbit/s | before | 35 | 4 | 0.44, the Arabic CytherCAD room at 430 px |
+| 1.47 Mbit/s | this | 15 | 1 | 0.35, the Arabic privacy policy at 768 px |
+
+- *At 9 Mbit/s* no cell is higher than it was. After 0.079 come 0.0635 (the English About at 360 px) and 0.054 (the Arabic
+  CytherCAD room at 440 and 446 px).
+- *At 1.47 Mbit/s* the fifteen are on five pages. At 1024 and 1440 px no page passes 0.07.
+
+| page, at 1.47 Mbit/s | 360 | 375 | 390 | 412 | 430 | 440 | 446 | 768 |
+|---|---|---|---|---|---|---|---|---|
+| the Arabic privacy policy | 0.093 | 0.133 | 0.183 | 0.103 | 0.152 | 0.214 | 0.058 | 0.347 |
+| the Arabic CytherCAD room | 0.039 | 0.182 | 0.088 | 0.151 | 0.111 | 0.186 | 0.185 | 0.099 |
+| ADII | 0.020 | 0.004 | 0.040 | 0.011 | 0.003 | 0.199 | 0.199 | 0.011 |
+| the Arabic ADII room | 0.013 | 0.013 | 0.017 | 0.012 | 0.005 | 0.006 | 0.117 | 0.004 |
+| the Arabic About | 0.021 | 0.124 | 0.012 | 0.035 | 0.011 | 0.050 | 0.050 | 0.008 |
+
+- *What moves*, each page laid out with its faces blocked and then loaded (at 375, 412, 440, 446 and 768 px). What is under the
+  text moves by a line or two, over much of the window, and the score is that share times how far one run travels to another
+  line:
+  - ADII at 440 and 446 px: the byline takes a third line. Its link *Their roles ↓* starts that line, 284 px across from where
+    it stood, and what is under the byline moves 23 px. It is the review's case, and it was there before this build, which
+    scored 0.32 at 446 px, its header moving too.
+  - The Arabic privacy policy: a paragraph of the first screen takes one more line in the identity's Arabic face (30 px) at
+    each of the five: the summary at 440 px, and at the other four the first paragraph of its section 1, on the contact page.
+    At 768 px that is its seventh line, and in it *Outlook* drops to the next line, 531 px across: 0.59 of the window's 900 px.
+    The score, 0.347, puts the share of the window that moved at about 0.59 too. At 375 and 412 px the line of dates also
+    takes one fewer (22 px).
+  - The Arabic CytherCAD room: the headline takes a fourth line at 375 px. At 440 px its limit and its body keep their height
+    and break their lines at other words, and *Text2CAD* starts a line higher, 334 px across.
+  - The Arabic About at 375 px: its two ways on take two rows (53 to 111 px), the second starting 259 px across.
+  - The Arabic ADII room at 446 px: its body takes one more line (30 px), and *ADII* drops to the next line, 371 px across.
+- *Higher than before*: twelve cells at 1.47 Mbit/s by 0.005 or more, none by more than 0.04, against 55 lower by as much. Nine
+  more are higher by under 0.003. It is not the spread between loads: in each of the twelve both loads of this build stand
+  above both of the build before.
+  - Eleven are the Arabic privacy policy, terms and About. In those cells nothing travels farther than it did; more of the
+    window counts as moved. A run of Arabic text is 6 px taller in the identity's face (18 to 24 px in a 29.6 px line) and starts 3 px
+    higher in its line. Before this build the label grew 3 px at the same moment and moved the page down under it, so a run
+    that nothing else moved ended within 2 px of where it began. With the label pinned the blocks keep their place and such a
+    run ends 3 px higher, which counts. On the privacy policy at 768 px, 27 of the first screen's 28 runs of text start 3 px or
+    more from where they did, where 22 did, and the farthest goes 531 px on both builds: 0.31 to 0.35, the largest of the
+    twelve. On the terms at 1024 px it is 24 of 25, where 15 did.
+  - The twelfth is the English CytherCAD room at 440 px, 0.030 to 0.065. Its headline goes from two lines to three as its face
+    arrives, as before, and balanced since this build it breaks all three anew, where one word used to drop to the third.
+
+**Open, named:** the shift a late face makes on the five pages above, on a slow link. Fallback faces sized to the identity's are the
+remedy on record, to be measured per platform. The same heights do not end it: the Arabic CytherCAD room at 440 px scores 0.19
+with its limit and its body at the heights they had, because *Text2CAD* starts a line higher. Whether fallbacks that keep every
+line's breaks end it is not tested. The cells to test them on are the fifteen, not ADII's two alone.
+
 **Not done, and not claimed.** No real phone, no Safari on macOS, no screen reader. The iOS Simulator's WebKit only through
 `tools/probe-ios.py`.
+
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_4B2E2CEA6373C706`), 79 of 79 served paths matching the artifact.
 
 ## 5e. CY-TEMP-002 — the unfamiliar-viewer review (protocol)
 
