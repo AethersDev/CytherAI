@@ -252,8 +252,8 @@ class SiteContractTests(unittest.TestCase):
                 self.assertIn(local_target(sheet, url), DEPLOYED, f"{sheet}: url({url})")
 
     def test_every_page_pins_a_least_privilege_csp(self) -> None:
-        """Each page's CSP admits its own origin and nothing else (data: images where named; no inline style since the
-        cold-paper pages retired, 2026-10-21), and
+        """Each page's CSP admits its own origin and nothing else (no data: image, which no page names, though 22 admitted
+        one until the audit of 2026-10-29 was acted on; no inline style since the cold-paper pages retired, 2026-10-21), and
         its script-src is exactly what the page runs: 'self' if it loads same-origin scripts, a hash per inline
         script, 'none' if it runs nothing. A widened policy ('unsafe-inline' scripts, a scheme, a host) fails. The one
         connections pages make are Both looked flat's to its own sequence, which js/flat.js downloads whole and plays from
@@ -274,7 +274,7 @@ class SiteContractTests(unittest.TestCase):
             for directive, expected in (("default-src", ["'self'"]), ("object-src", ["'none'"]), ("base-uri", ["'self'"]),
                                         ("connect-src", ["'self'"] if film else ["'none'"]), ("frame-src", ["'none'"])):
                 self.assertEqual(policy.get(directive), expected, f"{page} {directive}")
-            extra = {"img-src": {"data:"}, "script-src": set(script), "media-src": {"blob:"} if film else set()}
+            extra = {"script-src": set(script), "media-src": {"blob:"} if film else set()}
             for directive, sources in policy.items():
                 self.assertLessEqual(set(sources), {"'self'", "'none'"} | extra.get(directive, set()), f"{page} {directive}")
 
@@ -434,14 +434,23 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual(len(DEPLOY_FILES), len(set(DEPLOY_FILES)), "deploy allowlist contains duplicates")
         for relative in DEPLOY_FILES:
             self.assertTrue((ROOT / relative).is_file(), f"allowlisted file missing: {relative}")
-        for forbidden in ("backup/", "docs/", "awc-os/live/"):   # awc-os/live/ redirects to an ephemeral tunnel
-            self.assertFalse(any(path.startswith(forbidden) for path in DEPLOY_FILES), forbidden)
+        unservable = lambda paths: [path for path in paths if path.startswith(("backup/", "docs/", "vaic/", "awc-os/live/"))]   # awc-os/live/ redirects to an ephemeral tunnel
+        self.assertEqual(unservable(DEPLOY_FILES), [])
+        # nor is the record served: every receipt appended to it would move the build it had just been stamped with (until the audit
+        # of 2026-10-29 only the retired v0 corpus was named, so the live one and the ledger could have been listed)
+        record = ["vaic/cytherai-obligations.v3.json", "vaic/evidence/current-browser-observations.v0.json",
+                  "vaic/evaluator-matrix.v0.json", "vaic/release-dispositions.v0.json"]
+        self.assertEqual(unservable(["index.html", *record]), record)
         self.assertFalse(any(path.endswith(".DS_Store") for path in DEPLOY_FILES))
         # the project pages ship only their reviewed publication set: a new file under
         # either directory is served after it is reviewed and named here, never before
         for directory, reviewed in REVIEWED_PUBLICATION.items():
             served = {path for path in DEPLOY_FILES if path.startswith(directory)}
             self.assertEqual(served, reviewed, directory)
+            # and the repository keeps nothing else there: what retires from a project page moves to backup/ (awc-os/awc-os.js, the
+            # evaluation gateway's toggle, stayed beside its copy in backup/before-rooms/ from 2026-10-21 until the audit of 2026-10-29 was acted on)
+            tracked = subprocess.run(["git", "ls-files", "--", directory], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+            self.assertEqual({path for path in tracked if (ROOT / path).is_file()}, reviewed, directory)
 
         assets_block = re.search(r"var ASSETS = \[(.*?)\n\];", SW_SOURCE, re.DOTALL)
         self.assertIsNotNone(assets_block)
@@ -706,6 +715,15 @@ class SiteContractTests(unittest.TestCase):
             home = next(a for t, a in tags if t == "a" and "wordmark" in a.get("class", "").split())
             self.assertEqual(local_target(page, home["href"]), "ar/index.html" if page.startswith("ar/") else "index.html", page)
             self.assertIn(("footer", {}), tags, page)
+
+    def test_hidaa_intro_has_one_paragraph_in_the_body_grid_area(self) -> None:
+        for room in ("hidaa/index.html", "ar/hidaa.html"):
+            with self.subTest(room=room):
+                tags = parse_page(room).tags
+                start = next(i for i, (_, attrs) in enumerate(tags) if "arrival" in attrs.get("class", "").split())
+                end = next(i for i, (tag, _) in enumerate(tags[start:], start) if tag == "figure")
+                occupants = [tag for tag, attrs in tags[start:end] if "body" in attrs.get("class", "").split()]
+                self.assertEqual(occupants, ["p"], "two occupants of the body grid area overlap")
 
     def test_each_system_states_one_status_everywhere(self) -> None:
         """A reader holds the home page, the brief and a room side by side (the re-check of 2026-11-06 found their line-ups

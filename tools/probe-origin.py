@@ -4,8 +4,10 @@
 Every served path over http (301 to the same https path) and over https (sha256 against the local deploy.sh build of
 the admitted commit, the URL cache-busted so the CDN cannot answer with an older build); / against index.html; the
 declared hidden paths (404 with the styled body); MIME; a byte range of every MP4 shipped (the interval and total it names, its
-bytes against the artifact's); the worker's generation; TLS; the www host; the headers on the root; the referrer meta on every page
-as served. PASS only if nothing above is missing.
+bytes against the artifact's); the worker's generation; TLS (the root answered over a connection curl has verified); the www host;
+the headers on the root (§1's five: absent, the limit accepted in §7, or sent with the contract's value); the referrer meta on every
+page as served. PASS only if nothing above is missing. Until the audit of 2026-10-29 was acted on the headers were recorded and never
+judged, and a hidden path's body was judged for one path of them all.
 
     ./deploy.sh && python3 tools/probe-origin.py dist <out.json> [--record]     exit 0 PASS, 1 FAIL
 
@@ -42,6 +44,11 @@ HIDDEN = ("film/film-landscape.mp4", "film/film-portrait.mp4", "film/final-lands
           "cyther-seal-identity.html", "awc-os/live/", "awc-os/media/AWC_OS_AMAD2026_deck.pptx", "adii/cv/malek.pdf", "adii/cv/jorie.pdf",
           "adii/cv/ibrahem.pdf", "adii/cv/nasser.pdf", "README.md", "CLAUDE.md",
           "definitely-missing")
+
+
+# docs/deploy.md §1, as a header is read here, in lower case: sent, a header carries this value; absent, it is a limit accepted in §7
+CONTRACT = {"strict-transport-security": "max-age=31536000; includesubdomains", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()", "content-security-policy": "frame-ancestors 'none'"}
 
 
 @dataclass
@@ -117,14 +124,13 @@ response = get(f"https://{HOST}/?{BUST}")
 closure["root_serves_index"] = response.check(response.status == "200" and response.body == (DIST / "index.html").read_bytes(),
                                                "/ must serve index.html with HTTP 200")
 
-hidden = {}
+hidden, styled = {}, []
 for p in HIDDEN:
     response = get(f"https://{HOST}/{p}?{BUST}")
     hidden[p] = response.status
-    response.check(response.status == "404", f"hidden {p}: expected HTTP 404")
-response = get(f"https://{HOST}/definitely-missing?{BUST}")
-styled_404 = response.check(response.status == "404" and response.body == (DIST / "404.html").read_bytes(),
-                            "expected the styled 404.html with HTTP 404")
+    styled.append(response.check(response.status == "404" and response.body == (DIST / "404.html").read_bytes(),
+                                 f"hidden {p}: expected HTTP 404 with the styled 404.html"))
+styled_404 = all(styled)
 
 expected_mime = {"film/nightfall-landscape.mp4": "video/mp4", "js/film.js": "javascript",
                  "css/film.css": "text/css", "manifest.webmanifest": "manifest+json"}
@@ -166,8 +172,9 @@ response = get(f"https://{HOST}/?{BUST}")
 response.check(response.status == "200", "expected HTTP 200 on the root header check")
 hdr = [line.lower() for line in response.final_headers()]
 header = lambda name: next((line.split(":", 1)[1].strip() for line in hdr if line.startswith(name + ":")), None)
-headers = {n: header(n) for n in ("content-type", "cache-control", "strict-transport-security", "x-content-type-options",
-                                  "referrer-policy", "permissions-policy", "content-security-policy")}
+headers = {n: header(n) for n in ("content-type", "cache-control", *CONTRACT)}
+for name, value in CONTRACT.items():
+    response.check(headers[name] in (None, value), f"header {name}: {headers[name]!r} is not the contract's {value!r}")
 pages = [p for p in paths if p.endswith(".html")]
 referrer = 0
 for p in pages:

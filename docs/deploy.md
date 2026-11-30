@@ -3486,6 +3486,71 @@ What a headless browser cannot stand in for, against the same build, appended as
 | 400% zoom (⌘+ to 400% in a 1280 px window) | every page reflows to one column with no sideways scroll; on the front door the passage's longer words scroll within themselves rather than lose their first lines (§5ad); on Both looked flat the close grows to its words, its first sentence and its statement whole (§5af) |
 | The mail arrives (`docs/operations.md`) | one realistic English and one realistic Arabic message, each with one long answer, through *Open email draft* on the phone and on the Mac, and once through *Copy the message* into webmail: each arrives at contact@cytherai.com whole, and a reply from there reaches the sender; the same for `nda@` and `security@`. Signed in to each, the contact page's *Gmail* and *Outlook* links open a compose window holding the draft (neither link is documented by its service, and §5ag could check only that each keeps its parameters signed out) |
 
+## 5aw. The audit of 2026-10-29: its 31 low findings — 2026-11-30
+
+Build `C943ECBAE114F9A4` (`#reading_ink_C943ECBAE114F9A4`, `#film_settle_C943ECBAE114F9A4`). It follows the live `0D3D835CE8BBC9C7`.
+
+§5af fixed the audit's five medium findings and left its 31 low ones. Each was read against this tree, a month
+later. Eight no longer stand. The other 23 did, and each is fixed behind a test that was first seen to fail for that reason.
+The identifiers are the report's (`audit-report.md`, the reviewer's file, untracked at the tree's root). The build also carries the HIDĀ working-copy update of the same day, which was in the tree,
+unobserved, when this work began (its note is the last entry of this file); a publish of this build publishes both.
+
+**No longer standing (8).** browser-1 (the passage and its download retired, §5at). browser-2 (Both looked flat cancels a displaced
+download and releases its blob URL). browser-7 (the worker's install checks every page's stamp and every `?v=` file's digest).
+pages-7 (the brief names no NTP). record-11 (`tools/render-og-film.py` checks what the card loaded). release-4 (the push is
+leased). release-5 (the artifact replaced is kept at origin and `--restore` serves it; publishing over a missing `gh-pages` stays
+refused, by design). verifiers-10 (a same-page link is held to its target).
+
+**Fixed (23).**
+- **The boundary engine**, `js/instrument.js` (record-3). A segment is a whole number of 1 to 4 units, forward or back: a
+  magnitude of zero or below, a fraction, none at all and a sign that is not ±1 are `ARG RANGE` at their token (a magnitude below 1 was
+  admitted, a back-and-forth with no area among them; a fraction never returned). `judge` gives the kernel the whole proposal, so what follows a close is
+  refused. The kernel's rule of three segments went: with every segment at least 1 long it could not be broken alone. Each remaining
+  rule, removed alone in a scratch copy, fails `tools/test-boundary.js`; the pinned stream is unchanged.
+- **The projector**, `tools/project-manifest.py` and `tools/canon.py` (record-5, -6, -7, -8, -10; verifiers-11). It reads jsc's
+  output as UTF-8 whatever the locale (under Latin-1 three pages read as stale) and stops in jsc's own words when the record does
+  not parse. A value is written as escaped text. A mark in single quotes or none is refused instead of passed over. Its pages are
+  `deploy.paths`' pages, no second list. The record holds the test's date and its 192 descriptions as fields (`date`, `date_ar`,
+  `descriptions`), and the copies of them in CytherCAD's rooms and the brief are marked; the test that looks for an unmarked copy
+  of a figure now reads what a link preview and a screen reader print as well.
+- **The validator and the restamp** (verifiers-4, -6, -7, -9). A tree with no `index.html`, or one that is not UTF-8, is `INVALID`,
+  not `INTERNAL_ERROR`. Evidence cited without an anchor is a defect. `tools/vaic_restamp.py` appends nothing to a candidate that is
+  stale on any coordinate, and names which. Two of `tools/test-vaic.py`'s laws derived a verdict from any receipt on the current
+  build; they now ask for the whole binding (build, verifier, record, policy) and run again on a corpus whose policy moved under
+  the build.
+- **The pages** (pages-4, -5, -6; browser-5, -8; verifiers-12). The instrument's readout on the Arabic Both looked flat is no
+  longer letter-spaced (0.24 px). The 404's Arabic half is in the Arabic face throughout. No page's policy admits a `data:` image:
+  none names one, and 21 admitted it. On the instrument an arrow with Alt, Ctrl or Cmd held is the browser's again (Back, among
+  them). `awc-os/awc-os.js`, the retired gateway's toggle, left the tree: its copy is `backup/before-rooms/awc-os/`, and a project
+  page's directory may hold no tracked file that is not reviewed and served. `vaic/` is among the paths `deploy.paths` may never list.
+- **The release** (release-3; record-4, -12). `publish.sh` adds every built file whatever the publisher's own ignore rules say (a
+  global `*.js` rule left the scripts out of `gh-pages`, and the publish reported success). `tools/encode-flat.py` encodes nothing
+  unless both folders hold exactly the frames the renderer numbers for the sequence at that rate, each a PNG written to its end and
+  of its folder's orientation (`tools/test-encode.py`, ffmpeg stubbed).
+- **The probes** (browser-9, -10, -11). `tools/probe-settle.py` fails a profile whose film did not settle by itself within 30 s.
+  `tools/probe-origin.py` judges every hidden path's body, not one path's, and the five headers of §1: absent, the limit accepted
+  in §7, or sent with the contract's value. `tools/probe-ink.py` stops unmeasured when words wholly in view show no glyph
+  (`tools/test-probes.py`; in Chrome, a footer line clipped to nothing passed as 136 elements of 138, and now stops the run).
+  Before that change all 42 hidden paths of the live origin were asked: each answers 404 with the page a path that names no file gets, byte for byte.
+
+**Left as they are, for the owner.**
+- Arabic set in a system face. `tools/probe-arrival.py`'s new step (`arabic`) holds spacing and case on every page, and the face
+  only for a block of Arabic on a page in another language. It found, and does not hold: the header's link to the other language on
+  every English page, an Arabic name inside an English sentence (the brief, AWC-OS's room, HIDĀ's room), and the table headings of
+  the Arabic rooms of ADII and HIDĀ (`table{font-family:Plex,monospace}`). The first two would fetch the Arabic face (72 to 75 KB a weight) on
+  English pages.
+- record-12 is closed at the encoder, which names a frame cut short. `tools/render-flat.py` still keeps a frame that exists.
+- pages-6's other half (`form-action`) was refuted by the audit's own challenger and is unchanged.
+- The date in CytherCAD's two headlines is a mark now, and a mark in a headline does not break: at 600 and 768 px the month and the
+  year stay on one line, and at 600 px the Arabic headline takes three lines where it took two.
+- The origin check can now fail on a header GitHub begins to send with another value than §1's.
+
+**Checked.** `./verify.sh` passes, with `tools/test-encode.py` and `tools/test-probes.py` in it. On this build in Chrome:
+`tools/probe-ink.py` (6,338 element samples over 24 profiles, worst 4.99:1), `tools/probe-settle.py`, `tools/probe-arrival.py`
+(268 rows) and `tools/probe-flat.py` pass. No page logs a console error on a desktop or a phone, top to foot (46 loads). Not run, their
+subjects unchanged: `tools/probe-return.py`, `tools/probe-ios.py`, `tools/probe-turn.py`. The ink's and the settle's observations are
+recorded; nothing is committed or published, and the origin's observation follows the publish.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
@@ -3608,3 +3673,7 @@ Construction is finished; nothing below is a repository change.
    evidentiary status.
 6. Re-run the complete release battery **only if candidate bytes change**.
 7. Tag the exact certified commit.
+
+### HIDĀ working-copy update · four-platform comparison (30 November 2026)
+
+Both rooms lead with the published service terms and recognizer figures from the film kit. IFM figures for full-precision Cohere and Voho’s downloadable recognizer are identified at the table. The local simulated transaction suite follows separately. The 720 × 900 film and poster open on the four-platform terms card. The film remains 47.67 seconds. This entry records local integration.

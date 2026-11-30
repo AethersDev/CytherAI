@@ -6,7 +6,7 @@ in backup/drawing-set-v1/js/manifest.js), bit-identical to it under jsc.
 canon_from_source() never hand-copies parameters: it executes the repository's own
 js/manifest.js under jsc and reads them out.
 """
-import json, math, os, subprocess
+import json, math, os, subprocess, sys
 
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,13 +26,21 @@ def dcos(x):
     return dsin(x + HALF_PI)
 
 
+def jsc(*args):
+    """What jsc printed, read as UTF-8 whatever the locale (the record's words are not ASCII). A run that fails exits with
+    jsc's own words: until the audit of 2026-10-29 they were captured and dropped, and a SyntaxError in the record read
+    as "returned non-zero exit status 3"."""
+    run = subprocess.run([JSC, *args], capture_output=True, encoding="utf-8")
+    if run.returncode:
+        sys.exit("jsc failed (%d): %s" % (run.returncode, (run.stdout + run.stderr).strip()))
+    return run.stdout
+
+
 def canon_from_source():
     """(CANON, ADMISSION_NONCE, CHECKSUM) — from js/manifest.js, via jsc."""
     driver = ('print(JSON.stringify({p:CytherManifest.CANON,'
               'n:CytherManifest.ADMISSION_NONCE,c:CytherManifest.CHECKSUM}))')
-    out = subprocess.run([JSC, os.path.join(ROOT, "js/manifest.js"), "-e", driver],   # -e: nothing written to tools/
-                         check=True, capture_output=True, text=True).stdout
-    j = json.loads(out)
+    j = json.loads(jsc(os.path.join(ROOT, "js/manifest.js"), "-e", driver))   # -e: nothing written to tools/
     return j["p"], j["n"], j["c"]
 
 

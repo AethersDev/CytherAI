@@ -43,16 +43,28 @@ ok(I.judge([H(4), V(4), Hn(3), Vn(4), H(2), V(2), Z]).why === "CROSSES" && I.jud
    "a self-intersecting proposal is refused as CROSSES at the token that crosses (V−4, back over H+4)");
 ok(I.judge([H(2), V(2)]).why === "CLOSURE" && I.judge([H(2), V(2)]).at === 2, "an unclosed proposal is refused as CLOSURE after its last token");
 ok(I.judge([H(4), Vn(4), H(4), Z]).why === "BOUNDS" && I.judge([H(4), Vn(4), H(4), Z]).at === 2, "BOUNDS is named at the token that leaves the grid");
+/* a segment is a whole number of 1 to 4 units, forward or back, and a program ends at its close (the audit of 2026-10-29: a
+   magnitude below 1 was admitted, a back-and-forth with no area among them, and what followed a close was never read) */
+var seg = function (k, sg, mg) { return { k: k, sg: sg, mg: mg }; }, outside = { "a negative magnitude": seg("H", 1, -2), "a sign that is not ±1": seg("H", 2, 1),
+  "a magnitude of zero": seg("H", 1, 0), "half a unit": seg("H", 1, 0.5), "no magnitude": seg("H", 1) };   /* the last two never returned: the walk steps by one */
+var named = Object.keys(outside).filter(function (n) { var j = I.judge([outside[n], V(2), Hn(2), Z]); return j.why !== "ARG RANGE" || j.at !== 0; });
+ok(named.length === 0, "ARG RANGE is named at a token that is no segment: " + Object.keys(outside).join(" · ") + (named.length ? " — not refused there: " + named.join(" · ") : ""));
+var after = I.judge([H(2), V(2), Hn(2), Z, V(1)]);
+ok(after.ok === false && after.why === "KERNEL" && after.at === 3, "a proposal that goes on after its close is refused by the kernel, which reads all of it (" + JSON.stringify(after) + ")");
 /* the kernel only ever meets programs biAdmit has closed, so it is asked directly: each program breaks one of its rules
-   and no other, and the kernel must refuse it on its own (a kernel that admitted everything passed every check above) */
-var V0 = { k: "V", sg: 1, mg: 0, s: "V+0" }, kernelRefuses = {
+   and no other, and the kernel must refuse it on its own (a kernel that admitted everything passed every check above).
+   It has no rule of three segments: with every segment at least 1 long, a shorter program closes off an axis or across it. */
+var V0 = seg("V", 1, 0), H0 = seg("H", 1, 0), kernelRefuses = {
   "over range": [H(5), V(2), Hn(5), Z], "axis order": [H(1), H(1), V(1), V(1), Hn(2), Z], "out of bounds": [H(2), V(4), H(2), V(4), Hn(4), Z],
   "crossing": [H(4), V(2), Hn(2), Vn(4), Hn(2), Z], "closing cross": [H(2), V(2), H(2), Vn(2), Z], "closing axis": [H(2), V(4), Hn(2), Vn(2), Z],
-  "closing off both axes": [Hn(2), V(4), H(4), Vn(2), Z], "fewer than three segments": [H(1), V0, Z], "a token after the close": [H(2), V(2), Hn(2), Z, V(1)],
-  "never closed": [H(2), V(2)] };
+  "closing off both axes": [Hn(2), V(4), H(4), Vn(2), Z], "a token after the close": [H(2), V(2), Hn(2), Z, V(1)],
+  "never closed": [H(2), V(2)], "a magnitude of zero": [H(1), V0, H0, V0, Z], "a negative magnitude": [outside["a negative magnitude"], V(2), H(2), Z],
+  "a sign that is not ±1": [outside["a sign that is not ±1"], V(2), Hn(2), Z] };
 var admittedByKernel = Object.keys(kernelRefuses).filter(function (n) { return I.biKernel(kernelRefuses[n]) !== false; });
 ok(admittedByKernel.length === 0, "the kernel refuses, on its own, each rule broken alone: " + Object.keys(kernelRefuses).join(" · ") +
    (admittedByKernel.length ? " — admitted: " + admittedByKernel.join(" · ") : ""));
+ok(I.biKernel([outside["half a unit"], V(2), Hn(2), Z]) === false && I.biKernel([outside["no magnitude"], V(2), Hn(2), Z]) === false,
+   "the kernel refuses, on its own, a magnitude that is no whole number");
 var f = I.biEngine(1); for (var j = 0; j < 4000; j++) f.step();
 ok(f.st.inv === 0 && f.st.adm > 0, "seed 01 (the RUN PROPOSER stream), 4,000 proposals: admitted " + f.st.adm + ", invalid emitted 0");
 if (fails) throw new Error(fails + " boundary regression(s) failed");

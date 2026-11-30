@@ -338,19 +338,29 @@ class VaicCorpusTests(unittest.TestCase):
         """Derived, not declared. Which verdicts hold is the corpus's business and moves as evidence arrives (the
         origin was NOT_CERTIFIED until 'Enforce HTTPS' was switched on, 2026-10-05); the law does not: a scope holds
         only when every binding obligation in it has PASSed on this build, and a release needs both."""
-        result = self.validate()
-        self.assertEqual(result["structure"], "VALID")
-        build = self.corpus["candidate"]["build_identity"]
-        def holds(scope: str, severity: str) -> bool:
-            rows = [r for r in self.corpus["obligations"] if r["transition"]["disposition"] != "SUPERSEDED"
-                    and r["scope"] == scope and r["severity"] == severity]
-            return bool(rows) and all(r["evaluation"]["result"] == "PASS" and
-                                      any(x["artifact_build"] == build for x in r["evaluation"]["receipts"]) for r in rows)
-        self.assertEqual(result["projection"] == "VALID", holds("projection", "mandatory"))
-        self.assertEqual(result["origin"] == "VALID", holds("origin", "release_mandatory"))
-        self.assertEqual(result["release"] == "CERTIFIED", result["projection"] == "VALID" and result["origin"] == "VALID")
-        # what publish.sh refuses on: the projection holds exactly when none of its obligations is left open
-        self.assertEqual(result["projection_open"] == [], result["projection"] == "VALID")
+        for label, corpus in (("as recorded", self.corpus), ("a policy moved under the build", self.moved_policy())):
+            with self.subTest(label):
+                result = self.validate(corpus)
+                self.assertEqual(result["structure"], "VALID")
+                def holds(scope: str, severity: str) -> bool:
+                    rows = [r for r in corpus["obligations"] if r["transition"]["disposition"] != "SUPERSEDED"
+                            and r["scope"] == scope and r["severity"] == severity]
+                    return bool(rows) and all(r["evaluation"]["result"] == "PASS" and
+                                              any(self.is_current(x, corpus["candidate"]) for x in r["evaluation"]["receipts"]) for r in rows)
+                self.assertEqual(result["projection"] == "VALID", holds("projection", "mandatory"))
+                self.assertEqual(result["origin"] == "VALID", holds("origin", "release_mandatory"))
+                self.assertEqual(result["release"] == "CERTIFIED", result["projection"] == "VALID" and result["origin"] == "VALID")
+                # what publish.sh refuses on: the projection holds exactly when none of its obligations is left open
+                self.assertEqual(result["projection_open"] == [], result["projection"] == "VALID")
+
+    def moved_policy(self):
+        """The projection observed whole on this build, with one of its observations naming an older policy: on the build
+        and not current. The derivations below called it current until the audit of 2026-10-29, by the build alone, so they
+        would have failed on a corpus the validator rightly calls VALID, and could not see a validator that made that mistake."""
+        corpus = copy.deepcopy(self.corpus)
+        self.observed_now(corpus, "CY-TEMP-001", "js/film.js#still")
+        self.observed_now(corpus, "CY-SEM-003", "js/film.js#still")[1]["policy_hash"] = "0" * 64
+        return corpus
 
     def test_effective_verdicts_are_derived_not_declared(self) -> None:
         """The validator's aggregation must equal an independent derivation.
@@ -359,23 +369,24 @@ class VaicCorpusTests(unittest.TestCase):
         yesterday's corpus shape after the corpus legitimately changes, and turns
         a corpus FAIL into a harness failure, which this project's rule forbids.
         """
-        result = self.validate()
-        build = self.corpus["candidate"]["build_identity"]
-        expected: Counter[str] = Counter()
-        expired = []
-        for row in self.corpus["obligations"]:
-            if row["transition"]["disposition"] == "SUPERSEDED":
-                expected["SUPERSEDED"] += 1
-                continue
-            receipts = row["evaluation"].get("receipts") or []
-            current = any(receipt.get("artifact_build") == build for receipt in receipts)
-            expected[row["evaluation"]["result"] if current else "NOT_EVALUATED"] += 1
-            if receipts and not current:
-                expired.append(row["id"])
-        self.assertEqual(self.counts(result),
-                         {key: expected.get(key, 0) for key in VAIC.EFFECTIVE})
-        self.assertEqual(result["expired_bindings"], sorted(expired))
-        self.assertEqual(result["current_evidence"], "INCOMPLETE" if expired else "COMPLETE")
+        for label, corpus in (("as recorded", self.corpus), ("a policy moved under the build", self.moved_policy())):
+            with self.subTest(label):
+                result = self.validate(corpus)
+                expected: Counter[str] = Counter()
+                expired = []
+                for row in corpus["obligations"]:
+                    if row["transition"]["disposition"] == "SUPERSEDED":
+                        expected["SUPERSEDED"] += 1
+                        continue
+                    receipts = row["evaluation"].get("receipts") or []
+                    current = any(self.is_current(receipt, corpus["candidate"]) for receipt in receipts)
+                    expected[row["evaluation"]["result"] if current else "NOT_EVALUATED"] += 1
+                    if receipts and not current:
+                        expired.append(row["id"])
+                self.assertEqual(self.counts(result),
+                                 {key: expected.get(key, 0) for key in VAIC.EFFECTIVE})
+                self.assertEqual(result["expired_bindings"], sorted(expired))
+                self.assertEqual(result["current_evidence"], "INCOMPLETE" if expired else "COMPLETE")
 
     def test_expired_binding_expires_authority_without_erasing_the_observation(self) -> None:
         before = self.validate()
@@ -490,6 +501,16 @@ class VaicCorpusTests(unittest.TestCase):
         reference = "vaic/evidence/current-browser-observations.v0.json#seen"
         self.assertIn("recorded FAIL", self.anchored(ledger, reference, result="PASS"))
         self.assertIsNone(self.anchored(ledger, reference, result="FAIL"))
+
+    def test_a_citation_names_what_it_cites_inside_the_file(self) -> None:
+        """A file is not an observation. Cited whole, the ledger backed a PASS on a build it holds no observation of, and
+        with its anchor the same citation was INVALID: leaving the anchor out skipped the check (the audit of 2026-10-29)."""
+        ledger = json.dumps({"observations": {"seen": {"artifact_build": "ANOTHER", "result": "FAIL"}}})
+        for source, reference in ((ledger, "vaic/evidence/current-browser-observations.v0.json"), ("function settled() {}\n", "js/film.js")):
+            with self.subTest(reference):
+                defect = self.anchored(source, reference, result="PASS")
+                self.assertIsNotNone(defect)
+                self.assertIn("without an anchor", defect)
 
     def test_a_moved_record_or_policy_expires_authority_and_a_moved_build_projection_is_contradiction(self) -> None:
         """The record and the policy are not served, so they move under an unchanged build: a receipt naming
@@ -698,6 +719,19 @@ class VaicCorpusTests(unittest.TestCase):
             result = VAIC.validate(self.corpus, self.matrix, root)
             self.assertEqual(result["structure"], "INVALID")
             self.assertTrue(any("identity file css/film.css is missing" in e for e in result["errors"]))
+            # and so is a tree whose index.html or allowlist cannot be read: the build it names is the data's too
+            stamped = (root / "index.html").read_bytes()
+            for label, files in (("no index.html", {}), ("an index.html that is not UTF-8", {"index.html": b"\xff\xfe"}),
+                                 ("an allowlist that is not UTF-8", {"index.html": stamped, "deploy.paths": b"\xff\xfe"})):
+                with self.subTest(label), tempfile.TemporaryDirectory() as bare:
+                    for name, data in files.items():
+                        (Path(bare) / name).write_bytes(data)
+                    try:
+                        VAIC.validate(self.corpus, self.matrix, Path(bare))
+                        raised = None
+                    except Exception as exc:        # the assertion is on which exception escapes
+                        raised = exc
+                    self.assertIsInstance(raised, VAIC.CorpusError, label)
 
     def test_the_dependency_walk_is_iterative(self) -> None:
         chain = {f"N{i}": [f"N{i + 1}"] for i in range(5000)}
@@ -904,6 +938,19 @@ class VaicCorpusTests(unittest.TestCase):
             if line.strip().startswith('"build_identity"'):
                 continue                                                # the one value stamp rewrites
             self.assertTrue(any(line.rstrip(",") == kept for kept in survivors), line)
+
+    def test_restamp_appends_nothing_to_a_candidate_stale_on_any_coordinate(self) -> None:
+        """A new receipt is bound to every coordinate of the candidate, so each must be the tree's before one is written.
+        Until the audit of 2026-10-29 append() looked at the build alone: under an unchanged build a moved verifier's
+        observation would have been recorded under the verifier before it."""
+        for field in ("kernel_hash", *RESTAMP.RECEIPT_BINDING):
+            with self.subTest(field), tempfile.TemporaryDirectory() as tmp:
+                stale = copy.deepcopy(self.corpus)
+                stale["candidate"][field] = "0" * len(stale["candidate"][field])
+                path = Path(tmp) / "corpus.json"
+                path.write_text(json.dumps(stale, indent=2, ensure_ascii=False), encoding="utf-8")
+                with self.assertRaises(VAIC.CorpusError):
+                    RESTAMP.append(ROOT, path, harness=self.harness(), today="2099-01-01")
 
     @staticmethod
     def harness(failing: str = "") -> dict:

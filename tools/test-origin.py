@@ -172,6 +172,30 @@ exec '{curl}' -q "$@" --noproxy '*' -H "X-Fixture-URL: $url" http://127.0.0.1:{s
                 self.assertTrue(meta["curl_errors"])
                 self.assertIn(f"Content-Length: {len(MISSING)}\r\n".encode(), headers)
 
+    def test_a_hidden_path_s_404_with_another_body_fails(self) -> None:
+        """The receipt says every hidden path answers 404 with the styled body. Until the audit of 2026-10-29 was acted on, only the
+        status was judged, and the body of one path that names no file."""
+        self.server.faults = {(HTTPS + "README.md", False): Answer(404, b"another page\n")}
+        report, ((meta, _, body),) = self.scan(passes=False)
+        self.assertEqual((meta["url"].partition("?")[0], meta["status"], body), (HTTPS + "README.md", "404", b"another page\n"))
+        self.assertIn("hidden README.md", report["defects"][0])
+
+    def test_a_header_of_the_contract_sent_with_another_value_fails(self) -> None:
+        """docs/deploy.md §1 as amended in §7: absent is the limit accepted on GitHub Pages; sent, a header carries the contract's
+        value. Until the audit of 2026-10-29 was acted on the headers were written into the report and never judged."""
+        contract = {"Content-Security-Policy": "frame-ancestors 'none'", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
+                    "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "Strict-Transport-Security": "max-age=31536000; includeSubDomains"}
+        self.server.faults = {(HTTPS, False): Answer(200, PAGE, dict(contract))}
+        report, _ = self.scan(passes=True)
+        self.assertEqual({name: report["headers_on_root"][name.lower()] for name in contract}, {name: value.lower() for name, value in contract.items()})
+        for name, value in (("Content-Security-Policy", "default-src 'self'"), ("X-Content-Type-Options", "sniff"), ("Referrer-Policy", "unsafe-url"),
+                            ("Permissions-Policy", "camera=*"), ("Strict-Transport-Security", "max-age=0")):
+            with self.subTest(header=name):
+                self.server.faults = {(HTTPS, False): Answer(200, PAGE, {**contract, name: value})}
+                report, ((meta, headers, _),) = self.scan(passes=False)
+                self.assertIn(f"header {name.lower()}", report["defects"][0])
+                self.assertIn(f"{name}: {value}\r\n".encode(), headers)
+
     def test_the_response_kept_is_the_one_that_failed(self) -> None:
         """The case that could not be explained: a 200 with the wrong body, the right one on the next request. The scan after it, under
         the same report name, passes; a later scan that fails keeps its own."""
@@ -198,7 +222,7 @@ exec '{curl}' -q "$@" --noproxy '*' -H "X-Fixture-URL: $url" http://127.0.0.1:{s
                  (HTTPS + "film/nightfall-portrait.jpg", False): (Answer(None), 2),    # no answer: its bytes, its type
                  (HTTPS, False): (Answer(500, PAGE), 3),                               # the right page: the root, TLS's and the headers' request
                  (HTTPS + "index.html", False): (Answer(500, PAGE), 3),                # the right page: a file, a type, the referrer
-                 (HTTPS + "definitely-missing", False): (Answer(410, MISSING), 2),     # the right page: hidden, the styled 404
+                 (HTTPS + "definitely-missing", False): (Answer(410, MISSING), 1),     # the right page, the wrong status (one check, with its body's, since the audit of 2026-10-29)
                  (HTTPS + "README.md", False): (Answer(200, b"leaked"), 1),
                  (HTTPS + "adii/replay.mp4", True): (part(status=200), 1),
                  (HTTPS + "awc-os/film.mp4", True): (part(interval="0-99"), 1),

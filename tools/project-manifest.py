@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """project-manifest.py — write the manifest's facts into the pages that print them.
 
-Classification: GENERATOR (must reproduce committed bytes). The front doors, pages/brief.html
-and CytherCAD's rooms (cythercad/, ar/cythercad.html) print validation figures that js/manifest.js owns. Each printed
-fact is a marked element — <span data-m="validation:T2C192-IR-0.00:cyther">0.00%</span>
+Classification: GENERATOR (must reproduce committed bytes). pages/brief.html and CytherCAD's rooms (cythercad/,
+ar/cythercad.html) print validation figures that js/manifest.js owns; every served page is read, so a mark on any
+other is projected too. Each printed fact is a marked element — <span data-m="validation:T2C192-IR-0.00:cyther">0.00%</span>
 — and this tool rewrites every marked element's text to CytherManifest.project(name),
 read by executing js/manifest.js under jsc, never hand-copied. The documents keep
 their facts as bytes (a reader without scripts still has them) while the manifest
@@ -13,13 +13,15 @@ stays the single authority; no page reads its marks back.
     python3 tools/project-manifest.py --check   exit 1 if any page would change
 
 An unknown projection name is INVALID, and so is a mark this tool cannot rewrite
-(one whose element holds markup): the tool refuses before writing any page and exits 1.
+(one whose element holds markup, or whose name is not in double quotes): the tool refuses before writing any page and exits 1.
 """
-import json, os, re, subprocess, sys
+import html, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from canon import jsc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc"
-PAGES = ("index.html", "ar/index.html", "pages/brief.html", "cythercad/index.html", "ar/cythercad.html")
+PAGES = tuple(line for line in open(os.path.join(ROOT, "deploy.paths"), encoding="utf-8").read().split() if line.endswith(".html"))   # no second page list
 MARK = re.compile(r'(<([a-z][a-z0-9]*)\b[^>]*\bdata-m="([^"]+)"[^>]*>)([^<]*)(</\2>)')
 
 
@@ -29,20 +31,19 @@ def projections(names, manifest_js=os.path.join(ROOT, "js/manifest.js")):
     driver = ("var o={};%s.forEach(function(n){o[n]=CytherManifest.project(n)});"
               "print(JSON.stringify([o,{ids:CytherManifest.VALIDATION.map(function(r){return r.id}),"
               "index:CytherManifest.MANIFEST.validation_index,checksum:CytherManifest.CHECKSUM}]))" % json.dumps(sorted(set(names))))
-    out = subprocess.run([JSC, manifest_js, "-e", driver], check=True, capture_output=True, text=True).stdout
-    values, record = json.loads(out)
+    values, record = json.loads(jsc(manifest_js, "-e", driver))
     return values, record
 
 
 def project(source, values):
     """The page with every marked element's text replaced; raises on an unknown name or an unrewritable mark."""
-    if len(re.findall(r'\bdata-m="', source)) != len(MARK.findall(source)):
+    if len(re.findall(r'\bdata-m\s*=', source)) != len(MARK.findall(source)):
         raise ValueError("a data-m mark whose element this tool cannot rewrite")
     def sub(m):
         value = values.get(m.group(3))
         if not isinstance(value, str):
             raise ValueError("unknown projection %r" % m.group(3))
-        return m.group(1) + value + m.group(5)
+        return m.group(1) + html.escape(value, quote=False) + m.group(5)   # text, so this tool can read its own page again
     return MARK.sub(sub, source)
 
 

@@ -23,9 +23,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/cythercad/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/cythercad.html">
-<meta name="build-hash" content="0D3D835CE8BBC9C7">
+<meta name="build-hash" content="C943ECBAE114F9A4">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- CytherCAD's evidence, a room of the front door (css/room.css): its arrival says what CytherAI's test showed and under
      which conditions, beside the record itself; the record follows as the capability brief states it (pages/brief.html).
      Every figure is a projection of CytherManifest (tools/project-manifest.py, tools/test-projection.py). Corrected on
@@ -33,7 +33,7 @@
      benchmark, and DeepCAD's 10.00% (Text2CAD, arXiv 2409.17106, Table 1) was another test, so it is not compared. -->
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
-<link rel="stylesheet" href="../css/room.css?v=2e0d5af7236a" integrity="sha384-z8+UmfcHOW8KKUTPDStwYgSXEMHbElNBD+R/vc/zdWtDTsOUCQAaoHNDSiQWVdIe" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/room.css?v=06ccdd941271" integrity="sha384-YhqTflOR15lqnEJoSl88XQTGxmH8nGzo5LyGcfRDoH2XEm5XPP5m/YSshjVJUV9Q" crossorigin="anonymous">
 </head>
 <body>
 <header class="bar"><a class="wordmark" href="../" aria-label="CytherAI home" dir="ltr"><img class="logo" src="../assets/logo/cytherai-ink.svg?v=d84165ce30d6" width="131" height="34" alt=""></a><nav class="side" aria-label="Site"><a class="top" href="../pages/brief.html">What we build</a><a class="top" href="../pages/about.html">About</a><a class="top talk" href="../contact.html">Talk to us</a><a class="top" href="../ar/cythercad.html" hreflang="ar" lang="ar">العربية</a></nav></header>
@@ -41,10 +41,10 @@
 <div class="arrival">
 <div class="head">
 <span class="label">03 · CytherCAD · The validation record</span>
-<h1>In CytherAI’s own test of April 2026, <span data-m="validation:T2C192-INV-1-384:cyther">1 of 384</span> parts was invalid.</h1>
+<h1>In CytherAI’s own test of <span data-m="validation:T2C192-INV-1-384:date">April 2026</span>, <span data-m="validation:T2C192-INV-1-384:cyther">1 of 384</span> parts was invalid.</h1>
 </div>
 <p class="body">Describe a part, and CytherCAD writes the program that builds it: a compact autoregressive model produces executable parametric construction programs, constrained decoding restricts invalid geometry as it generates, and a geometry kernel checks the result. It runs on-prem, private and air-gapped.</p>
-<p class="limit">CytherAI’s product: validated by CytherAI’s own test, with no deployment claimed. CytherAI chose the 192 descriptions from the Text2CAD dataset (48 for each of four kinds of operation, across its four levels of detail) and ran the test itself: one part for each description from each of CytherCAD’s two ways of reading it. A part is invalid if it does not build or fails the kernel’s check; a valid part is not necessarily the part described. In May 2026 the check was tightened to count a failed fillet or boolean step as invalid, and the test has not been run again since. Figures published for other systems with the Text2CAD dataset come from its authors’ own test, on other descriptions with another check, and are not compared here.</p>
+<p class="limit">CytherAI’s product: validated by CytherAI’s own test, with no deployment claimed. CytherAI chose the <span data-m="validation:T2C192-INV-1-384:descriptions">192</span> descriptions from the Text2CAD dataset (48 for each of four kinds of operation, across its four levels of detail) and ran the test itself: one part for each description from each of CytherCAD’s two ways of reading it. A part is invalid if it does not build or fails the kernel’s check; a valid part is not necessarily the part described. In May 2026 the check was tightened to count a failed fillet or boolean step as invalid, and the test has not been run again since. Figures published for other systems with the Text2CAD dataset come from its authors’ own test, on other descriptions with another check, and are not compared here.</p>
 <figure class="record" id="summary"><table>
 <!-- projections of CytherManifest (data-m), written by tools/project-manifest.py -->
 <tr><th data-m="validation:T2C192-INV-1-384:metric">Invalid parts · CytherAI’s test, April 2026 · 192 descriptions from the Text2CAD dataset, two parts each</th><td data-m="validation:T2C192-INV-1-384:cyther">1 of 384</td></tr>
@@ -58,7 +58,7 @@
 <tr><th>Verified</th><td>CytherAI’s evaluation log</td></tr>
 <tr><th>Context</th><td>On-prem · Private · Air-gapped</td></tr>
 <tr><th>Methodology</th><td>Autoregressive generation · constrained decoding · kernel-backed geometric verification</td></tr>
-<tr><th>Test set</th><td>192 descriptions chosen by CytherAI from the Text2CAD dataset (Khan et al., NeurIPS 2024)</td></tr>
+<tr><th>Test set</th><td><span data-m="validation:T2C192-INV-1-384:descriptions">192</span> descriptions chosen by CytherAI from the Text2CAD dataset (Khan et al., NeurIPS 2024)</td></tr>
 <tr><th>Disclosure</th><td>Public surface</td></tr>
 </table>
 <p>Kernel architecture, training methodology, deployment specifications and engagement scoping are available under qualified review, with identity and an NDA: <a class="plain" href="mailto:nda@cytherai.com">nda@cytherai.com</a>.</p>

@@ -15,7 +15,10 @@ beneath it, text-shadow and darkening included) and with every fill #FF00FF: gly
 in a channel. The page's CSP is bypassed for the probe's capture style only. What the fixed header covers of an element is
 not on show, and its box starts where the header ends: until 2026-11-24 the header's own glyphs there were measured in the
 covered element's ink (against the dark header that passed; against the paper one a hidden paragraph read 1.45:1,
-tools/probe-flat.py).
+tools/probe-flat.py). An element with no glyph on show is left out only where the window or the header cuts its box (the film's
+text alternative, clipped to nothing; a paragraph whose last padding alone is in view): wholly in view, it stops the run
+unmeasured, since until the audit of 2026-10-29 was acted on words that something covered left the sample unsaid
+(tools/test-probes.py).
 
 Bound: >= 4.5:1 at every glyph-support pixel of every fully opaque reading element, its ink alpha-composited.
 
@@ -59,7 +62,8 @@ ELEMENTS = r"""JSON.stringify((bar => [...document.querySelectorAll('body *')].f
   let op = 1; for (let a = e; a; a = a.parentElement) op *= +getComputedStyle(a).opacity;
   if (cs.visibility !== 'visible' || op < 0.99 || r.width < 1 || r.bottom - top < 1 || r.bottom < 0 || top > innerHeight || r.right < 0 || r.left > innerWidth) return [];
   return [{ element: e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : ''),
-            text: e.textContent.trim().slice(0, 40), ink: cs.color, x: r.left, y: top, w: r.width, h: r.bottom - top }]; }))(
+            text: e.textContent.trim().slice(0, 40), ink: cs.color, x: r.left, y: top, w: r.width, h: r.bottom - top,
+            whole: top === r.top && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }]; }))(
   [...document.querySelectorAll('.bar')].find(b => getComputedStyle(b).position === 'fixed')))"""
 # the footer's text wholly in the viewport (its box may overhang it by a fraction of a pixel): its reading ink is
 # measured with the page's foot
@@ -193,6 +197,8 @@ def measure(name, w, h, dpr, shots):
             vals.sort()
             out.append({"element": e["element"], "text": e["text"], "ink": ink, "glyph_px": len(vals),
                         "min": round(vals[0], 2), "p01": round(vals[max(0, int(len(vals) * 0.01) - 1)], 2)})
+        elif e["whole"]:
+            broken(f"{name}: {e['element']} {e['text']!r} is wholly in view and shows no glyph: covered, or not painted")
     return out
 
 def held(key, sample, t):

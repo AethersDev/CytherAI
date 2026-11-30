@@ -65,5 +65,5 @@ body:not(.pressable) #reading,.no-press #reading{visibility:hidden}   /* a readi
 :lang(ar) .say p:not(.big){line-height:1.85}
 :lang(ar) :is(.landing p,.close p,.notes p,#bench p){line-height:1.85}
 :lang(ar) #bench h2{font-family:Arabic,sans-serif;letter-spacing:0;line-height:1.45}
-:lang(ar) #bench figcaption{font-size:12px}
+:lang(ar) #bench figcaption{font-size:12px;letter-spacing:0}
 :lang(ar) .notes h2{font-family:Arabic,sans-serif;letter-spacing:0;line-height:1.45}

@@ -229,6 +229,7 @@ function instrument() {
     });
     for (const end of ["pointerup", "pointercancel"]) view.addEventListener(end, () => { drag = null; });
     view.addEventListener("keydown", e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;   /* with one of these held the key is the browser's: Back, among them */
       const g = glass[held], step = { ArrowDown: [0.05, 0], ArrowUp: [-0.05, 0], ArrowRight: [0, 5], ArrowLeft: [0, -5] }[e.key];
       if (e.key === "Enter" || e.key === " ") { held = held === "A" ? "B" : "A"; e.preventDefault(); ask(); return; }
       if (!step) return;

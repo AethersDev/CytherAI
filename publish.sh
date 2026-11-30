@@ -95,7 +95,7 @@ CNAME=$(cat CNAME)
 cd "$OUT/site"
 git init -q
 git checkout -q -b gh-pages
-git add -A
+git add -A -f   # -f: the publisher's own ignore rules apply in this repository too, and one that matched a served file left it out, unsaid
 git -c user.name="$(git -C "$ROOT" config user.name)" -c user.email="$(git -C "$ROOT" config user.email)" \
     commit -q -m "publish $BUILD ($(git -C "$ROOT" rev-parse --short HEAD)), replacing $OUTGOING"
 git push --force-with-lease="gh-pages:$TIP" "$REMOTE" gh-pages:gh-pages || failed "$(git rev-parse HEAD)"

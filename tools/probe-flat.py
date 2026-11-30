@@ -202,6 +202,19 @@ def named(origin, page, fails):
         fails.append(f"{page}: the canvas's name is on {roles}, not an application")
     if ring != ["press", "solid", "2px", "rgb(255, 173, 87)"]:
         fails.append(f"{page}: the keyboard's focus on the canvas: {ring}")
+    # an arrow alone is the instrument's; with Alt, Ctrl or Cmd it is the browser's (Back, among them), which the canvas took
+    # from a keyboard user while it had the focus, until the audit of 2026-10-29
+    for _ in range(100):
+        if ink.js("document.body.classList.contains('pressable')"):
+            break
+        time.sleep(0.1)
+    ink.js("window.__taken = []; addEventListener('keydown', e => __taken.push(e.defaultPrevented))")
+    for modifiers in (0, 1, 2, 4):   # none, Alt, Ctrl, Cmd
+        for kind in ("keyDown", "keyUp"):
+            ink.send("Input.dispatchKeyEvent", type=kind, key="ArrowLeft", code="ArrowLeft", windowsVirtualKeyCode=37, modifiers=modifiers)
+    taken = ink.js("__taken")
+    if taken != [True, False, False, False]:
+        fails.append(f"{page}: the canvas takes ArrowLeft alone, with Alt, with Ctrl, with Cmd: {taken}, not alone only")
     for mobile, spec in ((False, (1440, 900, 1)), (True, (390, 844, 2))):   # and pressing the bar's link opens the contact page
         view(*spec, mobile)
         ink.send("Page.navigate", url=origin + page); time.sleep(0.8)
@@ -215,7 +228,7 @@ def named(origin, page, fails):
         time.sleep(1)
         if not ink.js("location.pathname").endswith("/contact.html"):
             fails.append(f"{page}: pressing *Talk to us* left the page at {ink.js('location.pathname')}")
-    return {"role": roles, "ring": ring}
+    return {"role": roles, "ring": ring, "arrow_taken_alone_alt_ctrl_cmd": taken}
 
 
 def clear(origin, page, fails):
