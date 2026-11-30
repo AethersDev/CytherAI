@@ -69,18 +69,24 @@ BANNED = re.compile(r"--brass|--gold|DOC-20\d\d-\d{3}|CONDUCT RECEIPT|[Aa]ppend-
 # CytherCAD's record is a page of its own
 # the rooms: the pages a visitor reaches from the front door, drawn with css/room.css (2026-10-21)
 ROOMS = ("adii/index.html", "ar/adii.html", "awc-os/index.html", "ar/awc-os.html", "cythercad/index.html", "ar/cythercad.html",
+         "hidaa/index.html", "ar/hidaa.html",
          "contact.html", "ar/contact.html", "pages/brief.html", "pages/privacy.html", "pages/security.html", "pages/terms.html",
          "ar/privacy.html", "ar/terms.html", "pages/about.html", "ar/about.html", "404.html")
 # each evidence room and the front door it returns to
 EVIDENCE = (("adii/index.html", "index.html"), ("ar/adii.html", "ar/index.html"), ("awc-os/index.html", "index.html"),
-            ("ar/awc-os.html", "ar/index.html"), ("cythercad/index.html", "index.html"), ("ar/cythercad.html", "ar/index.html"))
+            ("ar/awc-os.html", "ar/index.html"), ("cythercad/index.html", "index.html"), ("ar/cythercad.html", "ar/index.html"),
+            ("hidaa/index.html", "index.html"), ("ar/hidaa.html", "ar/index.html"))
 REVIEWED_PUBLICATION = {
     "adii/": {"adii/index.html", "adii/favicon.svg", "adii/fonts/OFL.txt", "adii/fonts/ibm-plex-mono-400.woff2",
               "adii/fonts/newsreader-variable.woff2", "adii/fonts/public-sans-variable.woff2", "adii/poster.jpg",
+              # the three faces' Latin Extended subsets (2026-11-30: the Ā of HIDĀ), beside the subsets they extend
+              "adii/fonts/ibm-plex-mono-400-ext.woff2", "adii/fonts/newsreader-variable-ext.woff2", "adii/fonts/public-sans-variable-ext.woff2",
               "adii/replay.mp4"},
     "awc-os/": {"awc-os/index.html", "awc-os/media/AWC_OS_film_ar.mp4", "awc-os/media/AWC_OS_film_en.mp4",
                 "awc-os/media/poster-ar.jpg", "awc-os/media/poster-en.jpg"},
     "cythercad/": {"cythercad/index.html"},
+    # HIDĀ (2026-11-30): its room, the launch film (the film kit's out/hidaa_launch.mp4 at 720 by 900) and the film's first frame
+    "hidaa/": {"hidaa/index.html", "hidaa/media/hidaa-film.mp4", "hidaa/media/poster.jpg"},
     # Both looked flat (2026-10-25): its page, its sequence in both orientations and the stills that stand in for it
     # (tools/render-flat.py, tools/encode-flat.py)
     "flat/": {"flat/index.html", "flat/media/flat-landscape.mp4", "flat/media/flat-portrait.mp4", "flat/media/plate.json",
@@ -714,7 +720,7 @@ class SiteContractTests(unittest.TestCase):
             return words(found[0])
         limit = lambda room: words(re.search(r'<p class="limit">(.*?)</p>', page(room), re.S).group(1))
         for system, room, arabic in (("adii", "adii/index.html", "ar/adii.html"), ("awc-os", "awc-os/index.html", "ar/awc-os.html"),
-                                     ("cythercad", "cythercad/index.html", "ar/cythercad.html")):
+                                     ("cythercad", "cythercad/index.html", "ar/cythercad.html"), ("hidaa", "hidaa/index.html", "ar/hidaa.html")):
             with self.subTest(system=system):
                 english = status("index.html", system)
                 self.assertTrue(limit(room).startswith(english), room)
@@ -743,7 +749,7 @@ class SiteContractTests(unittest.TestCase):
         takes it or what it holds out of the flow or out of sight, and js/film.js names nothing on the page but the film's."""
         for page in ("index.html", "ar/index.html"):
             rows = re.findall(r'<section class="system" id="([\w-]+)"[^>]*>(.*?)</section>', (ROOT / page).read_text(encoding="utf-8"), re.S)
-            self.assertEqual([i for i, _ in rows], ["adii", "awc-os", "cythercad"], page)
+            self.assertEqual([i for i, _ in rows], ["adii", "awc-os", "cythercad", "hidaa"], page)
             for system, row in rows:
                 self.assertEqual([len(re.findall(p, row)) for p in ("<small ", "<h3 ", '<p class="cond">', '<a class="route" ')], [1, 1, 1, 1], (page, system))
         css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
@@ -949,6 +955,7 @@ class SiteContractTests(unittest.TestCase):
                                       ("adii/index.html", "en", None), ("ar/adii.html", "ar", "rtl"),
                                       ("awc-os/index.html", "en", None), ("ar/awc-os.html", "ar", "rtl"),
                                       ("cythercad/index.html", "en", None), ("ar/cythercad.html", "ar", "rtl"),
+                                      ("hidaa/index.html", "en", None), ("ar/hidaa.html", "ar", "rtl"),
                                       ("flat/index.html", "en", None), ("ar/flat.html", "ar", "rtl"),
                                       ("pages/privacy.html", "en", None), ("ar/privacy.html", "ar", "rtl"),
                                       ("pages/terms.html", "en", None), ("ar/terms.html", "ar", "rtl"),
@@ -960,7 +967,7 @@ class SiteContractTests(unittest.TestCase):
         """Each page and its Arabic counterpart declare both as alternates (hreflang) and link each other visibly, the link
         marked with the language it leads to."""
         for en, ar in (("index.html", "ar/index.html"), ("contact.html", "ar/contact.html"), ("adii/index.html", "ar/adii.html"),
-                       ("awc-os/index.html", "ar/awc-os.html"), ("cythercad/index.html", "ar/cythercad.html"),
+                       ("awc-os/index.html", "ar/awc-os.html"), ("cythercad/index.html", "ar/cythercad.html"), ("hidaa/index.html", "ar/hidaa.html"),
                        ("flat/index.html", "ar/flat.html"), ("pages/privacy.html", "ar/privacy.html"), ("pages/terms.html", "ar/terms.html"),
                        ("pages/about.html", "ar/about.html")):
             for page, other, lang in ((en, ar, "ar"), (ar, en, "en")):

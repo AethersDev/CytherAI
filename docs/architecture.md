@@ -8,7 +8,7 @@ framework, package graph, bundle, or server application.
 The homepage is **the film** (since 2026-10-12; since 2026-11-23 Nightfall, 15.125 seconds, where a twelve-second film
 stood: `backup/front-door-film-v1/`), rendered offline and
 silent, with its statement as HTML over it; then, on the identity's paper and in the page's own flow (since 2026-11-25),
-the principle, the three systems, each with its words, its condition and one route into its evidence, and the
+the principle, the four systems, each with its words, its condition and one route into its evidence, and the
 invitation. From 2026-10-20 until then a second scene, the passage, went on under the scroll (`backup/passage-v1/`). Its
 predecessors are retired whole, each a verbatim snapshot with every verifier that established its laws and its own
 `verify.sh`: **THE UNHAPPENED** to `backup/unhappened-v1/` (commit `011ffd0`; this guide as
@@ -21,7 +21,7 @@ nothing of their design is carried into the front door.
 
 ```mermaid
 flowchart TD
-  I["index.html — the film's statement; on paper, the principle, the three systems, the invitation"] --> CSS2["css/film.css"]
+  I["index.html — the film's statement; on paper, the principle, the four systems, the invitation"] --> CSS2["css/film.css"]
   I --> F["js/film.js — the film, the worker"]
   F --> MED["film/ — two films, each with its first frame and its last"]
   F --> SW["sw.js registration"]

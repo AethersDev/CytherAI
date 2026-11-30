@@ -4,6 +4,7 @@ ar/contact.html
 ar/adii.html
 ar/awc-os.html
 ar/cythercad.html
+ar/hidaa.html
 ar/flat.html
 ar/privacy.html
 ar/terms.html
@@ -43,6 +44,9 @@ adii/fonts/OFL.txt
 adii/fonts/ibm-plex-mono-400.woff2
 adii/fonts/newsreader-variable.woff2
 adii/fonts/public-sans-variable.woff2
+adii/fonts/ibm-plex-mono-400-ext.woff2
+adii/fonts/newsreader-variable-ext.woff2
+adii/fonts/public-sans-variable-ext.woff2
 fonts/OFL.txt
 fonts/ibm-plex-sans-arabic-300.woff2
 fonts/ibm-plex-sans-arabic-400.woff2
@@ -54,6 +58,9 @@ awc-os/media/AWC_OS_film_en.mp4
 awc-os/media/poster-ar.jpg
 awc-os/media/poster-en.jpg
 cythercad/index.html
+hidaa/index.html
+hidaa/media/hidaa-film.mp4
+hidaa/media/poster.jpg
 flat/index.html
 flat/media/flat-landscape.mp4
 flat/media/flat-portrait.mp4

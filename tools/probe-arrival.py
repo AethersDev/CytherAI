@@ -9,7 +9,7 @@ paint    First paint, under Lighthouse's presets as DevTools applies them, no ca
          stand before the film; the largest contentful paint is within GOOD on the desktop; no layout shift.
 opening  On an ordinary link, the frame shown before the film plays is the film's first, not its last: until 2026-11-25 the
          film's ending stood there, so it showed before its opening.
-route    *The three systems*, pressed while the film plays (0.3 s and 5 s in) and again from the page's foot, brings the principle
+route    *The four systems*, pressed while the film plays (0.3 s and 5 s in) and again from the page's foot, brings the principle
          in under the bar and, the film out of view, stops it.
 read     Read on in the film's company: the film plays while any of it is in view; the page under it is on paper, with no scene
          behind it, and each system's words and route are on show and what a pointer reaches, in the page's own order.
@@ -178,7 +178,7 @@ def read(tab, origin):
 def anchor(tab, origin):
     for lang, _ in LANGS:
         for spec in (DESK, PHONE):
-            for frag in ("principle", "adii", "awc-os", "cythercad"):
+            for frag in ("principle", "adii", "awc-os", "cythercad", "hidaa"):
                 fresh(tab, spec, f"{origin}{lang}#{frag}")
                 time.sleep(0.5)
                 up = tab.js(FIRST_UP)
