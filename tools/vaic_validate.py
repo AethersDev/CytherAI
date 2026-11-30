@@ -165,8 +165,17 @@ def load_json(path: Path) -> dict[str, Any]:
     return value
 
 
+def read_tree(path: Path) -> str:
+    """A file of the tree under judgment, as text. Absent or not UTF-8, it is the data's defect, as a corpus that cannot be
+    loaded is: until the audit of 2026-10-29 it escaped as the exception and was reported as the validator's own failure."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise CorpusError(f"cannot read {path.name}: {exc}") from exc
+
+
 def current_build(root: Path) -> str:
-    source = (root / "index.html").read_text(encoding="utf-8")
+    source = read_tree(root / "index.html")
     match = re.search(r'<meta name="build-hash" content="([0-9A-F]+)">', source)
     if not match:
         raise CorpusError("index.html: build-hash meta not found")
@@ -221,7 +230,7 @@ def deploy_paths(root: Path) -> list[str]:
     declaration = root / "deploy.paths"
     if not declaration.is_file():
         return []
-    return sorted(line.strip() for line in declaration.read_text(encoding="utf-8").splitlines()
+    return sorted(line.strip() for line in read_tree(declaration).splitlines()
                   if line.strip())
 
 
@@ -282,7 +291,7 @@ def evidence_defect(root: Path, reference: str, observed_build: str, historical:
         return f"cites missing file {path_text}"
     path = present[0]
     if not separator:
-        return None
+        return f"cites {path_text} without an anchor"   # a file is not an observation: cited whole, the ledger's own checks below never ran
     if path.suffix == ".json":
         try:
             document = json.loads(path.read_text(encoding="utf-8"))

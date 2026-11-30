@@ -142,8 +142,9 @@ def append(root: Path = ROOT, corpus: Path = CORPUS, harness=HARNESS, today: str
     raw = corpus.read_text(encoding="utf-8")
     parsed = json.loads(raw)
     cand = parsed["candidate"]
-    if cand["build_identity"] != VAIC.build_identity(root):
-        raise VAIC.CorpusError("candidate is stale: stamp before appending")
+    stale = [key for key, value in candidate_identity(root).items() if cand.get(key) != value]
+    if stale:                                   # a receipt is bound to every one of them, so each must be the tree's
+        raise VAIC.CorpusError("candidate is stale (%s): stamp before appending" % ", ".join(stale))
     today = today or datetime.date.today().isoformat()
     expected, added = copy.deepcopy(parsed), []
     for row, erow in zip(parsed["obligations"], expected["obligations"]):

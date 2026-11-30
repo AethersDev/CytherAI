@@ -6,7 +6,9 @@
 Serves <dist-dir> as the origin root (byte ranges answered, so the films seek) and drives headless Chrome over the
 DevTools Protocol, a fresh profile per page. Before any page script, requestAnimationFrame calls are counted and
 setTimeout/setInterval callbacks are counted when they fire; a video counts as playing if it played at any moment of
-the window. Autoplay is allowed. In each profile: wait for the film's still state (body[data-state=still]); scroll
+the window. Autoplay is allowed. In each profile: wait for the film's still state (body[data-state=still]), which must come
+by itself within 30 s (the read that follows settles any film: until the audit of 2026-10-29 was acted on, a film that
+never ended passed by it); scroll
 through the page, section by section, to its foot, reset the counts and wait 3 s; then press Replay at the top (the
 stimulus: a visitor may ask for the film again, under reduced motion too) and, a second later, read on to the foot: the
 film, out of view, stops; reset and count 3 s again. Each page then reads the worker's caches, its control after a
@@ -222,7 +224,7 @@ def observe(tab, origin, page, width, height, dpr, mobile, reduced):
     row["external_requests"] = [u for u in tab.requests if not u.startswith(origin + "/")]
     row["console_errors"] = tab.errors
     quiet = {"raf": 0, "timers": 0, "playing": 0, "state": "still"}
-    row["pass"] = (row["settled_3s"] == quiet and row["resettled_3s"] == quiet
+    row["pass"] = (row["film_settled_after_s"] is not None and row["settled_3s"] == quiet and row["resettled_3s"] == quiet
                    and row["after_stimulus"]["state"] == "film" and row["after_stimulus"]["playing"] == 1 and row["after_stimulus"]["raf"] == 0
                    and row["state_at_1s"] == ("still" if reduced else "film") and row["no_js_class_removed"]
                    and not row["external_requests"] and not row["console_errors"])

@@ -30,6 +30,9 @@ python3 tools/test-site.py
 echo "[verify] the build and the publish, against what goes wrong round them"
 python3 tools/test-release.py
 
+echo "[verify] the film encoder, against frames that are not all there"
+python3 tools/test-encode.py
+
 echo "[verify] derived asset receipts"
 python3 tools/test-assets.py
 
@@ -42,5 +45,8 @@ python3 tools/test-record.py
 
 echo "[verify] the origin check, against answers that are wrong (offline)"
 python3 tools/test-origin.py
+
+echo "[verify] the browser probes' verdicts, against pages that are wrong (no browser)"
+python3 tools/test-probes.py
 
 echo "[verify] all non-browser checks pass"

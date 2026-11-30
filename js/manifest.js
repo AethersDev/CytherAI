@@ -68,11 +68,14 @@ const MANIFEST = {
    a completion figure on prompts the decoding had been tuned on. The six rows as first printed
    are backup/cold-paper-v1/pages/brief.html. */
 const VALIDATION = [
-  { id: "T2C192-INV-1-384", mark: "log", metric: "Invalid parts · CytherAI’s test, April 2026 · 192 descriptions from the Text2CAD dataset, two parts each",
-    cyther: "1 of 384" }
+  { id: "T2C192-INV-1-384", mark: "log", date: "April 2026", date_ar: "أبريل 2026", descriptions: "192", cyther: "1 of 384" }
 ];
-/* the Arabic room prints the figure in Arabic word order, derived from the same string: one authority */
-for (const r of VALIDATION) r.ar = r.cyther.replace(" of ", " من ");
+/* the Arabic room prints the figure in Arabic word order, derived from the same string: one authority. The metric names the
+   test by its date and its descriptions, which a room's own sentences print too: each is a field, and the metric is made of them */
+for (const r of VALIDATION) {
+  r.ar = r.cyther.replace(" of ", " من ");
+  r.metric = "Invalid parts · CytherAI’s test, " + r.date + " · " + r.descriptions + " descriptions from the Text2CAD dataset, two parts each";
+}
 
 /* ================= projections — every manifest fact the pages print =================
    tools/project-manifest.py writes these strings into the marked elements of pages/brief.html

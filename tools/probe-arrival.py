@@ -37,6 +37,12 @@ swap     The header takes its rows from the first paint: at the widths round whe
          blocked (the fallback a cold first paint lays out in) as with them loaded, on both front doors, contact pages and
          Both looked flat. Until 2026-11-28 the narrower fallback kept one row 10 px further, and the face's arrival moved
          the whole page 35 px (CLS 0.15 to 0.31 on a cold visit at 430 px in Arabic and 446 in English).
+arabic   Arabic, on every page that sets any, is never letter-spaced or upper-cased (spacing breaks the joins), and a block of it on
+         a page in another language (the 404's Arabic half) is in the Arabic face throughout. Until the audit of 2026-10-29 the
+         instrument's readout on the Arabic Both looked flat was spaced by 0.24 px, and the 404's Arabic sentence and links stood
+         in a system face under a heading in the site's. Not held to the face, and in a system face today: an Arabic word or name
+         inside a sentence of an English page (the header's link to the other language among them), which alone would fetch the
+         face there, and the table headings of the Arabic rooms of ADII and HIDĀ.
 
 Serves <dist-dir> as probe-settle.py does. Writes <out-dir>/arrival.json; exits 0 on PASS, 1 on FAIL.
 """
@@ -392,6 +398,19 @@ def targets(tab, origin):
 
 
 
+def arabic(tab, origin):
+    wrong = """(w => { const out = []; for (let n; n = w.nextNode();) { const e = n.parentElement, cs = getComputedStyle(e);
+      if (!/[\\u0600-\\u06FF]/.test(n.textContent) || ['SCRIPT', 'STYLE'].includes(e.tagName)) continue;
+      const isle = e.closest('[lang="ar"]'), block = isle && isle !== document.documentElement && !['SPAN', 'A'].includes(isle.tagName);
+      const why = [parseFloat(cs.letterSpacing) ? 'spaced ' + cs.letterSpacing : '', cs.textTransform !== 'none' ? cs.textTransform : '',
+                   block && !/\\bArabic\\b/.test(cs.fontFamily) ? 'face ' + cs.fontFamily : ''].filter(Boolean);
+      if (why.length) out.push([n.textContent.trim().slice(0, 20), ...why]); } return out; })(document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT))"""
+    for page in NAV_PAGES + ["404.html"]:
+        fresh(tab, DESK, origin + "/" + page)
+        found = tab.js(wrong)
+        record("arabic", not found, page="/" + page, wrong=found)
+
+
 def swap(tab, origin):
     head = "Math.round(document.querySelector('header').getBoundingClientRect().height)"
     for path in ("/", "/ar/", "/contact.html", "/ar/contact.html", "/flat/", "/ar/flat.html"):
@@ -413,7 +432,7 @@ origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, route, read, anchor, bar, nav, ghost, edges, contact, layout, targets, swap):
+    for step in (paint, opening, route, read, anchor, bar, nav, ghost, edges, contact, layout, targets, arabic, swap):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)

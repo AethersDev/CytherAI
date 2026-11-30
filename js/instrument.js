@@ -34,7 +34,7 @@ function biAdmit(at, tk) {
     return { ok: true, close: true };
   }
   if (tk.k !== at.axis) return { ok: false, why: "AXIS ORDER" };
-  if (tk.mg > 4) return { ok: false, why: "ARG RANGE" };
+  if (!Number.isInteger(tk.mg) || tk.mg < 1 || tk.mg > 4 || (tk.sg !== 1 && tk.sg !== -1)) return { ok: false, why: "ARG RANGE" };   /* a whole number of units: the walk steps by one */
   const nx = tk.k === "H" ? at.x + tk.sg*tk.mg : at.x, ny = tk.k === "V" ? at.y + tk.sg*tk.mg : at.y;
   if (nx < 0 || nx > BI_G || ny < 0 || ny > BI_G) return { ok: false, why: "BOUNDS" };
   const pts = biRas(at.x, at.y, nx, ny);
@@ -42,22 +42,22 @@ function biAdmit(at, tk) {
   return { ok: true, pts, nx, ny };
 }
 function biKernel(toks) {   /* independent rebuild (it shares biRas and the grid with biAdmit, no state) — the second opinion every program gets */
-  let x = BI_O, y = BI_O, axis = "H", nseg = 0; const cov = new Set([BI_O+","+BI_O]); let closed = false;
+  let x = BI_O, y = BI_O, axis = "H"; const cov = new Set([BI_O+","+BI_O]); let closed = false;
   for (const tk of toks) {
     if (closed) return false;
     if (tk.k === "Z") {
-      if (nseg < 3 || ((x === BI_O) === (y === BI_O))) return false;
+      if ((x === BI_O) === (y === BI_O)) return false;   /* no rule of three segments: each at least 1 long, a shorter program fails here or on the next line */
       if (((x !== BI_O) ? "H" : "V") !== axis) return false;
       const pts = biRas(x, y, BI_O, BI_O);
       for (const p of pts) { if (p !== BI_O+","+BI_O && cov.has(p)) return false; }
       closed = true; continue;
     }
-    if (tk.k !== axis || tk.mg > 4) return false;
+    if (tk.k !== axis || !Number.isInteger(tk.mg) || tk.mg < 1 || tk.mg > 4 || (tk.sg !== 1 && tk.sg !== -1)) return false;
     const nx = tk.k === "H" ? x + tk.sg*tk.mg : x, ny = tk.k === "V" ? y + tk.sg*tk.mg : y;
     if (nx < 0 || nx > BI_G || ny < 0 || ny > BI_G) return false;
     const pts = biRas(x, y, nx, ny);
     for (const p of pts) { if (cov.has(p)) return false; }
-    pts.forEach(p => cov.add(p)); x = nx; y = ny; axis = axis === "H" ? "V" : "H"; nseg++;
+    pts.forEach(p => cov.add(p)); x = nx; y = ny; axis = axis === "H" ? "V" : "H";
   }
   return closed;
 }
@@ -106,7 +106,7 @@ function judge(toks) {
   for (let i = 0; i < toks.length; i++) {
     const tk = toks[i], r = biAdmit(at, tk);
     if (!r.ok) return { ok: false, at: i, why: r.why, x: at.x, y: at.y };
-    if (r.close) return biKernel(toks.slice(0, i + 1)) ? { ok: true, at: i, why: null, kernel: true } : { ok: false, at: i, why: "KERNEL", x: at.x, y: at.y };
+    if (r.close) return biKernel(toks) ? { ok: true, at: i, why: null, kernel: true } : { ok: false, at: i, why: "KERNEL", x: at.x, y: at.y };
     r.pts.forEach(p => at.cov.add(p)); at.x = r.nx; at.y = r.ny; at.axis = at.axis === "H" ? "V" : "H"; at.nseg++;
   }
   return { ok: false, at: toks.length, why: "CLOSURE", x: at.x, y: at.y };   /* never closed */

@@ -223,6 +223,16 @@ class PublishTests(Fixture):
         self.assertFalse((self.root / "dist").exists(), "a publish builds in a directory of its own")
         self.assertEqual(list(self.scratch.iterdir()), [], "and clears it away")
 
+    def test_a_publishers_ignore_rules_take_no_file_out_of_the_artifact(self) -> None:
+        """The artifact is committed in a repository of its own, where the publisher's own ignore rules applied: a served file
+        one of them matched was left out of gh-pages and the publish reported success (the audit of 2026-10-29)."""
+        config, ignore = self.tmp / "gitconfig", self.tmp / "ignore"
+        ignore.write_text("*.js\n", encoding="utf-8")
+        config.write_text(f"[core]\n\texcludesFile = {ignore}\n", encoding="utf-8")
+        run = self.publish(GIT_CONFIG_GLOBAL=str(config))
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(sorted(git(self.origin, "ls-tree", "-r", "--name-only", "gh-pages").split("\n")), sorted(SERVED))
+
     def test_the_second_of_two_publishers_stops(self) -> None:
         """Both fetched the same live artifact. The other one pushes after this run has fetched and before it pushes
         (here: as this run commits its artifact). This run must stop, and the other's artifact stay live."""

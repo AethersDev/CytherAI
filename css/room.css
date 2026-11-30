@@ -85,7 +85,7 @@ body>footer{display:flex;justify-content:space-between;align-items:center;gap:16
 @media(max-width:860px){.arrival{grid-template-columns:1fr;grid-template-areas:"head" "limit" "fig" "body"}.arrival figure{margin-top:28px}}
 @media(max-width:760px){header{min-height:56px;padding:10px 20px}.side{gap:12px}.logo{height:30px}.top{font-size:13px;padding-block:4px 5px}main{padding:24px 20px 0}h1{font-size:32px}p{font-size:16px}section{margin-top:64px}body>footer{margin-top:80px;padding:0 20px 32px}}
 /* Arabic: its type, never letter-spaced, taller lines; a Latin name keeps its own order */
-:lang(ar) body{font-family:Arabic,Public,sans-serif}
+:lang(ar) body,section:lang(ar){font-family:Arabic,Public,sans-serif}   /* and a block of Arabic on a page in another language: the 404's */
 :lang(ar) :is(.label,figcaption,body>footer){font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}
 :lang(ar) :is(h1,h2){font-family:Arabic,sans-serif;font-weight:300;letter-spacing:0;line-height:1.45;text-wrap:balance}
 :lang(ar) p{line-height:1.85}:lang(ar) .words td{font-family:Arabic,Public,sans-serif;line-height:1.85}:lang(ar) textarea{font-family:Arabic,Public,sans-serif}
