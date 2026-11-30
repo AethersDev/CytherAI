@@ -3378,6 +3378,65 @@ line's breaks end it is not tested. The cells to test them on are the fifteen, n
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_4B2E2CEA6373C706`), 79 of 79 served paths matching the artifact.
 
+## 5av. HIDĀ, the fourth system: its room, its row and its film — 2026-11-30
+
+Build `0D3D835CE8BBC9C7` (`#reading_ink_0D3D835CE8BBC9C7`, `#film_settle_0D3D835CE8BBC9C7`). It follows the live `4B2E2CEA6373C706`.
+
+**The direction** (the owner, 2026-11-30): HIDĀ launches on LinkedIn with the owner's table, infrastructure card and caption as
+written. The caption ends at `https://cytherai.com`, so the site says what HIDĀ is, and shows the film, before the post goes up: a
+room for HIDĀ with the film and the table, and its row on the front door, in both languages. The plan is the film kit's
+`LAUNCH_PLAN.md` (`~/Desktop/project/HIDAA-film-kit`, outside this repository). No patent is being filed for it.
+
+**What changed.**
+- **The rooms**, `hidaa/index.html` and `ar/hidaa.html`. The arrival is the caption's own sentence (*We took a local language model
+  from 22/51 to 38/51 on authorized task completion without changing a single weight.*), what HIDĀ is, and its limit beside the
+  film. The limit opens on its status and then says what the 51 are: typed Saudi-Arabic payment conversations with scripted
+  approvals on a simulated bank, not speech, people or real money; standalone and HIDĀ are two complete application workflows; the
+  GPT and Claude models ran through their makers' APIs; no other voice product was tested and none is compared. Then the table as
+  text (four models standalone, 22, 42, 48 and 48, and 38 each inside HIDĀ; 46 of 51 across six), the limit of that reading (a
+  stand-in that always proposes the right answer stops at 43), the local stack's four figures, and the film as text.
+- **The film**, `hidaa/media/hidaa-film.mp4`: the kit's launch cut (`out/hidaa_launch.mp4`, 1080 × 1350) at 720 × 900, H.264 and
+  AAC with the index first, 47.7 s, 4,470,058 bytes; `poster.jpg` is its table frame. It plays only when asked (`controls`,
+  `preload="metadata"`), and the rooms run no script: their policy is CytherCAD's room's with `media-src 'self'`. Its one spoken
+  line is on screen in Arabic and English, and the room gives the whole film as text. A 4:5 film takes `.tall` (`css/room.css`),
+  which sets its width from the window's height, so it is whole in the window: 558 × 698 at 1440 × 900, 350 × 438 at 390 × 844. The
+  first candidate gave `<video>` its `width` and `height`; the height won over `aspect-ratio` and left a blank band, so the
+  attributes went.
+- **The front doors**: a fourth row, `#hidaa`, with HIDĀ's README's two lines (*Hear the intent. Verify the action.* · «يفهم ما يُقال،
+  ويتحقق قبل أن يفعل.»), its words, its status and *See the benchmark →*. *Three systems* became *four* in 18 places over 12 served
+  files (the principle's line, the opening's link, each room's way back, the 404), and in the probes that name the anchors.
+- **The brief** has HIDĀ's section after SijilOS, and its opening names it; **the About pages** have one sentence.
+- **Ā.** The three Latin subsets hold no Ā, so the name fell back to a system face: unnoticed in the sans, an A and a loose macron
+  in the brief's serif heading. The same faces' Latin Extended subsets are `adii/fonts/*-ext.woff2`, as their source distributes
+  them and not subset here, at the versions of the subsets they extend (Newsreader 1.003, Public Sans 2.001, IBM Plex Mono 2.3;
+  the first two shipped subsets still match that source byte for byte). They are 113,780 bytes together and are declared after
+  the three with their `unicode-range`. A page that sets no such letter fetches none (CytherCAD's
+  room: the three it always did); the worker holds them, since both front doors and the brief set one.
+- `deploy.paths`: 79 files to 86 (the two rooms, the film, the poster, the three subsets). `sitemap.xml`: the two rooms.
+  `tools/test-site.py` holds HIDĀ's rooms, evidence, reviewed publication set, status sentence and language pair as it holds the
+  others'.
+
+**Where the figures come from.** The owner's table, card and caption, each figure checked on 2026-11-30 against the benchmark's
+saved runs and listed in the kit's `FACTS.md`. HIDĀ's repository is not published, so the site's figures are literals with no
+projection behind them, as ADII's are; `js/manifest.js` stays CytherCAD's.
+
+**Checked, on this build.**
+- `./verify.sh` passes; `tools/test-site.py`, 43 tests.
+- `tools/probe-ink.py` (CY-SEM-003): PASS, 6,338 element samples over 24 profiles, worst 4.99:1 (Chrome/158.0.8127.37), `hidaa`
+  among each profile's samples. `tools/probe-settle.py` (CY-TEMP-001): PASS; the worker holds this build and serves it offline.
+  Both recorded.
+- `tools/probe-arrival.py`: PASS, 245 rows; `#hidaa` opens on its row on both doors, and both rooms' bars lead where they say.
+- `tools/probe-return.py --from` the live build, `--no-ios`: 26 rows; the one row §5at describes fails, and only that one.
+- Safari's engine (Playwright's WebKit 27.2, not Safari): in both rooms the film plays and seeks (720 × 900, 47.67 s), at the sizes
+  above, with the pages logging nothing; both doors open on `#hidaa`. The one console line seen there is the capture tool's own
+  screenshot style, which the policy refuses; a load and a play without a screenshot log nothing, on this build and the live one.
+- Looked at in Chromium at 1440 × 900 and 390 × 844: both rooms whole, both doors' rows, the brief's section, the About sentences.
+  No sideways scroll.
+
+**Not done, and not claimed.** Safari itself, a real phone, a screen reader. `tools/probe-ios.py`, `tools/probe-flat.py` and
+`tools/probe-turn.py` were not run: no script or style of the film's or the instrument's moved. The Arabic copy is a draft in Modern
+Standard Arabic for the owner to refine. If the cut changes, the room's film is encoded again and the build with it.
+
 ## 5e. CY-TEMP-002 — the unfamiliar-viewer review (protocol)
 
 > **Superseded on 2026-10-12 with THE UNHAPPENED.** CY-TEMP-002 governed motion that

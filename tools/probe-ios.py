@@ -13,7 +13,7 @@ rest     With the film over, the frame holds: the middle of two screenshots four
          on each of TRIALS loads. No script can see this: until 2026-11-05 a clip reported itself paused at 0 and went on showing
          frames on 8 of 10 loads (the passage, retired on 2026-11-25; Both looked flat's is sought after its pause, and held below).
 words    Opened on the principle or a system, its heading is shown under the bar, the film not playing, and the frame holds.
-press    *The three systems ↓* brings the principle in and, out of view, the film stops; the invitation's address is a mailto: link.
+press    *The four systems ↓* brings the principle in and, out of view, the film stops; the invitation's address is a mailto: link.
 flat     Both looked flat's frame holds at rest, as the film's does.
 glass    Its instrument, upright (the Simulator cannot be turned by a script, and takes no scripted finger, so this is geometry and style): ready, on
          touch-action none, under the fixed bar, *Talk to us* what a pointer reaches, and the reading in view with the glass at the window's foot.
@@ -133,7 +133,7 @@ with tempfile.TemporaryDirectory() as t:
             record("film", passed, page=base, at_2s=first and {k: first[k] for k in ("state", "statement", "bar", "talk", "film")}, film_at_6s=mid and mid["film"], at_18s=end and end["state"], errors=end and end["errors"])
             moved = drift(OUT / f"{tag}-18.png", OUT / f"{tag}-22.png") if "18" in got and "22" in got else None
             record("rest", moved is not None and moved <= HOLD, page=base, trial=trial, moved_levels=moved, bound=HOLD)
-        for frag in ("principle", "adii", "awc-os", "cythercad"):
+        for frag in ("principle", "adii", "awc-os", "cythercad", "hidaa"):
             tag = f"{lang}-{frag}"
             got = visit(origin, device["udid"], f"{base}?t={tag}&at=3,7#{frag}", tag, ("3", "7"))
             a, b = got.get("3"), got.get("7")

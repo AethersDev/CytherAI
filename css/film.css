@@ -1,6 +1,10 @@
 @font-face{font-family:Public;src:url(../adii/fonts/public-sans-variable.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:News;src:url(../adii/fonts/newsreader-variable.woff2) format("woff2");font-weight:200 800}
 @font-face{font-family:Plex;src:url(../adii/fonts/ibm-plex-mono-400.woff2) format("woff2")}
+/* the same three faces' Latin Extended subsets, fetched only by a page that sets a letter of theirs (the Ā of HIDĀ, 2026-11-30) */
+@font-face{font-family:Public;src:url(../adii/fonts/public-sans-variable-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:News;src:url(../adii/fonts/newsreader-variable-ext.woff2) format("woff2");font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;src:url(../adii/fonts/ibm-plex-mono-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-300.woff2) format("woff2");font-weight:300}
 @font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-400.woff2) format("woff2");font-weight:400}
 /* one environment whatever the device's theme (the owner, 2026-10-20): the film, dark, at the head of a page on the identity's
@@ -47,7 +51,7 @@ header{position:absolute;top:0;inset-inline:0;height:92px;z-index:3;display:flex
    fallback face, narrower, which kept one row 10 px further and gave way when the face arrived, the whole page 35 px down; and the
    Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28) */
 html{scroll-padding-top:72px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){html{scroll-padding-top:0}}   /* what focus or an anchor brings in view stands clear of the bar, in one row or two */
-/* the page on paper: the principle, the three systems, the invitation. Each system is a row, its name, what it is for, then what it
+/* the page on paper: the principle, the four systems, the invitation. Each system is a row, its name, what it is for, then what it
    does, its condition and its route, always on show; narrow, they stack */
 .paper{position:relative;padding:0 5vw;background:var(--paper);color:var(--ink);--ground:var(--paper);--ink:#16161a;--soft:#4a4741;--dim:#6b675f;--warm:#16161a;--rule:#807a70;--hover:#4a4741}
 .paper>section{max-width:1296px}.paper small{display:block;color:var(--dim)}

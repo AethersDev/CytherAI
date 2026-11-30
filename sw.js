@@ -3,7 +3,7 @@
  * reads what is published; a file named by its bytes (?v=) from the cache. No install prompts. No app-store energy. Just offline capability.
  */
 
-var CACHE = 'cytherai-substrate-4B2E2CEA6373C706';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
+var CACHE = 'cytherai-substrate-0D3D835CE8BBC9C7';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
 
 /* "/" when the worker is served from the origin root, as docs/deploy.md requires. */
 var SCOPE = new URL('./', self.location).pathname;
@@ -25,16 +25,19 @@ var ASSETS = [
   // cannot play (offline included), and the fonts it draws
   // its type with (shared with adii/)
   'js/film.js?v=0c3ad3e6295b',
-  'css/film.css?v=c2c13b0daf68',
+  'css/film.css?v=c12501f9bf29',
   'film/nightfall-landscape.jpg',
   'film/nightfall-portrait.jpg',
   'adii/fonts/newsreader-variable.woff2',
   'adii/fonts/public-sans-variable.woff2',
   'adii/fonts/ibm-plex-mono-400.woff2',
+  'adii/fonts/newsreader-variable-ext.woff2',
+  'adii/fonts/public-sans-variable-ext.woff2',
+  'adii/fonts/ibm-plex-mono-400-ext.woff2',
   'fonts/ibm-plex-sans-arabic-300.woff2',
   'fonts/ibm-plex-sans-arabic-400.woff2',
   // the stylesheet of the rooms: the contact pages, the About pages, the brief and the legal pages above draw with it
-  'css/room.css?v=76cb8a39b2d2',
+  'css/room.css?v=2e0d5af7236a',
   'manifest.webmanifest',
   // the logo in every header (tools/render-mark.py), named by its bytes like the stylesheets
   'assets/logo/cytherai-ink.svg?v=d84165ce30d6',

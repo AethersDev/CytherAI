@@ -52,7 +52,8 @@
     "2A08C6343A217562",
     "42BC6F2AF51A0AE2",
     "A5959C81CF4FA717",
-    "4B2E2CEA6373C706"
+    "4B2E2CEA6373C706",
+    "0D3D835CE8BBC9C7"
   ],
   "observed_at": "2026-08-14",
   "evaluator": {
@@ -37515,6 +37516,707 @@
         21
       ],
       "headers_note": "the absences are the limits accepted in §7; Referrer-Policy is carried by every page instead"
+    },
+    "reading_ink_0D3D835CE8BBC9C7": {
+      "surface": "Nightfall, its HTML statement, links, header, note and Replay, and beneath it the principle, the four systems, the invitation and the footer on paper, on the English and Arabic homepages.",
+      "method": "Chrome holds playback at each requested film second and confirms the seek within 0.05 s. The probe samples the statement, the final still, each section on the paper and the page's foot. Paired transparent and magenta glyph captures identify the ground beneath the text for the WCAG contrast measurement.",
+      "samples": "film seconds 1.0, 2.0, 3.0, 4.2, 5.0, 5.8, 6.6, 8.0, 8.208333333333334, 8.541666666666666, 9.0, 9.9, 11.0, 12.0, 13.0, 15.0; still, principle, adii, awc-os, cythercad, hidaa, talk, foot; each in English and Arabic, under dark and light device settings, at six viewports",
+      "bound": "contrast_ratio_min 4.5 at every glyph-support pixel of every measured element",
+      "domain": "the declared seconds, sections, two languages, two device settings and six viewports only; a finite sweep licenses no universal proposition",
+      "artifact_build": "0D3D835CE8BBC9C7",
+      "observed_at": "2026-11-30",
+      "runtime": "Headless Chrome/158.0.8127.37 (macOS 27.2.1, Apple Silicon) driven over the Chrome DevTools Protocol, against dist/ served as an origin root by the probe's own static server, which answers byte ranges",
+      "harness": "tools/probe-ink.py (sha256 fd3980bf97c2…)",
+      "result": "PASS",
+      "elements_measured": 6338,
+      "worst_min": 4.99,
+      "history": "Observed on the build that brings in HIDĀ, the fourth system (the owner's launch direction, 2026-11-30): its row on both front doors (Hear the intent. Verify the action.), where the principle and the opening's link now name four systems; its room in English and Arabic with the launch film (47.7 s, 4:5, played only when asked) and the benchmark table as text; its section in the brief and a sentence on the About pages; and the three Latin faces' Latin Extended subsets beside the subsets they extend, for the Ā of its name.",
+      "profiles": {
+        "/ · dark · 1440x900 · dpr 1": {
+          "elements_measured": 273,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 596,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 1280x720 · dpr 1": {
+          "elements_measured": 249,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 596,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 178,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2083,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 259,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 4331,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 244,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2060,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 253,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2060,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 1440x900 · dpr 1": {
+          "elements_measured": 273,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 596,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 1280x720 · dpr 1": {
+          "elements_measured": 249,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 596,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 178,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2083,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 259,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 4331,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 244,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2060,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 253,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "One principle. Four systems.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2060,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 1440x900 · dpr 1": {
+          "elements_measured": 327,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 314,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 1280x720 · dpr 1": {
+          "elements_measured": 293,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 314,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 202,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1044,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 308,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2238,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 282,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1030,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 301,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1030,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 1440x900 · dpr 1": {
+          "elements_measured": 327,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 314,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 1280x720 · dpr 1": {
+          "elements_measured": 293,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 314,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 202,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1044,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 308,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 2238,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 282,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1030,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 301,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "مبدأ واحد. أربعة أنظمة.",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1030,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        }
+      }
+    },
+    "film_settle_0D3D835CE8BBC9C7": {
+      "surface": "both front doors, / and /ar/ (index.html, ar/index.html, js/film.js, css/film.css, film/)",
+      "method": "before any page script, requestAnimationFrame calls and setTimeout/setInterval callbacks are counted, the callbacks when they fire, and a video counts as playing if it played at any moment of the window; autoplay allowed; wait for the film's still state; read the page section by section to its foot, reset the counts and wait 3 s; then press Replay at the top (the stimulus) and, a second later, read on to the foot, where the film out of view must stop; reset and count 3 s again. Each page then checks the worker's caches, control after reload, and a reload with the server stopped (from /ar/ the worker registers at the site's root).",
+      "bound": "0 frames requested, 0 timer callbacks and 0 media playing for 3 s once settled, in every profile of both pages; the stimulus is answered (the film plays, and nothing else does) and the page settles again; no request leaves the origin and no console error",
+      "artifact_build": "0D3D835CE8BBC9C7",
+      "build_identity": "0D3D835CE8BBC9C7",
+      "observed_at": "2026-11-30",
+      "runtime": "Headless Chrome/158.0.8127.37 (macOS 27.2.1, Apple Silicon) driven over the Chrome DevTools Protocol, against dist/ served as an origin root by the probe's own static server, which answers byte ranges",
+      "harness": "tools/probe-settle.py (sha256 8847031ee42c…); film_settled_after_s is counted from navigation start (the film is 15.125 s)",
+      "result": "PASS",
+      "history": "Observed on the build that brings in HIDĀ, the fourth system (the owner's launch direction, 2026-11-30): its row on both front doors (Hear the intent. Verify the action.), where the principle and the opening's link now name four systems; its room in English and Arabic with the launch film (47.7 s, 4:5, played only when asked) and the benchmark table as text; its section in the brief and a sentence on the About pages; and the three Latin faces' Latin Extended subsets beside the subsets they extend, for the Ā of its name.",
+      "profiles": {
+        "/ · 1440x900 · dpr 1": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 15.37,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 15,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ · 390x844 · dpr 3 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 15.17,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 390,
+          "overflow_x": 0,
+          "requests_observed": 14,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ · 320x844 · dpr 2 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 15.16,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 320,
+          "overflow_x": 0,
+          "requests_observed": 14,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ · 1440x900 · reduced motion": {
+          "state_at_1s": "still",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 0.02,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 14,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 1440x900 · dpr 1": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 15.25,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 14,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 390x844 · dpr 3 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 15.17,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 390,
+          "overflow_x": 0,
+          "requests_observed": 13,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 320x844 · dpr 2 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 15.18,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 320,
+          "overflow_x": 0,
+          "requests_observed": 13,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 1440x900 · reduced motion": {
+          "state_at_1s": "still",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 0.03,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 13,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        }
+      },
+      "worker": {
+        "/": {
+          "caches": [
+            "cytherai-substrate-0D3D835CE8BBC9C7"
+          ],
+          "controlled_after_reload": true,
+          "offline_reload_with_the_server_stopped": {
+            "build": "0D3D835CE8BBC9C7",
+            "state": "still",
+            "statement_visible": true,
+            "poster_shown": "film/nightfall-landscape.jpg",
+            "fonts_loaded": "News,Plex,Plex,Public,Public",
+            "console_errors_besides_the_unreachable_film": []
+          }
+        },
+        "/ar/": {
+          "caches": [
+            "cytherai-substrate-0D3D835CE8BBC9C7"
+          ],
+          "controlled_after_reload": true,
+          "offline_reload_with_the_server_stopped": {
+            "build": "0D3D835CE8BBC9C7",
+            "state": "still",
+            "statement_visible": true,
+            "poster_shown": "film/nightfall-landscape.jpg",
+            "fonts_loaded": "Arabic,Arabic,Plex,Plex",
+            "console_errors_besides_the_unreachable_film": []
+          }
+        }
+      }
     }
   }
 }
