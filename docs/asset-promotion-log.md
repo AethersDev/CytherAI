@@ -168,7 +168,7 @@ state it records, and their Deployment lines describe the build identity of thei
 | SHA-256 | cytherai-ink.svg `d84165ce30d691cf3e84c187a424e7734a1e6012d8b5562248a97305027db3e4` · cytherai.svg `b6d98fce2e04827c5042b7b09a5c8efbd494bde093d43a583451599a7476bc2d` |
 | Determinism | Run twice; byte-identical. |
 | Acceptance checks | As IMG-021. |
-| Deployment | `cytherai-ink.svg`: `deploy.sh` allowlist; precached by `sw.js`; its URL names its bytes (`?v=`, `generate-integrity.sh`'s `NAMED`) in every page and in the precache. `cytherai.svg`: in the tree for `tools/render-og-film.py`, not in `deploy.paths`. |
+| Deployment | Since 2026-12-01 (every header a bar of smoked glass): `cytherai.svg`: `deploy.sh` allowlist; precached by `sw.js`; its URL names its bytes (`?v=`, `generate-integrity.sh`'s `NAMED`) in every page and in the precache. `cytherai-ink.svg`: in the tree for the Arabic card (`tools/og-card-ar.html`), not in `deploy.paths`. From 2026-11-23 to that day the two stood the other way round: the ink logo served, in every header, on paper, and the light one in the tree for the cards. |
 | Supersedes | The typed wordmark (`cyther<span>ai</span>` in Public) beside the Seal in every header (IMG-009, retired) |
 | Owner sign-off | As IMG-021 |
 

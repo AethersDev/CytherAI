@@ -13,6 +13,12 @@ rest     With the film over, the frame holds: the middle of two screenshots four
          on each of TRIALS loads. No script can see this: until 2026-11-05 a clip reported itself paused at 0 and went on showing
          frames on 8 of 10 loads (the passage, retired on 2026-11-25; Both looked flat's is sought after its pause, and held below).
 words    Opened on the principle or a system, its heading is shown under the bar, the film not playing, and the frame holds.
+status   Opened on the principle, a system or a room's section, nothing of the page stands under the status bar: its ground there
+         is one colour (a strip of it at each side of the window, clear of the clock and the marks, spreads at most STATUS levels). iOS draws a page on
+         under the status bar unless a fixed or sticky element it can hit stands at the window's top edge; the header floats clear
+         of that edge since 2026-12-01, and on the first build of it *Play the film* stood over the Wi-Fi and battery marks at the
+         principle's address, and the principle's headline under the clock at a system's. Read on a phone with a notch or an
+         island, whose status area is at least 5.6% of the screen's height.
 press    *The four systems ↓* brings the principle in and, out of view, the film stops; the invitation's address is a mailto: link.
 flat     Both looked flat's frame holds at rest, as the film's does.
 glass    Its instrument, upright (the Simulator cannot be turned by a script, and takes no scripted finger, so this is geometry and style): ready, on
@@ -29,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("settle", HERE / "probe-settle.py")   # its server: byte ranges, as the films are fetched
 ps = importlib.util.module_from_spec(spec); spec.loader.exec_module(ps)
 DIST, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
-HOLD, TRIALS, REPORTS, rows, ok = 2.0, 3, [], [], True
+HOLD, STATUS, TRIALS, REPORTS, rows, ok = 2.0, 6, 3, [], [], True
 DIAG = r"""(function () {
   var q = new URLSearchParams(location.search), tag = q.get('t'), errors = [];
   addEventListener('error', function (e) { errors.push(String(e.message || (e.target && e.target.src))); }, true);
@@ -103,6 +109,15 @@ def drift(a, b):
     return round(sum(abs(p - q) for p, q in zip(x, y)) / len(x), 2)
 
 
+def spread(png):
+    """how far the status area's ground varies, in levels: a strip at each side of the window, outside the clock and the marks, from
+    under the screen's top to 5.3% down (a page's words begin at one side or the other, by its language)"""
+    def strip(x, w):
+        px = subprocess.run(["ffmpeg", "-v", "error", "-i", str(png), "-vf", f"crop=iw*{w}:ih*0.047:iw*{x}:ih*0.006,scale=4:12", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+        return max(px) - min(px)
+    return max(strip(0.02, 0.08), strip(0.92, 0.06))
+
+
 devices = json.loads(sim("list", "devices", "available", "-j").stdout)["devices"]
 device = next(d for runtime, ds in sorted(devices.items(), reverse=True) if "iOS" in runtime for d in ds if d["name"].startswith("iPhone"))
 with tempfile.TemporaryDirectory() as t:
@@ -139,9 +154,15 @@ with tempfile.TemporaryDirectory() as t:
             a, b = got.get("3"), got.get("7")
             moved = drift(OUT / f"{tag}-3.png", OUT / f"{tag}-7.png") if a and b else None
             record("words", a and b and b["first"] == frag and b["state"] == "still" and not b["playing"] and moved <= HOLD and not b["errors"], page=base, frag=frag, first=b and b["first"], y=b and b["y"], moved_levels=moved)
+            if b:
+                record("status", spread(OUT / f"{tag}-7.png") <= STATUS, page=base, frag=frag, spread_levels=spread(OUT / f"{tag}-7.png"), bound=STATUS)
         got = visit(origin, device["udid"], f"{base}?t={lang}-press&press=1&at=3", f"{lang}-press", ("pressed", "3"))
         a = got.get("3")
         record("press", a and a["first"] == "principle" and a["state"] == "still" and not a["playing"] and a["mail"] == "mailto:contact@cytherai.com", page=base, first=a and a["first"], state=a and a["state"], address=a and a["mail"])
+    for lang, path in (("en", "/adii/"), ("ar", "/ar/adii.html")):   # a room: its header is sticky, and its page reports nothing (connect-src 'none')
+        sim("openurl", device["udid"], f"{origin}{path}?t={lang}-room#paper"); time.sleep(7)
+        sim("io", device["udid"], "screenshot", str(OUT / f"{lang}-room.png"))
+        record("status", spread(OUT / f"{lang}-room.png") <= STATUS, page=path, frag="paper", spread_levels=spread(OUT / f"{lang}-room.png"), bound=STATUS)
     for lang, path in (("en", "/flat/"), ("ar", "/ar/flat.html")):
         for trial in range(TRIALS):
             sim("terminate", device["udid"], "com.apple.mobilesafari"); time.sleep(0.5)
