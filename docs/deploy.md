@@ -3777,6 +3777,8 @@ its part at the edge as it does a phone's is unknown), an Android phone's toolba
 subject unchanged: `tools/probe-turn.py`. The ink's and the settle's observations are recorded; nothing is committed or
 published, and the origin's observation follows the publish.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_6731F303C4337450`), 87 of 87 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
