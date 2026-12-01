@@ -50,6 +50,14 @@ layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statemen
 lines    On every page, a link with words of its sentence beside it is told from them by a line (an underline or a rule under it)
          that holds 3:1 on its ground (WCAG 2.2, 1.4.1: never by colour alone). Until the review of 2026-12-01 the seven published
          sources in each of HIDĀ's rooms had the ink of the words round them and no line.
+skip     On every page, from its first paint, the first Tab is *Skip to content* («انتقل إلى المحتوى»), shown and what a pointer
+         reaches there; Enter moves the focus to the page's main, and the next Tab is in it, its top in the window and clear of the
+         header (the review of 2026-12-02 counted five stops in the header before what a page is for). Its top, not all of it: on a
+         phone HIDĀ's next stop is its 4:5 player, which the browser brings in with its foot on the window's, a fraction of a pixel past.
+texts    On each room with a film or a recorded run, in both languages, a laptop and a phone: the link in the player's caption,
+         pressed, lands on the text's first words, clear of the header, its disclosure open (Arabic ADII's on the English room).
+contents On the brief, a laptop and a phone: each group's links stand together on one line (on the first build a phone's kept the first
+         beside the group's name and the rest under it), and each, pressed, brings its section's heading in clear of the header.
 targets  Each link or control a pointer takes outside a sentence is at least 24 × 24 CSS px (WCAG 2.2, 2.5.8).
 swap     The header takes its rows from the first paint: at the widths round where its words wrap (380 to 415 px in the glass bar; 424
          to 460 in the band of paper it was until 2026-12-01), it is as tall with the faces
@@ -171,10 +179,12 @@ def opening(tab, origin):
 
 STOP = """(b => ({state: document.body.dataset.state, label: b.textContent, shown: getComputedStyle(b).display !== 'none' && getComputedStyle(b).visibility === 'visible',
   held: document.activeElement === b, paused: document.getElementById('film').paused}))(document.getElementById('replay'))"""
+def key(tab, name, code, text=None):
+    for kind in ("keyDown", "keyUp"):
+        tab.send("Input.dispatchKeyEvent", type=kind, key=name, code=name, windowsVirtualKeyCode=code, **({"text": text} if text and kind == "keyDown" else {}))
+
+
 def stop(tab, origin):
-    def key(name, code, text=None):
-        for kind in ("keyDown", "keyUp"):
-            tab.send("Input.dispatchKeyEvent", type=kind, key=name, code=name, windowsVirtualKeyCode=code, **({"text": text} if text and kind == "keyDown" else {}))
     playing = "(v => !v.paused && v.currentTime > 0.2)(document.getElementById('film'))"
     on_it = lambda seen, state, label, paused: seen["shown"] and (seen["state"], seen["label"], seen["paused"]) == (state, label, paused)
     for lang, _ in LANGS:
@@ -184,11 +194,11 @@ def stop(tab, origin):
             halt, play = tab.js("(b => [b.dataset.stop || null, b.dataset.play])(document.getElementById('replay'))")
             first, tabs = tab.js(STOP), 0
             while tabs < 12 and not tab.js("document.activeElement === document.getElementById('replay')"):
-                key("Tab", 9); tabs += 1
+                key(tab, "Tab", 9); tabs += 1
             if tabs == 12 or not on_it(first, "film", halt, False):   # Enter on whatever else has the focus would leave the page
                 record("stop", False, page=lang, device=name, while_it_plays=first, tabs_to_it=None); continue
-            key("Enter", 13, "\r"); time.sleep(0.4); keyed = tab.js(STOP)
-            key("Enter", 13, "\r"); ps.until(tab, playing, 8); rekeyed = tab.js(STOP)
+            key(tab, "Enter", 13, "\r"); time.sleep(0.4); keyed = tab.js(STOP)
+            key(tab, "Enter", 13, "\r"); ps.until(tab, playing, 8); rekeyed = tab.js(STOP)
             on = press(tab, "#replay", touch); time.sleep(0.4); pointed = tab.js(STOP)
             press(tab, "#replay", touch); ps.until(tab, playing, 8)
             tab.js("(v => { v.currentTime = v.duration - 0.4; })(document.getElementById('film'))"); ps.until(tab, "document.body.dataset.state === 'still'", 8); ended = tab.js(STOP)
@@ -468,10 +478,58 @@ def lines(tab, origin):
         record("lines", all(r and r >= 3 for _, r in seen), page=page, links_in_sentences=len(seen), no_line_of_3_to_1=[t for t in seen if not (t[1] and t[1] >= 3)][:8])
 
 
+# where the focus is: what it is, whether it is in the main, its top in the window, and what a pointer reaches just under its top
+FOCUS = """(a => { const r = a.getBoundingClientRect(), h = document.elementFromPoint(Math.max(0, Math.min(innerWidth - 1, r.left + r.width / 2)), Math.max(0, Math.min(innerHeight - 1, r.top + Math.min(8, r.height / 2))));
+  return {el: a.tagName.toLowerCase() + (typeof a.className === 'string' && a.className ? '.' + a.className.split(' ')[0] : ''), text: a.textContent.trim().slice(0, 30), lang: document.documentElement.lang, in_main: !!a.closest('main') && a.tagName !== 'MAIN',
+          box: [Math.round(r.top), Math.round(r.bottom)], shown: r.width > 0 && r.top >= 0 && r.top + 16 <= innerHeight && r.left >= 0 && r.right <= innerWidth, reached: !!h && (h === a || a.contains(h))}; })(document.activeElement)"""
+def skip(tab, origin):
+    for page in sorted(p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")):
+        for name, spec in (("desktop", DESK), ("phone", PHONE)):
+            fresh(tab, spec, origin + "/" + page); time.sleep(0.3)
+            key(tab, "Tab", 9); first = tab.js(FOCUS)
+            key(tab, "Enter", 13, "\r"); time.sleep(0.3); landed = tab.js("document.activeElement.tagName.toLowerCase()")
+            key(tab, "Tab", 9); time.sleep(0.3); then = tab.js(FOCUS)
+            said = {"ar": "انتقل إلى المحتوى"}.get(first["lang"], "Skip to content")   # in the page's language
+            record("skip", first["el"] == "a.skip" and first["text"] == said and first["shown"] and first["reached"] and landed == "main" and then["in_main"] and then["shown"] and then["reached"],
+                   page=page, device=name, first=first, focus_after_enter=landed, next=then)
+
+
+# a target's first words: clear of the header's foot, in the window, and what a pointer reaches there; its disclosure, if any, open
+LANDED = """(t => { const r = t.getBoundingClientRect(), head = document.querySelector('header').getBoundingClientRect(), d = t.closest('details'),
+  h = document.elementFromPoint(Math.max(0, Math.min(innerWidth - 1, r.left + 20)), Math.max(0, Math.min(innerHeight - 1, r.top + 8)));
+  return {path: location.pathname, hash: location.hash, top: Math.round(r.top), header_foot: Math.round(head.bottom), open: d ? d.open : null,
+          clear: r.top >= head.bottom - 0.5 && r.top + 16 <= innerHeight, reached: !!h && (h === t || t.contains(h))}; })(document.getElementById(%s))"""
+def texts(tab, origin):
+    for page, lands in (("/adii/", "/adii/"), ("/awc-os/", "/awc-os/"), ("/hidaa/", "/hidaa/"), ("/ar/adii.html", "/adii/"), ("/ar/awc-os.html", "/ar/awc-os.html"), ("/ar/hidaa.html", "/ar/hidaa.html")):
+        for name, spec, touch in (("desktop", DESK, False), ("phone", PHONE, True)):
+            fresh(tab, spec, origin + page); time.sleep(0.4)
+            if not tab.js("!!document.querySelector('figcaption a')"):
+                record("texts", False, page=page, device=name, link=None); continue
+            tab.js("document.querySelector('figcaption a').scrollIntoView({block: 'center'})"); time.sleep(0.3)
+            on = press(tab, "figcaption a", touch); time.sleep(1.2)
+            seen = tab.js(LANDED % json.dumps("text"))
+            record("texts", on and seen["path"] == lands and seen["hash"] == "#text" and seen["open"] is not False and seen["clear"] and seen["reached"], page=page, device=name, pressed=on, landed=seen)
+
+
+def contents(tab, origin):
+    for name, spec, touch in (("desktop", DESK, False), ("phone", PHONE, True)):
+        fresh(tab, spec, origin + "/pages/brief.html"); time.sleep(0.3)
+        ids = tab.js("[...document.querySelectorAll('.toc a')].map(a => a.hash.slice(1))")
+        if not ids:
+            record("contents", False, page="/pages/brief.html", device=name, links=0); continue
+        rows = tab.js("[...document.querySelectorAll('.toc li')].map(li => [...new Set([...li.querySelectorAll('a')].map(a => Math.round(a.getBoundingClientRect().top)))].length)")
+        record("contents", all(n == 1 for n in rows), page="/pages/brief.html", device=name, lines_per_group=rows)   # a group's links stand together
+        for i in ids:
+            tab.js(f"scrollTo(0, 0); document.querySelector(\".toc a[href='#{i}']\").scrollIntoView({{block: 'nearest'}})"); time.sleep(0.2)   # as a visitor finds it
+            on = press(tab, f".toc a[href='#{i}']", touch); time.sleep(0.6)
+            seen = tab.js(LANDED.replace("(document.getElementById(%s))", "(document.getElementById(%s).querySelector('h2'))") % json.dumps(i))
+            record("contents", on and seen["hash"] == "#" + i and seen["clear"] and seen["reached"], page="/pages/brief.html", device=name, section=i, pressed=on, landed=seen)
+
+
 def targets(tab, origin):
     size = """(s => [...document.querySelectorAll(s)].filter(e => getComputedStyle(e).display !== 'none' && e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return [e.textContent.trim().slice(0, 18), Math.round(b.width), Math.round(b.height)]; }).filter(t => t[1] < 24 || t[2] < 24))(%s)"""
     front = ".top, .solid, .plain, .route, .mail, #replay, body>footer a, .wordmark"
-    room = ".top, .solid, .plain, body>footer a, .wordmark"
+    room = ".top, .solid, .plain, .toc a, body>footer a, .wordmark"
     for spec in (DESK, PHONE):
         for path, what in (("/#principle", front), ("/ar/#principle", front), ("/contact.html", room), ("/ar/contact.html", room), ("/pages/brief.html", room), ("/ar/privacy.html", room), ("/ar/terms.html", room), ("/pages/about.html", room), ("/ar/about.html", room), ("/adii/", room), ("/ar/adii.html", room), ("/flat/", front), ("/ar/flat.html", front)):
             fresh(tab, spec, origin + path)
@@ -514,7 +572,7 @@ origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, stop, route, read, plates, anchor, bar, nav, edges, contact, layout, lines, targets, arabic, swap):
+    for step in (paint, opening, stop, route, read, plates, anchor, bar, nav, edges, contact, layout, lines, skip, texts, contents, targets, arabic, swap):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)

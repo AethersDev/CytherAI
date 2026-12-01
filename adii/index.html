@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/adii/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/adii.html">
-<meta name="build-hash" content="36456A40401A5AA1">
+<meta name="build-hash" content="F7A45D48DAF3D7D6">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- ADII's evidence, a room of the front door (css/room.css): its arrival says what the recorded run is, what decision it
@@ -34,11 +34,12 @@
      tools/test-site.py. -->
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
-<link rel="stylesheet" href="../css/room.css?v=34130962e243" integrity="sha384-fbTW8oI4vcfdAI5n+LLtvLx8dDewZbRSZZL6b376l4DwVtUZ3C/EbBSc2l8FUn3b" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/room.css?v=00a37ef073d4" integrity="sha384-mH11ED44Uu6Wm/R1+pnnX671TDLux3KfYLNSpGBV8gc5cMlm2szSODMzCNRH1D8Q" crossorigin="anonymous">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="wordmark" href="../" aria-label="CytherAI home" dir="ltr"><img class="logo" src="../assets/logo/cytherai.svg?v=b6d98fce2e04" width="131" height="34" alt=""></a><nav class="side" aria-label="Site"><a class="top" href="../pages/brief.html">What we build</a><a class="top" href="../pages/about.html">About</a><a class="top talk" href="../contact.html">Talk to us</a><a class="top" href="../ar/adii.html" hreflang="ar" lang="ar">العربية</a></nav></header>
-<main>
+<main id="main" tabindex="-1">
 <div class="arrival">
 <div class="head">
 <span class="label">01 · ADII · The paper and the recorded run</span>
@@ -47,7 +48,7 @@
 </div>
 <p class="body">Daily revenue for 18 August had fallen by about half. ADII traced the drop to a staging filter that left out two distributors’ orders, and proposed removing it. Its answer, <em>Fix it</em>, came only after the authorizer allowed the change and the validator accepted it, having rebuilt the data from a frozen copy with the change applied. The AI that proposed it didn’t approve it.</p>
 <p class="limit">Team research: a paper and a complete reference implementation that runs locally, not deployed in production. This is one recorded run.</p>
-<figure id="run"><video controls playsinline muted preload="metadata" poster="poster.jpg"><source src="replay.mp4" type="video/mp4"></video><figcaption>ADII’s interface · 68 seconds · without sound</figcaption></figure>
+<figure id="run"><video controls playsinline muted preload="metadata" poster="poster.jpg"><source src="replay.mp4" type="video/mp4"></video><figcaption>ADII’s interface · 68 seconds · without sound <a class="plain" href="#text">Read the run ↓</a></figcaption></figure>
 </div>
 <nav class="next" aria-label="From here"><a class="solid" href="../contact.html">Tell us what must never happen →</a><a class="plain" href="../#adii">← The four systems</a></nav>
 <section id="paper" aria-labelledby="paper-h">
@@ -80,9 +81,9 @@
 </section>
 <section aria-labelledby="text-h">
 <h2 id="text-h">The run as text</h2>
-<details id="text">
+<details>
 <summary>The recorded run, in the order it appears</summary>
-    <p>A screen recording of ADII’s interface, 68 seconds, without sound. Its text, in the order it appears:</p>
+    <p id="text">A screen recording of ADII’s interface, 68 seconds, without sound. Its text, in the order it appears:</p>
     <h3>The question</h3>
     <p>Daily revenue for 2026-08-18 fell sharply: the day counted about 49% fewer orders than a usual day. A release went out that morning, and product wants it rolled back.</p>
     <p>A status line counts the investigation’s seconds and turns (“Investigating · 0s · turn 0”). Before the first step: “Starting: the receipt is written before the first request to the model.”</p>

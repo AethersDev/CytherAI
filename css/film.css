@@ -35,6 +35,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offse
 [dir=rtl] .landing::before{background:radial-gradient(ellipse at 65% 55%,#07070ac4,#07070a8c 45%,transparent 72%)}   /* a shade more: the film's frames are not mirrored, and its glare is on the right */
 .on{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the first Tab on every page: past the header to what the page is for (the review of 2026-12-02 counted five stops before it), off the
+   window until it has the focus, then over everything, in the header's colours; the main it gives the focus to is no control, and draws no ring */
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:6;padding:10px 18px;border:1px solid #f8ead663;border-radius:22px;background:#242424;color:#faf5eb;font-size:15px;transform:translateY(calc(-100% - 16px))}.skip:focus{transform:none}main:focus{outline:none}
 .landing h1,.paper h2{font-family:News,serif;font-weight:300;font-size:clamp(34px,4.4vw,66px);line-height:1.04;letter-spacing:-.02em;margin:0}
 .landing h1{text-shadow:0 2px 28px #07070a,0 0 2px #07070a}
 .landing nav{display:flex;gap:28px;align-items:center;margin-top:28px;flex-wrap:wrap}

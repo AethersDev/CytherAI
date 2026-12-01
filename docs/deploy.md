@@ -3875,6 +3875,64 @@ observations are recorded; nothing is committed or published, and the origin's o
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_36456A40401A5AA1`), 87 of 87 served paths matching the artifact.
 
+## 5ba. The navigation pass: a player's text beside it, the brief's contents, a first stop that skips the header — 2026-12-02
+
+Build `F7A45D48DAF3D7D6` (`#reading_ink_F7A45D48DAF3D7D6`, `#film_settle_F7A45D48DAF3D7D6`). It follows the live `36456A40401A5AA1`.
+
+A second review, pasted by the owner on 2026-12-02 with no words of their own. It accepted §5az's four changes and the calls made
+there, kept both historical spacing observations with their browsers, and asked for one navigation pass of three changes, each
+helping a visitor reach something the site already has. It also reported the checkout's state: `36456A40401A5AA1` committed at
+`634881d`, merged at `acd091d`, its origin check recorded but uncommitted. That was so; the certification was committed as
+`8eca715` and merged at `803a4c4` before this build's corpus was touched.
+
+**1. A player's text beside it.** HIDĀ's text began more than 4,200 px below its player on a phone, and ADII's and AWC-OS's sat in
+a closed disclosure; Arabic ADII's link to the English text, under the arrival, landed on that disclosure's closed summary. Each
+player's caption now ends in its text a press away: *Read the run ↓* on ADII, *Read the film as text ↓* on AWC-OS and HIDĀ,
+«اقرأ الفيلم نصًّا ↓» on their Arabic rooms, and «اقرأ نصّ التشغيل بالإنجليزية ←» on Arabic ADII, to the English room's text (the link
+that had stood under the arrival, «التشغيل نصًّا، والفريق (بالإنجليزية)», is this one, moved). The link sits inside the caption:
+a `figcaption` must be its figure's first or last child. Opening the disclosure needs no script. Chrome 158 and the iOS
+Simulator's WebKit (Safari 26.5) both open a closed `details` when a fragment names an element inside its content, by a link or
+by the address, and leave it closed when the fragment names the `details` itself, which is what `#text` named. It now names
+the text's first paragraph inside the disclosure, so every link to `#text`, and every shared address with it, opens the text there.
+
+**2. The brief's contents.** The brief ran about seven screens on a phone, and which work was CytherAI's and which a team's was
+said one section at a time. Under its introduction stand its contents, each group named by the label its sections carry:
+*CytherAI’s systems* (CytherCAD, SijilOS, HIDĀ), *The founder’s public work* (MenuMind, Barker Sequences), *Team projects* (ADII,
+AWC-OS), and *Qualified access* last. On a phone each group's name takes its own line and its links the next: on the first
+build the first link stood beside the name and the rest under it.
+
+**3. A first stop that skips the header.** A keyboard took the header's five stops before what a page is for, on every page.
+Each page's first stop is now *Skip to content* («انتقل إلى المحتوى»), out of the window until it has the focus, then at the top
+corner over everything, in the header's colours (ink #faf5eb on #242424, 15:1); Enter gives the focus to the page's `main`
+(`id="main" tabindex="-1"`, which draws no ring: it is not a control), and the next Tab is the first thing in it. One rule in
+both sheets. The eight Arabic rooms open with a lowercase `<!doctype html>`, and on the first build of the pass they had the
+English words: the language is now told from the head in either case.
+
+**Calls made here, the owner's to overrule.**
+- *CytherAI’s systems*, not the review's *CytherAI products*: the site calls SijilOS CytherAI's second system, never a product.
+- Each new link carries the site's arrow: ↓ down its own page, ← to another page in Arabic.
+- On a phone the skip link stands over the header's logo while it has the focus.
+- The section names in the contents are each heading's own, before its dash (*Barker Sequences*, not *the Barker papers*).
+
+**What it costs.** On a lean link a visitor who scrolls to the foot of the front door transfers 754,191 bytes in English and
+724,174 in Arabic, 625 and 642 more than the live build; on Both looked flat, with the instrument's plates, 794,094 and 785,083,
+625 and 642 more (the probes' bound is 1,000,000). The contents make the brief 248 px longer at 390 by 844 (6,177 against
+5,929) and 197 px at 1366 by 820 (4,940 against 4,743).
+
+**Checked.** `./verify.sh` passes (58 site laws). On this build in Chrome: `tools/probe-ink.py` (6,080 element samples over 24
+profiles; worst 4.99:1, the paper's label, as on the live build), `tools/probe-settle.py`, `tools/probe-arrival.py` (391 rows:
+its new `skip`, 46, a keyboard on every page at a laptop's and a phone's width; `texts`, 12, a pointer on each caption link in
+both languages; `contents`, 18, each group on one line and each link landing its section clear of the header),
+`tools/probe-flat.py` and `tools/probe-return.py` (31 rows) pass. In the iOS Simulator's WebKit, which is not a phone,
+`tools/probe-ios.py` passes (44 rows; its 12 `status` rows read 0), and its screenshots were looked at: the skip link out of
+sight, nothing under the status bar. The 23 pages log no console error on a laptop or a phone (46 loads). Each new check was
+seen to fail first on build `36456A40401A5AA1`: the three laws on the tree and the three steps (61 rows). The `skip` step's
+first form asked for the next stop to be wholly in the window and failed HIDĀ's 4:5 player by a fraction of a pixel, its foot on
+the window's; it asks for the stop's top, clear of the header. Not observed: a real phone; Safari on a Mac, which takes Tab to
+links only with *Press Tab to highlight each item* on; a screen reader following the skip link. Not run, their subjects
+unchanged: `tools/probe-turn.py`. The ink's and the settle's observations are recorded; nothing is committed or published, and
+the origin's observation follows the publish.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
