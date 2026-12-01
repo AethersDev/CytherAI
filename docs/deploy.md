@@ -3635,6 +3635,8 @@ sizes in each language, from 320 by 568 to 2,560 by 1,440, both ways up: the low
 `tools/probe-turn.py`. The ink's and the settle's observations are recorded; nothing is committed or published, and the origin's
 observation follows the publish.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_0171AEFDCAECB0B7`), 87 of 87 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
