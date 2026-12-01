@@ -948,6 +948,58 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual(set(re.findall(r'querySelector\("([^"]+)"\)', js)), {".bar"}, "and the header the film passes under")
         self.assertNotRegex(js, r"querySelectorAll|scrollTo|\"scroll\"|fetch\(")
 
+    def test_the_film_can_be_stopped_where_it_plays(self) -> None:
+        """Nightfall starts by itself and runs 15 s beside the statement, so a visitor can stop it (WCAG 2.2, 2.2.2, Level A).
+        Until the review of 2026-12-01 its one control was hidden until the film had ended. It is one button in one place,
+        named for what a press does: it stops the film while it plays and plays it once it is still, and the script never
+        hides it, so a press keeps the keyboard's focus. tools/probe-arrival.py (`stop`) presses it."""
+        for page, play, stop, again in (("index.html", "Play the film", "Stop the film", "Replay"),
+                                        ("ar/index.html", "شغّل الفيلم", "أوقف الفيلم", "إعادة العرض")):
+            self.assertIn(f'<button id="replay" class="mono" data-play="{play}" data-stop="{stop}" hidden>{again}</button>',
+                          (ROOT / page).read_text(encoding="utf-8"), page)
+        js = re.sub(r"/\*.*?\*/|//[^\n]*", "", (ROOT / "js/film.js").read_text(encoding="utf-8"), flags=re.S)
+        self.assertIn("replay.dataset.stop", js)
+        self.assertNotIn("replay.hidden = true", js, "a control that hides under the hand loses the focus")
+
+    def test_cythercad_promises_the_same_in_arabic(self) -> None:
+        """CytherCAD restricts invalid geometry as it generates; it does not prevent it: the kernel's check afterwards is what
+        its record counts, and 1 part of 384 failed that. Until the review of 2026-12-01 the Arabic front door and About page
+        said «يمنع», prevents, where their English and the Arabic room said restricts («يحدّ … من»)."""
+        for english, arabic in (("index.html", "ar/index.html"), ("pages/about.html", "ar/about.html"), ("cythercad/index.html", "ar/cythercad.html")):
+            en, ar = ((ROOT / p).read_text(encoding="utf-8") for p in (english, arabic))
+            self.assertIn("restricts invalid geometry", en, english)
+            self.assertRegex(ar, r"يحدّ (?:التوليد المُقيَّد )?من الهندسة غير الصالحة", arabic)
+            self.assertNotIn("يمنع الهندسة", ar, arabic)
+
+    def test_hidaa_s_zero_stands_beside_what_it_leaves_out(self) -> None:
+        """HIDĀ's 0 counts transfers paid that the scenario did not want (`wrong` in its scorer); a wanted transfer paid twice is
+        not one, and the run the figure comes from paid one twice. Until the review of 2026-12-01 the row said *Wrong payments*
+        (in Arabic, payments not asked for) and the repeat was said at the end of a paragraph a third of a phone's screen below
+        it. The row names the measure, and the paragraph under its table is the figure's own: the repeat, its correction, and
+        what the 51 are."""
+        for room, row, said in (
+                ("hidaa/index.html", "Transfers paid that the scenario did not want · in those 51", ("twice", "300 SAR", "later build", "typed", "simulated bank", "not real money")),
+                ("ar/hidaa.html", "تحويلات نُفّذت ولم يُرِدها السيناريو، في الحالات الـ51", ("مرّتين", "300 ريال", "نسخة لاحقة", "مكتوبة", "بنكٍ مُحاكى", "أموالًا حقيقية"))):
+            html = (ROOT / room).read_text(encoding="utf-8")
+            note = re.search(r'<tr><th scope="row">([^<]+)</th><td>0†</td>(?:<td>—</td>){3}</tr>\n</tbody></table>\n<p>† ([^<]+)</p>', html)
+            self.assertIsNotNone(note, f"{room}: the paragraph after the table is the figure's own")
+            self.assertEqual(note.group(1), row, room)
+            for word in said:
+                self.assertIn(word, note.group(2), room)
+            self.assertEqual(html.count("†"), 2, f"{room}: the mark and its one note")
+
+    def test_hidaa_checks_the_transcript_wherever_it_says_what_it_checks(self) -> None:
+        """HIDĀ's gate looks for an amount or a payee in the transcript of what the user said (its README: *checks both against
+        recent user transcripts*): a recognizer stands between that and the user's words. The brief said so; the front doors
+        and HIDĀ's rooms said *the user's own words* until the review of 2026-12-01. The confirmation stays in the sentence."""
+        text = lambda page: (ROOT / page).read_text(encoding="utf-8")
+        for page in ("index.html", "hidaa/index.html", "pages/brief.html"):
+            self.assertEqual(re.findall(r"counts only if it can be found in ([^,]+), and nothing moves without a confirmation bound to the exact draft", text(page)),
+                             ["the transcript of the user’s own words"], page)
+        for page in ("ar/index.html", "ar/hidaa.html"):
+            self.assertEqual(re.findall(r"إلا إذا وُجد في ([^،]+)، ولا يتحرّك شيء دون تأكيدٍ مرتبطٍ بالمسودة ذاتها", text(page)),
+                             ["النصّ المفرَّغ من كلام المستخدم نفسه"], page)
+
     def test_a_mistake_is_said_where_it_was_made(self) -> None:
         """A press with nothing written takes the visitor to the first question, and what is wrong is said there. Until 2026-11-25 it
         was said under the button, out of view once the focus had moved, on a phone and a laptop alike, and tied to no field."""
@@ -1069,6 +1121,27 @@ class SiteContractTests(unittest.TestCase):
             self.assertTrue(canvas.get("aria-label"), page)
         ring = re.search(r"a:focus-visible,button:focus-visible\{([^}]+)\}", (ROOT / "css/film.css").read_text(encoding="utf-8")).group(1)
         self.assertIn("#press:focus-visible{" + ring + "}", (ROOT / "css/flat.css").read_text(encoding="utf-8"))
+
+    def test_the_instrument_is_the_film_s_still_until_it_answers(self) -> None:
+        """Until its plates are in, and wherever it cannot run (scripting off, no WebGL2, a refused shader, a lost context), the
+        instrument is the film's last still: the canvas is not laid out, so nothing blank takes the focus. With scripting off
+        both pages showed an empty, focusable rectangle under words asking for a drag (the review of 2026-12-01). And what a
+        drag does a tap does (WCAG 2.2, 2.5.7; a key is not a tap): three buttons beside the reading, each one a key's step,
+        shown only with the glass. tools/probe-flat.py (`taps`, `stands`) presses them and turns scripting off."""
+        css = (ROOT / "css/flat.css").read_text(encoding="utf-8")
+        self.assertIn("body:not(.pressable) #press,.no-press #press,.pressable:not(.no-press) #bench .fallback{display:none}", css)
+        self.assertIn("body:not(.pressable) #bench figcaption,.no-press #bench figcaption{visibility:hidden}", css)
+        self.assertIn("@media(scripting:none){.lost{display:inline}#bench figcaption{display:none}}", css, "with scripting off no reading will come: its place closes")
+        js = (ROOT / "js/flat.js").read_text(encoding="utf-8")
+        self.assertIn('querySelectorAll(".taps button")', js)
+        for page, words in (("flat/index.html", ["Lift", "Press", "Turn"]), ("ar/flat.html", ["ارفع", "اضغط", "أدِر"])):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            taps = re.search(r'<figcaption class="mono"><span id="reading" aria-live="polite"[^>]*>[^<]+</span><span class="taps">(.*?)</span></figcaption></figure>', html)
+            self.assertIsNotNone(taps, f"{page}: the buttons stand beside the reading")
+            keys = re.findall(r'<button type="button" data-key="(\w+)">([^<]+)</button>', taps.group(1))
+            self.assertEqual(keys, list(zip(["ArrowUp", "ArrowDown", "ArrowRight"], words)), page)
+            for key, _ in keys:
+                self.assertIn(key + ": [", js, f"{page}: a button's step is a key's")
 
     def test_the_instrument_computes_what_the_film_computed(self) -> None:
         """Both looked flat's instrument draws its fringes in the visitor's browser (js/flat.js); the film's were computed by

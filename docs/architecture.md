@@ -96,7 +96,9 @@ run them under jsc, the manifest first. Their public surface is an inventory
 2. It picks the film and its poster by orientation (`film/nightfall-landscape.mp4` or
    `film/nightfall-portrait.mp4`) and plays it muted. Reduced motion, and a request to save data or a connection the browser calls 2G or estimates under 1 Mbit/s, skip straight to the still state with *Play the film* and download no film (the latter three no worker either: never "3g" by itself, `docs/deploy.md` §5ag, §5ai); a refused play, a media error, or no
    start within `GUARD` (6 s) does the same. The button says *Play the film* until the film has played on the page and *Replay*
-   after (2026-11-28; until then *Replay* for a film that had never played too).
+   after (2026-11-28; until then *Replay* for a film that had never played too). While the film plays, or waits to,
+   the same button says *Stop the film* and a press settles it at once, the focus still on the button (2026-12-01, the
+   pre-freeze review: WCAG 2.2, 2.2.2; until then the button was hidden until the film had ended; `docs/deploy.md` §5az).
 3. While the film plays, an 80 ms interval adds up how far it has fallen behind real time since it started, while the page is
    visible (a hidden page's time does not count), so short pauses count together; past `STALL` (2 s) the film gives way to the
    still state at once: once its final frame has decoded it drops its source, so the poster, that frame, stands, and a late

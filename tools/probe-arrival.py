@@ -9,6 +9,12 @@ paint    First paint, under Lighthouse's presets as DevTools applies them, no ca
          stand before the film; the largest contentful paint is within GOOD on the desktop; no layout shift.
 opening  On an ordinary link, the frame shown before the film plays is the film's first, not its last: until 2026-11-25 the
          film's ending stood there, so it showed before its opening.
+stop     The film can be stopped where it plays (WCAG 2.2, 2.2.2: it starts by itself and runs 15 s beside the statement). Its
+         one control is on show while it plays, named *Stop the film*, and is what a pointer reaches there; a keyboard reaches it by
+         Tab, Enter stops the film and Enter again plays it, the focus still on it; a mouse or a finger does the same; once the
+         film has ended by itself the control says *Replay* and a press plays it; a film that has not started yet is stopped
+         too and the control then offers to play it; and to a visitor who asked for less motion it offers the film, plays it
+         and stops it. Until the review of 2026-12-01 the control was hidden while the film played.
 route    *The four systems*, pressed while the film plays (0.3 s and 5 s in) and again from the page's foot, brings the principle
          in under the bar and, the film out of view, stops it.
 read     Read on in the film's company: the film plays while any of it is in view; under it the principle and the invitation stand
@@ -41,6 +47,9 @@ layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statemen
          opened on a system or the invitation, the section before it has left the window (its last words are above the window's top,
          where the page can scroll that far) and the section's first words are clear of the header. On the first build of the
          floating bar a phone kept a cut line of the row before in the 8 px above the bar at every such address.
+lines    On every page, a link with words of its sentence beside it is told from them by a line (an underline or a rule under it)
+         that holds 3:1 on its ground (WCAG 2.2, 1.4.1: never by colour alone). Until the review of 2026-12-01 the seven published
+         sources in each of HIDĀ's rooms had the ink of the words round them and no line.
 targets  Each link or control a pointer takes outside a sentence is at least 24 × 24 CSS px (WCAG 2.2, 2.5.8).
 swap     The header takes its rows from the first paint: at the widths round where its words wrap (380 to 415 px in the glass bar; 424
          to 460 in the band of paper it was until 2026-12-01), it is as tall with the faces
@@ -158,6 +167,46 @@ def opening(tab, origin):
             ps.until(tab, "document.body.dataset.state === 'still'", 8)   # GUARD: it never starts
             record("opening", waits == f"nightfall-{shape}-open.jpg" and tab.js(poster) == f"nightfall-{shape}.jpg", page=lang, device=name, waits_on=waits, stands_on=tab.js(poster))
             tab.send("Page.removeScriptToEvaluateOnNewDocument", identifier=script)
+
+
+STOP = """(b => ({state: document.body.dataset.state, label: b.textContent, shown: getComputedStyle(b).display !== 'none' && getComputedStyle(b).visibility === 'visible',
+  held: document.activeElement === b, paused: document.getElementById('film').paused}))(document.getElementById('replay'))"""
+def stop(tab, origin):
+    def key(name, code, text=None):
+        for kind in ("keyDown", "keyUp"):
+            tab.send("Input.dispatchKeyEvent", type=kind, key=name, code=name, windowsVirtualKeyCode=code, **({"text": text} if text and kind == "keyDown" else {}))
+    playing = "(v => !v.paused && v.currentTime > 0.2)(document.getElementById('film'))"
+    on_it = lambda seen, state, label, paused: seen["shown"] and (seen["state"], seen["label"], seen["paused"]) == (state, label, paused)
+    for lang, _ in LANGS:
+        again = re.search(r'<button id="replay"[^>]*>([^<]+)<', (DIST / lang.strip("/") / "index.html").read_text(encoding="utf-8"))[1]
+        for name, spec, touch in (("desktop", DESK, False), ("phone", PHONE, True)):
+            fresh(tab, spec, origin + lang); ps.until(tab, playing, 8)
+            halt, play = tab.js("(b => [b.dataset.stop || null, b.dataset.play])(document.getElementById('replay'))")
+            first, tabs = tab.js(STOP), 0
+            while tabs < 12 and not tab.js("document.activeElement === document.getElementById('replay')"):
+                key("Tab", 9); tabs += 1
+            if tabs == 12 or not on_it(first, "film", halt, False):   # Enter on whatever else has the focus would leave the page
+                record("stop", False, page=lang, device=name, while_it_plays=first, tabs_to_it=None); continue
+            key("Enter", 13, "\r"); time.sleep(0.4); keyed = tab.js(STOP)
+            key("Enter", 13, "\r"); ps.until(tab, playing, 8); rekeyed = tab.js(STOP)
+            on = press(tab, "#replay", touch); time.sleep(0.4); pointed = tab.js(STOP)
+            press(tab, "#replay", touch); ps.until(tab, playing, 8)
+            tab.js("(v => { v.currentTime = v.duration - 0.4; })(document.getElementById('film'))"); ps.until(tab, "document.body.dataset.state === 'still'", 8); ended = tab.js(STOP)
+            press(tab, "#replay", touch); ps.until(tab, playing, 8); replayed = tab.js(STOP)
+            record("stop", bool(halt) and on_it(keyed, "still", again, True) and keyed["held"] and on_it(rekeyed, "film", halt, False) and rekeyed["held"]
+                   and on and on_it(pointed, "still", again, True) and on_it(ended, "still", again, True) and on_it(replayed, "film", halt, False),
+                   page=lang, device=name, while_it_plays=first, tabs_to_it=tabs, enter=keyed, enter_again=rekeyed, pointer_reaches_it=on, pressed=pointed, ended_by_itself=ended, pressed_again=replayed)
+        script = tab.send("Page.addScriptToEvaluateOnNewDocument", source="HTMLMediaElement.prototype.play = () => new Promise(() => {});")["identifier"]
+        fresh(tab, DESK, origin + lang); time.sleep(0.5); waiting = tab.js(STOP)
+        on = press(tab, "#replay", False); time.sleep(0.4); stopped = tab.js(STOP)
+        tab.send("Page.removeScriptToEvaluateOnNewDocument", identifier=script)
+        record("stop", bool(halt) and on_it(waiting, "film", halt, True) and on and on_it(stopped, "still", play, True), page=lang, case="before it starts", waiting=waiting, pressed=stopped)
+        tab.send("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
+        fresh(tab, DESK, origin + lang); time.sleep(0.5); rest = tab.js(STOP)
+        press(tab, "#replay", False); ps.until(tab, playing, 8); asked = tab.js(STOP)
+        press(tab, "#replay", False); time.sleep(0.4); stopped = tab.js(STOP)
+        tab.send("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "no-preference"}])
+        record("stop", bool(halt) and on_it(rest, "still", play, True) and on_it(asked, "film", halt, False) and on_it(stopped, "still", again, True), page=lang, case="less motion asked for", at_rest=rest, played=asked, pressed=stopped)
 
 
 def route(tab, origin):
@@ -404,6 +453,21 @@ def layout(tab, origin):
             record("layout", not bad, page=lang, window=f"{w}x{h}", defects=sorted(set(bad)))
 
 
+LINES = """(() => { const rgb = c => { const m = c.match(/[\\d.]+/g).map(Number); return [m[0], m[1], m[2], m.length > 3 ? m[3] : 1]; };
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const ground = e => { for (let a = e; a; a = a.parentElement) { const c = rgb(getComputedStyle(a).backgroundColor); if (c[3] === 1) return c; } return [255, 255, 255, 1]; };
+  return [...document.querySelectorAll('main a')].filter(a => a.getClientRects().length && [...a.parentElement.childNodes].some(n => n.nodeType === 3 && n.data.trim().length > 1)).map(a => {
+    const cs = getComputedStyle(a), g = ground(a), line = parseFloat(cs.borderBottomWidth) > 0 ? rgb(cs.borderBottomColor) : cs.textDecorationLine.includes('underline') ? rgb(cs.textDecorationColor) : null;
+    if (!line) return [a.textContent.trim().slice(0, 24), null];
+    const over = line.slice(0, 3).map((v, i) => v * line[3] + g[i] * (1 - line[3])), [hi, lo] = [lum(over), lum(g)].sort((x, y) => y - x);
+    return [a.textContent.trim().slice(0, 24), Math.round((hi + 0.05) / (lo + 0.05) * 100) / 100]; }); })()"""
+def lines(tab, origin):
+    for page in sorted(p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")):
+        fresh(tab, DESK, origin + "/" + page + ("#principle" if page in ("index.html", "ar/index.html") else "")); time.sleep(0.2)
+        seen = tab.js(LINES)
+        record("lines", all(r and r >= 3 for _, r in seen), page=page, links_in_sentences=len(seen), no_line_of_3_to_1=[t for t in seen if not (t[1] and t[1] >= 3)][:8])
+
+
 def targets(tab, origin):
     size = """(s => [...document.querySelectorAll(s)].filter(e => getComputedStyle(e).display !== 'none' && e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return [e.textContent.trim().slice(0, 18), Math.round(b.width), Math.round(b.height)]; }).filter(t => t[1] < 24 || t[2] < 24))(%s)"""
     front = ".top, .solid, .plain, .route, .mail, #replay, body>footer a, .wordmark"
@@ -450,7 +514,7 @@ origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, route, read, plates, anchor, bar, nav, edges, contact, layout, targets, arabic, swap):
+    for step in (paint, opening, stop, route, read, plates, anchor, bar, nav, edges, contact, layout, lines, targets, arabic, swap):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)

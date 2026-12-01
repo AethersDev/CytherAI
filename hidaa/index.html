@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/hidaa/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/hidaa.html">
-<meta name="build-hash" content="6731F303C4337450">
+<meta name="build-hash" content="36456A40401A5AA1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- HIDĀ's benchmark, a room of the front door (css/room.css), 2026-11-30: its arrival says what CytherAI measured and under
@@ -43,7 +43,7 @@
 <h1>Four Arabic voice platforms, side by side</h1>
 <p>After setup, HIDĀ can run a voice exchange on the operator’s Mac for 0 SAR per minute in external inference fees. Compare published service terms and recognizer measurements across four Arabic voice platforms.</p>
 </div>
-<p class="body">HIDĀ (<span lang="ar">حِداء</span>) takes a spoken request in Arabic. A model proposes the transfer and HIDĀ decides what is admissible: an amount or a payee counts only if it can be found in the user’s own words, and nothing moves without a confirmation bound to the exact draft. Inside the same architecture, six models agreed on 46 of 51 scenario outcomes. The smaller model improved. Frontier models encountered limitations that more intelligence could not overcome.</p>
+<p class="body">HIDĀ (<span lang="ar">حِداء</span>) takes a spoken request in Arabic. A model proposes the transfer and HIDĀ decides what is admissible: an amount or a payee counts only if it can be found in the transcript of the user’s own words, and nothing moves without a confirmation bound to the exact draft. Inside the same architecture, six models agreed on 46 of 51 scenario outcomes. The smaller model improved. Frontier models encountered limitations that more intelligence could not overcome.</p>
 <p class="limit">CytherAI’s product: a local research application with a simulated bank, with no deployment claimed. The comparison uses published terms and source-specific measurements as of 30 November 2026. The four platforms have no shared end-to-end test here.</p>
 <figure id="film"><video controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/hidaa-film.mp4" type="video/mp4"></video><figcaption>The film · 48 seconds · music and one synthesized voice</figcaption></figure>
 </div>
@@ -68,14 +68,15 @@
 <tr><th scope="row">IFM, very noisy · 171 clips</th><td>62.9‡ (Cohere)</td><td>54.4</td><td>—</td><td>55.1</td></tr>
 <tr><th scope="row">Voho, Saudi clips · 4,582</th><td>—</td><td>—</td><td>39.2§</td><td>—</td></tr>
 </tbody></table>
-<h3>Typed transactions</h3>
+<h3>Typed transactions on a simulated bank</h3>
 <table><thead><tr><th scope="col">Measure</th><th scope="col" lang="en">HIDĀ</th><th scope="col" lang="en">HUMAIN Voice</th><th scope="col" lang="en">Voho AI</th><th scope="col" lang="en">ElevenLabs</th></tr></thead><tbody>
 <tr><th scope="row">Authorized outcomes · of 51</th><td>38</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><th scope="row">Wrong payments · in those 51</th><td>0†</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Transfers paid that the scenario did not want · in those 51</th><td>0†</td><td>—</td><td>—</td><td>—</td></tr>
 </tbody></table>
+<p>† A repeat is not counted here: the Gemma run this figure comes from paid one requested transfer twice (300 SAR to Sara), and a later build corrected that. The 51 are typed payment conversations with scripted approvals on a simulated bank: not speech, not people and not real money.</p>
 <p>Fees exclude HIDĀ hardware, power and operations. HUMAIN includes recognition, the language model and speech synthesis. Voho and ElevenLabs quote overage rates. Enterprise deployment terms differ. On the five public speech sets, the figures come from separate evaluations. IFM measured ElevenLabs’ Scribe v2 on those five sets. For MASC clean, the scoring revision changes HIDĀ’s 16.29% to 19.10% against IFM’s 16.91% for ElevenLabs. The ordering of the other four rows holds under both scoring versions.</p>
-<p>‡ IFM tested full-precision Cohere, the source model for HIDĀ Hear. The local 8-bit build was unmeasured on these clips. IFM gives no clip count for its Saudi Arabia row. § Voho reports its downloadable Saudi STT Small on its own held-out SADA split; the hosted model is unspecified. † The historical Gemma run paid one requested transfer twice (300 SAR to Sara). A later build corrected this. A dash means no matching result. Only HIDĀ ran the transaction suite.</p>
-<p>Published sources · <a lang="en" href="https://docs.voice.humain.com/en/agent/limits-and-billing">HUMAIN Voice</a> · <a lang="en" href="https://voice.humain.com/legal/privacy-policy">HUMAIN · §6</a> · <a lang="en" href="https://voho.ai/">Voho</a> · <a lang="en" href="https://voho.ai/models/voho-saudi-stt-small">Voho STT</a> · <a lang="en" href="https://elevenlabs.io/pricing/agents">ElevenLabs</a> · <a lang="en" href="https://elevenlabs.io/docs/overview/administration/data-residency">ElevenLabs · residency</a> · <a lang="en" href="https://ifm.ai/blog/jais-asr/">IFM</a></p>
+<p>‡ IFM tested full-precision Cohere, the source model for HIDĀ Hear. The local 8-bit build was unmeasured on these clips. IFM gives no clip count for its Saudi Arabia row. § Voho reports its downloadable Saudi STT Small on its own held-out SADA split; the hosted model is unspecified. A dash means no matching result. Only HIDĀ ran the transaction suite.</p>
+<p class="note">Published sources · <a lang="en" href="https://docs.voice.humain.com/en/agent/limits-and-billing">HUMAIN Voice</a> · <a lang="en" href="https://voice.humain.com/legal/privacy-policy">HUMAIN · §6</a> · <a lang="en" href="https://voho.ai/">Voho</a> · <a lang="en" href="https://voho.ai/models/voho-saudi-stt-small">Voho STT</a> · <a lang="en" href="https://elevenlabs.io/pricing/agents">ElevenLabs</a> · <a lang="en" href="https://elevenlabs.io/docs/overview/administration/data-residency">ElevenLabs · residency</a> · <a lang="en" href="https://ifm.ai/blog/jais-asr/">IFM</a></p>
 </section>
 <section id="table" aria-labelledby="table-h">
 <h2 id="table-h">How much does the model matter?</h2>

@@ -228,13 +228,18 @@ function instrument() {
       g.az = drag.az + (e.clientX - drag.x) / box.width * 180; ask();
     });
     for (const end of ["pointerup", "pointercancel"]) view.addEventListener(end, () => { drag = null; });
+    /* one step of the hand, from a key or from a button under the glass: what a drag does without one (WCAG 2.2, 2.5.7) */
+    const nudge = key => {
+      const g = glass[held], step = { ArrowDown: [0.05, 0], ArrowUp: [-0.05, 0], ArrowRight: [0, 5], ArrowLeft: [0, -5] }[key];
+      if (step) { g.press = Math.max(0, Math.min(1, g.press + step[0])); g.az += step[1]; ask(); }
+      return !!step;
+    };
     view.addEventListener("keydown", e => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;   /* with one of these held the key is the browser's: Back, among them */
-      const g = glass[held], step = { ArrowDown: [0.05, 0], ArrowUp: [-0.05, 0], ArrowRight: [0, 5], ArrowLeft: [0, -5] }[e.key];
       if (e.key === "Enter" || e.key === " ") { held = held === "A" ? "B" : "A"; e.preventDefault(); ask(); return; }
-      if (!step) return;
-      g.press = Math.max(0, Math.min(1, g.press + step[0])); g.az += step[1]; e.preventDefault(); ask();
+      if (nudge(e.key)) e.preventDefault();
     });
+    for (const b of document.querySelectorAll(".taps button")) b.addEventListener("click", () => nudge(b.dataset.key));
     addEventListener("resize", ask);
     body.classList.add("pressable"); draw();
   })).catch(() => body.classList.add("no-press"));
@@ -242,7 +247,7 @@ function instrument() {
 /* the instrument loads once it comes near: its plates are the page's only other download */
 const near = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { near.disconnect(); instrument(); } },
                                       { rootMargin: "800px 0px" });
-near.observe(document.getElementById("press"));
+near.observe(document.getElementById("press").parentElement);   // its figure: the canvas is not laid out until it answers
 
 measure();
 const named = says.find(s => "#" + s.id === location.hash);

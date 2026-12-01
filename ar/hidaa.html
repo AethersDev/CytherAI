@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/hidaa/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/hidaa.html">
-<meta name="build-hash" content="6731F303C4337450">
+<meta name="build-hash" content="36456A40401A5AA1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- HIDĀ's benchmark in Arabic, a room of the front door (css/room.css), 2026-11-30: the English room's arrival, table,
@@ -43,7 +43,7 @@
 <h1>أربع منصات صوت عربية جنبًا إلى جنب</h1>
 <p>بعد تنزيل النماذج، يُجري حِداء المحادثة على جهاز Mac لدى المشغّل برسوم استدلال خارجية قدرها صفر ريال للدقيقة. نقارن هنا رسوم الخدمات المنشورة ومكان معالجة البيانات ونتائج التعرّف على الكلام.</p>
 </div>
-<p class="body">يتلقّى حِداء (<span lang="en">HIDĀ</span>) طلبًا منطوقًا بالعربية. يقترح النموذج التحويل، ويقرّر حِداء ما يُقبل: لا يُعتدّ بمبلغ أو مستفيد إلا إذا وُجد في كلام المستخدم نفسه، ولا يتحرّك شيء دون تأكيدٍ مرتبطٍ بالمسودة ذاتها. وداخل البنية نفسها اتفقت ستة نماذج على نتائج 46 من 51 حالة. تحسّن النموذج الأصغر. أمّا النماذج المتقدمة فاصطدمت بحدودٍ لا يتجاوزها مزيدٌ من الذكاء.</p>
+<p class="body">يتلقّى حِداء (<span lang="en">HIDĀ</span>) طلبًا منطوقًا بالعربية. يقترح النموذج التحويل، ويقرّر حِداء ما يُقبل: لا يُعتدّ بمبلغ أو مستفيد إلا إذا وُجد في النصّ المفرَّغ من كلام المستخدم نفسه، ولا يتحرّك شيء دون تأكيدٍ مرتبطٍ بالمسودة ذاتها. وداخل البنية نفسها اتفقت ستة نماذج على نتائج 46 من 51 حالة. تحسّن النموذج الأصغر. أمّا النماذج المتقدمة فاصطدمت بحدودٍ لا يتجاوزها مزيدٌ من الذكاء.</p>
 <p class="limit">منتج <span lang="en">CytherAI</span>: تطبيق بحثي محلي ببنكٍ مُحاكى، ولا ندّعي أنه قيد التشغيل. المقارنة بتاريخ 30 نوفمبر 2026، ولم نجْرِ اختبارًا مباشرًا للمنصات الأربع معًا.</p>
 <figure id="film"><video controls playsinline preload="metadata" poster="../hidaa/media/poster.jpg"><source src="../hidaa/media/hidaa-film.mp4" type="video/mp4"></video><figcaption>الفيلم · 48 ثانية · موسيقى وصوتٌ واحد مولَّد آليًا</figcaption></figure>
 </div>
@@ -68,14 +68,15 @@
 <tr><th scope="row">IFM · 171 مقطعًا شديد الضوضاء</th><td>62.9‡ (نموذج Cohere)</td><td>54.4</td><td>—</td><td>55.1</td></tr>
 <tr><th scope="row">Voho · 4,582 مقطعًا سعوديًا</th><td>—</td><td>—</td><td>39.2§</td><td>—</td></tr>
 </tbody></table>
-<h3>التحويلات في المحادثات المكتوبة</h3>
+<h3>التحويلات في محادثات مكتوبة على بنكٍ مُحاكى</h3>
 <table><thead><tr><th scope="col">المقياس</th><th scope="col" lang="en">HIDĀ</th><th scope="col" lang="en">HUMAIN Voice</th><th scope="col" lang="en">Voho AI</th><th scope="col" lang="en">ElevenLabs</th></tr></thead><tbody>
 <tr><th scope="row">نتائج مكتملة بموافقة صحيحة، من 51</th><td>38</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><th scope="row">دفعات غير مطلوبة في الحالات الـ51</th><td>0†</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">تحويلات نُفّذت ولم يُرِدها السيناريو، في الحالات الـ51</th><td>0†</td><td>—</td><td>—</td><td>—</td></tr>
 </tbody></table>
+<p>† لا يُحتسب التكرار هنا: في تشغيل Gemma الذي جاء منه هذا الرقم نُفّذ تحويلٌ واحد مطلوب مرّتين (300 ريال إلى سارة)، وصُحّح ذلك في نسخة لاحقة. الحالات الـ51 محادثات دفع مكتوبة بموافقاتٍ مُعدّة سلفًا على بنكٍ مُحاكى: ليست كلامًا منطوقًا ولا أشخاصًا ولا أموالًا حقيقية.</p>
 <p>تستثني رسوم حِداء ثمن الجهاز والكهرباء والتشغيل. تشمل رسوم HUMAIN التعرّف والنموذج اللغوي وتوليد الصوت. وأسعار Voho وElevenLabs تخصّ الدقائق الإضافية. تختلف شروط النشر للمؤسسات. قُيّمت مجموعات الكلام العامة الخمس في تشغيلات منفصلة. أرقام ElevenLabs فيها من قياس IFM لنموذج Scribe v2. في محاضرات MASC الواضحة، ينتقل معدّل خطأ حِداء من 16.29٪ إلى 19.10٪ عند استخدام طريقة التقييم السابقة، مقابل 16.91٪ التي قاستها IFM لـ ElevenLabs. يبقى ترتيب النتائج في الصفوف الأربعة الأخرى كما هو بالطريقتين.</p>
-<p>‡ اختبرت IFM نموذج Cohere بدقته الكاملة. لم تُختبر نسخة حِداء المحلية ذات 8 بت على تلك المقاطع. ولم تذكر IFM عدد مقاطع صف السعودية. § رقم Voho يخصّ نموذج Saudi STT Small القابل للتنزيل على عيّنة احتفظت بها من SADA؛ لم تحدد الشركة نموذج خدمتها المستضافة. † تكرّرت دفعة واحدة مطلوبة في تشغيل Gemma المذكور، وعولج السبب لاحقًا. الشرطة تعني غياب نتيجة مطابقة. اختُبر حِداء وحده في سيناريوهات التحويل.</p>
-<p>المصادر المنشورة · <a lang="en" href="https://docs.voice.humain.com/en/agent/limits-and-billing">HUMAIN Voice</a> · <a lang="en" href="https://voice.humain.com/legal/privacy-policy">HUMAIN · §6</a> · <a lang="en" href="https://voho.ai/">Voho</a> · <a lang="en" href="https://voho.ai/models/voho-saudi-stt-small">Voho STT</a> · <a lang="en" href="https://elevenlabs.io/pricing/agents">ElevenLabs</a> · <a lang="en" href="https://elevenlabs.io/docs/overview/administration/data-residency">ElevenLabs · residency</a> · <a lang="en" href="https://ifm.ai/blog/jais-asr/">IFM</a></p>
+<p>‡ اختبرت IFM نموذج Cohere بدقته الكاملة. لم تُختبر نسخة حِداء المحلية ذات 8 بت على تلك المقاطع. ولم تذكر IFM عدد مقاطع صف السعودية. § رقم Voho يخصّ نموذج Saudi STT Small القابل للتنزيل على عيّنة احتفظت بها من SADA؛ لم تحدد الشركة نموذج خدمتها المستضافة. الشرطة تعني غياب نتيجة مطابقة. اختُبر حِداء وحده في سيناريوهات التحويل.</p>
+<p class="note">المصادر المنشورة · <a lang="en" href="https://docs.voice.humain.com/en/agent/limits-and-billing">HUMAIN Voice</a> · <a lang="en" href="https://voice.humain.com/legal/privacy-policy">HUMAIN · §6</a> · <a lang="en" href="https://voho.ai/">Voho</a> · <a lang="en" href="https://voho.ai/models/voho-saudi-stt-small">Voho STT</a> · <a lang="en" href="https://elevenlabs.io/pricing/agents">ElevenLabs</a> · <a lang="en" href="https://elevenlabs.io/docs/overview/administration/data-residency">ElevenLabs · residency</a> · <a lang="en" href="https://ifm.ai/blog/jais-asr/">IFM</a></p>
 </section>
 <section id="table" aria-labelledby="table-h">
 <h2 id="table-h">إلى أيّ حدٍّ يهمّ النموذج؟</h2>

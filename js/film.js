@@ -19,6 +19,9 @@ const STALL = 2000;  // ms the film may then fall behind real time, in all, whil
                      // in: short pauses count together (on Slow 4G they stretched its 12 s to 21)
 let timer = 0, guard = 0, last = 0, at = 0, behind = 0, started = false, enlisted = false;
 const again = replay.textContent;   // Replay's word once the film has played here; until then the button offers to play it (2026-11-28)
+/* the film's one control stays where it is and says what a press does: it stops the film while it plays or waits to (it runs
+   15 s beside the statement: WCAG 2.2, 2.2.2), and plays it once it is still. Never hidden once shown, so a press keeps the
+   keyboard's focus (until the review of 2026-12-01 it was hidden while the film played) */
 
 /* the poster is the frame the visitor is about to see: the film's first until it plays (until 2026-11-25 its last, so the
    film's ending showed for a moment before its opening), its last when it will not play, and then nothing downloads. The
@@ -51,14 +54,14 @@ function tick() {
 }
 function film() {
   if (v.hasAttribute("src")) v.currentTime = 0; else source(true);
-  body.dataset.state = "film"; replay.hidden = true; started = false; behind = 0; last = v.currentTime; at = performance.now();
+  body.dataset.state = "film"; replay.hidden = false; replay.textContent = replay.dataset.stop; started = false; behind = 0; last = v.currentTime; at = performance.now();
   clearInterval(timer); timer = setInterval(tick, 80);
   clearTimeout(guard); guard = setTimeout(still, GUARD);
   v.play().then(() => { clearTimeout(guard); started = true; }, still);
 }
 v.addEventListener("ended", still);
 v.addEventListener("error", still);
-replay.addEventListener("click", film);
+replay.addEventListener("click", () => body.dataset.state === "film" ? still() : film());
 portrait.addEventListener("change", () => { if (body.dataset.state === "still") source(false); });
 /* a visitor who has read past it is done with it: it plays on while any of it shows under the header, and never out of view */
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && body.dataset.state === "film") still(); },
