@@ -3873,6 +3873,8 @@ Not observed: a real phone, an Android toolbar, Safari on a Mac, an iPad, a scre
 a switch or voice control on the buttons. Not run, its subject unchanged: `tools/probe-turn.py`. The ink's and the settle's
 observations are recorded; nothing is committed or published, and the origin's observation follows the publish.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_36456A40401A5AA1`), 87 of 87 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
