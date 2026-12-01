@@ -58,7 +58,7 @@ GLASS = r"""addEventListener('load', function () {
   var q = new URLSearchParams(location.search), c = document.getElementById('press'), tries = 0;
   if (!q.get('glass')) return;
   (function wait() {
-    c.scrollIntoView({block: 'end'});
+    c.parentElement.scrollIntoView({block: 'end'});   // its figure: the canvas is not laid out until it answers
     if (!document.body.classList.contains('pressable') && tries++ < 60) return setTimeout(wait, 500);
     setTimeout(function () {
       var at = function (e) { var r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && (h === e || e.contains(h)); };

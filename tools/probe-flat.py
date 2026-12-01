@@ -18,7 +18,7 @@ lifts it and moves no page, one beside it moves the page (on a phone on its side
 reading in view and uncovered wherever the glass stands in the window; the canvas named, as an application, with the front door's
 focus ring; pressing *Talk to us* opens the contact page. At sixteen windows, no words under the bar. A lean link keeps the stills.
 Writes <out>/flat.json. Exit 0 PASS, 1 FAIL, 2 when it could not measure."""
-import argparse, functools, http.server, importlib.util, json, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request
+import argparse, base64, functools, http.server, importlib.util, json, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,10 +84,15 @@ FIRST = {"en": r"Drag (up|down)", "ar": r"اسحب إلى (الأعلى|الأس
 
 def pressed(key, lang, fails):
     first = re.search(FIRST[lang], ink.js("document.querySelector('#bench p').textContent")).group(1)
-    ink.js("document.getElementById('bench').scrollIntoView({block: 'start'})"); time.sleep(3.0)
+    ink.js("document.getElementById('bench').scrollIntoView({block: 'start'})"); until("document.body.classList.contains('pressable')", 30)
+    # the glass at the window's middle: with the bench at its top the press fell, in Arabic at 1440 by 900, on the reading's foot, which
+    # stands over the glass's lower edge there and is 28 px taller since it holds the buttons (2026-12-01)
+    ink.js("document.getElementById('press').scrollIntoView({block: 'center'})"); time.sleep(0.5)
     reading = "document.getElementById('reading').textContent"
     box = json.loads(ink.js("JSON.stringify(document.getElementById('press').getBoundingClientRect())"))
     x, y, rest = box["x"] + box["width"] * 0.28, box["y"] + box["height"] * 0.5, ink.js(reading)
+    if not ink.js(f"document.elementFromPoint({x}, {y}) === document.getElementById('press')"):
+        fails.append(f"{key}: the glass is not what a pointer reaches at its own middle")
     def drag(dy):
         ink.send("Input.dispatchMouseEvent", type="mousePressed", x=x, y=y, button="left", clickCount=1)
         for k in range(1, 11):
@@ -129,6 +134,12 @@ def resized(key, w, h, dpr, mobile, fails):
     return out
 
 
+def until(expression, seconds):
+    end = time.monotonic() + seconds
+    while not ink.js(expression) and time.monotonic() < end:
+        time.sleep(0.1)
+
+
 def view(w, h, dpr, mobile):
     ink.send("Emulation.setDeviceMetricsOverride", width=w, height=h, deviceScaleFactor=dpr, mobile=mobile)
     ink.send("Emulation.setTouchEmulationEnabled", enabled=mobile)
@@ -146,7 +157,7 @@ def fits(origin, page, w, h, dpr, mobile, fails):
     key, out = f"{page} · {w}x{h}", {}
     view(w, h, dpr, mobile)
     ink.send("Page.navigate", url=origin + page); time.sleep(0.6)
-    ink.js("document.getElementById('press').scrollIntoView({block: 'center'})")
+    ink.js("document.querySelector('#bench figure').scrollIntoView({block: 'center'})")
     for _ in range(300):
         if ink.js("document.body.classList.contains('pressable')"):
             break
@@ -185,10 +196,77 @@ def fits(origin, page, w, h, dpr, mobile, fails):
     return out
 
 
+STANDS = """(() => { const c = document.getElementById('press'), f = document.querySelector('#bench .fallback'), s = e => getComputedStyle(e), r = f.getBoundingClientRect();
+  return {canvas: s(c).display, still: s(f).display, still_drawn: f.complete && f.naturalWidth > 0 && r.width > 100 && r.height > 50, foot: s(document.querySelector('#bench figcaption')).visibility, lost: s(document.querySelector('.lost')).display,
+          takes_focus: [...document.querySelectorAll('#bench figure *')].filter(e => e.tabIndex >= 0 && s(e).display !== 'none' && s(e).visibility === 'visible' && e.getClientRects().length).map(e => e.tagName.toLowerCase())}; })()"""
+def stands(origin, page, fails):
+    """wherever the instrument does not answer, the film's still stands for it and says so: with scripting off, with its plates
+    refused, and (saying nothing yet) while they are on their way; nothing blank is laid out and nothing in it takes the focus"""
+    out = {}
+    view(390, 844, 2, True)
+    def seen(name, lost, drawn, ready="1", held=False):
+        ink.send("Page.navigate", url=origin + page); time.sleep(0.8)
+        if held:   # asked for only now, as the figure comes near: past the cache, at 1.5 kB/s, they do not arrive while it is looked at
+            ink.send("Network.setCacheDisabled", cacheDisabled=True)
+            ink.send("Network.emulateNetworkConditions", offline=False, latency=0, downloadThroughput=1500, uploadThroughput=1500)
+        ink.js("document.querySelector('#bench figure').scrollIntoView({block: 'center'})")
+        until(ready, 15); time.sleep(0.3)
+        out[name] = got = ink.js(STANDS)
+        want = {"canvas": "none", "still": "block", "foot": "hidden", "lost": lost, "takes_focus": []}
+        if {k: got[k] for k in want} != want or (drawn and not got["still_drawn"]):
+            fails.append(f"{page}, {name}: the still does not stand for the instrument: {got}")
+    ink.send("Emulation.setScriptExecutionDisabled", value=True)
+    seen("scripting off", "inline", True, "(f => f.complete && f.naturalWidth > 0)(document.querySelector('#bench .fallback'))")
+    ink.send("Emulation.setScriptExecutionDisabled", value=False)
+    ink.send("Network.enable"); ink.send("Network.setBlockedURLs", urls=["*plate-*"])
+    seen("plates refused", "inline", True, "document.body.classList.contains('no-press') && (f => f.complete && f.naturalWidth > 0)(document.querySelector('#bench .fallback'))")
+    ink.send("Network.setBlockedURLs", urls=[])
+    seen("plates on their way", "none", False, held=True)
+    if ink.js("document.body.classList.contains('pressable') || document.body.classList.contains('no-press')"):
+        fails.append(f"{page}, plates on their way: the instrument had settled; the state was not observed")
+    ink.send("Network.emulateNetworkConditions", offline=False, latency=0, downloadThroughput=-1, uploadThroughput=-1)
+    ink.send("Network.setCacheDisabled", cacheDisabled=False); ink.send("Network.disable")
+    return out
+
+
+def taps(origin, page, fails):
+    """what a drag does, by a tap (WCAG 2.2, 2.5.7): a finger chooses a flat by touching it, and each button under the glass is what
+    the finger reaches there and moves that flat one step: lift, press back to where it was, turn (seen in the picture alone)"""
+    out = {}
+    view(390, 844, 2, True)
+    ink.send("Page.navigate", url=origin + page); time.sleep(0.6)
+    ink.js("document.querySelector('#bench figure').scrollIntoView({block: 'center'})")
+    until("document.body.classList.contains('pressable')", 30); time.sleep(0.5)
+    if ink.js("[...document.querySelectorAll('.taps button')].map(b => b.dataset.key)") != ["ArrowUp", "ArrowDown", "ArrowRight"] or not ink.js("document.body.classList.contains('pressable')"):
+        fails.append(f"{page}: no buttons to lift, press and turn the glass by, or no instrument"); return out
+    def touch(x, y):
+        ink.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": x, "y": y}]); ink.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[]); time.sleep(0.4)
+    def tap(key):
+        at = ink.js(AT % json.dumps(f".taps button[data-key={key}]")); touch(at["x"], at["y"])
+        return at["on"]
+    def picture():
+        b, down = ink.js(BOX), ink.js("scrollY")   # a clip is placed in the document, not in the window
+        return ink.pixels(base64.b64decode(ink.send("Page.captureScreenshot", format="png", clip={"x": b["x"], "y": b["y"] + down, "width": b["w"], "height": b["h"], "scale": 1})["data"]))[2]
+    moved = lambda a, b: sum(abs(x - y) > 8 for x, y in zip(a, b)) / len(a)
+    gap = lambda: float(re.search(r"([\d.]+) µm", ink.js(READING)).group(1))
+    for block, x in (("first", 0.28), ("second", 0.72)):
+        ink.js("document.querySelector('#bench figure').scrollIntoView({block: 'center'})"); time.sleep(0.3)
+        b = ink.js(BOX); touch(b["x"] + b["w"] * x, b["y"] + b["h"] * 0.5)
+        named = ink.js(READING).startswith(ink.js(f"document.getElementById('reading').dataset.{block}"))
+        rest = gap(); reached = [tap("ArrowUp")]; lifted = gap(); reached.append(tap("ArrowDown")); back = gap()
+        before = picture(); idle = moved(before, picture()); reached.append(tap("ArrowRight")); turned = moved(before, picture())
+        out[block] = {"chosen_by_a_touch": named, "finger_reaches_each": reached, "gap_at_rest": rest, "lifted": lifted, "pressed_back": back, "picture_changed_by_turn": round(turned, 4), "and_by_nothing": round(idle, 4)}
+        if not (named and all(reached) and lifted > rest and back == rest and turned > 0.005 and idle < 0.001):
+            fails.append(f"{page}, {block} block: the buttons do not do what a drag does: {out[block]}")
+    return out
+
+
 def named(origin, page, fails):
     """the canvas as a screen reader meets it, and as the keyboard does"""
     view(1470, 779, 1, False)
     ink.send("Page.navigate", url=origin + page); time.sleep(0.8)
+    ink.js("document.querySelector('#bench figure').scrollIntoView({block: 'center'})")
+    until("document.body.classList.contains('pressable')", 30)
     ink.js("document.getElementById('press').scrollIntoView({block: 'center'})"); time.sleep(0.5)
     ink.send("Accessibility.enable")
     roles = [(n.get("role") or {}).get("value") for n in ink.send("Accessibility.getFullAXTree")["nodes"] if (n.get("name") or {}).get("value") == ink.js("document.getElementById('press').getAttribute('aria-label')")]
@@ -264,7 +342,7 @@ def lean(origin, page, fails):
         fetched, poster = ink.js(films), ink.js("document.getElementById('scene').poster.split('/').pop()")
         size = None
         if not plays:   # with the instrument's plates, the page's whole weight on such a link
-            ink.js("document.getElementById('press').scrollIntoView({block: 'center'})"); time.sleep(1.5)
+            ink.js("document.querySelector('#bench figure').scrollIntoView({block: 'center'})"); time.sleep(1.5)
             size = ink.js("performance.getEntriesByType('resource').reduce((n, r) => n + r.transferSize, performance.getEntriesByType('navigation')[0].transferSize)")
         ink.send("Page.removeScriptToEvaluateOnNewDocument", identifier=script)
         out[name] = {"sequence_fetched": fetched, "still": poster, "bytes": size}
@@ -348,6 +426,8 @@ def main():
             results[page + " · lean"] = lean(origin, page, fails)
             results[page + " · named"] = named(origin, page, fails)
             results.update({f"{page} · {w}x{h} · the glass": fits(origin, page, w, h, dpr, mobile, fails) for w, h, dpr, mobile in TOUCHES})
+            results[page + " · taps"] = taps(origin, page, fails)
+            results[page + " · stands"] = stands(origin, page, fails)
     finally:
         chrome.terminate(); chrome.wait(); shutil.rmtree(home); srv.shutdown()
     result = "FAIL" if fails else "PASS"

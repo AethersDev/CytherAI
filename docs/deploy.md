@@ -3469,21 +3469,23 @@ byte change expires it like any other receipt.
 
 ## 5f. The owner's device checks
 
-What a headless browser cannot stand in for, against the same build, appended as observed:
+What a headless browser cannot stand in for, against the same build, appended as observed. Restated on 2026-12-01 for the site as it
+stands: the pre-freeze review of that day found these rows still describing three systems and the passage (retired 2026-11-25,
+§5at). The rows as they stood: `git show fb64ed7:docs/deploy.md`.
 
 | Check | What to confirm |
 |---|---|
-| Safari (macOS) | the statement and its links stand at the first paint; the film autoplays muted and inline behind them; each sentence appears in its window under them; it ends on the still composition with Replay; Develop → Console shows no error |
-| iPhone Safari | the statement and its links stand at the first paint; the vertical film plays inline (not full screen) behind them; once it ends, watch the frame for ten seconds: it must stay the final composition and not move, and on Both looked flat the first screen must not form fringes on its own (in the Simulator both ran on until §5ag; whether a phone did is what this looks for); in Low Power Mode, where autoplay is refused, the still composition and the whole statement stand at once, and past the principle each system's still stands for the passage; scrolling on from the statement moves the passage frame by frame through ADII, AWC-OS and CytherCAD and back to the film's world, with no jump where it takes over from the film; the close stands over its last frame |
-| Android Chrome | as iPhone; the statement's links are reachable with the thumb |
-| Keyboard only | Tab reaches the bar's *The three systems* and *Talk to us*, the statement's links, Replay, each system's route in the passage (*See what this is based on →*, *See the demonstration →*, *Read the validation record →*: its words shown when it has focus), *Talk to us* and the footer; the focus ring is visible throughout |
-| Mouse and touch | each link the page shows takes a click on the Mac and a tap on the phone: the statement's, the bar's *Talk to us* at every moment down the page, each system's in the passage while its words are shown, the close's and the footer's (keyboard focus and a script's click pass under a covering layer; a pointer does not) |
-| VoiceOver (macOS and iOS), in English and in Arabic | the statement is read as the page's heading; the principle and each system's description, headings and copy in order, then the close; the films and the passage are silent and hidden from it |
-| A slow real network | a film that has not started within 6 s (`GUARD`), or falls 2 s behind real time (`STALL`), gives way to the still composition, and Replay plays it once it can |
-| The route out of the film | from the passage, each system's link opens its evidence with its headline, its limit and its artifact in the first screen: *See what this is based on →* ADII's recorded run, with *Built by Group 05* and the team's names; *See the demonstration →* AWC-OS's film, with *Developed by Al-Baseera*; *Read the validation record →* CytherCAD's record, every figure as the record states it (Arabic: each route its Arabic room). Each room's *← Back to the passage* (and the header's *← The passage*) returns to that system's evidence moment, its link shown, the film not replayed; *Tell us what must never happen →* opens the contact page; with three answers filled, *Open email draft* opens your email app with a draft holding them: review it, send it, and confirm it arrives at contact@cytherai.com (once from the phone, once from the Mac, once in Arabic); where no email app opens, *Copy the message* and paste it into a new email from any account; the contact page's *← Back* returns where you came from, and the browser's Back returns to the passage without replaying the film |
-| Link previews | paste a room's link (ADII's, AWC-OS's, CytherCAD's, the brief's) into iMessage or Slack: each shows its own card, its title ending *— CytherAI*, and the large image (a service that saw the link before may show the old card until it refetches) |
-| 200% zoom (⌘+) | the statement, the captions, the passage's words and the close unclipped |
-| 400% zoom (⌘+ to 400% in a 1280 px window) | every page reflows to one column with no sideways scroll; on the front door the passage's longer words scroll within themselves rather than lose their first lines (§5ad); on Both looked flat the close grows to its words, its first sentence and its statement whole (§5af) |
+| Safari (macOS) | the statement and its links stand at the first paint; the film autoplays muted and inline behind them, with *Stop the film* where Replay stands; a press stops it on the still composition; left alone it ends there with *Replay*; Develop → Console shows no error |
+| iPhone Safari | the statement and its links stand at the first paint; the vertical film plays inline (not full screen) behind them, and a tap on *Stop the film* settles it; once it has ended, watch the frame for ten seconds: it must stay the final composition and not move, and on Both looked flat the first screen must not form fringes on its own (in the Simulator both ran on until §5ag; whether a phone did is what this looks for); in Low Power Mode, where autoplay is refused, the still composition and the whole statement stand at once, with *Play the film*; at every address nothing of the page stands under the clock, the Wi-Fi mark or the battery (§5ay); scrolling on, the principle stands on the film's night, each of the four systems on paper beside its picture, and the invitation over the lamp-lit room, and nothing moves, fades or holds as the page scrolls |
+| Android Chrome | as iPhone; the statement's links are reachable with the thumb; the browser's own bar above the film (not seen here: §5ay) |
+| Keyboard only | Tab reaches the bar's home link, *What we build*, *About*, *Talk to us* and the language, the statement's links, the film's control (*Stop the film* while it plays: Enter stops it and the focus stays on it), each system's route (*See what this is based on →*, *See the demonstration →*, *Read the validation record →*, *See the benchmark →*), the invitation's address and its route, and the footer; the focus ring is visible throughout. On Both looked flat the glass takes the arrow keys and Enter, and *Lift*, *Press* and *Turn* take Enter |
+| Mouse and touch | each link the page shows takes a click on the Mac and a tap on the phone: the statement's, the bar's at every moment down the page, each system's route and its picture, the invitation's and the footer's (keyboard focus and a script's click pass under a covering layer; a pointer does not). On Both looked flat a finger lifts, presses and turns either flat by a drag and by the three buttons under the glass, and a swipe beside the glass scrolls the page |
+| VoiceOver (macOS and iOS), in English and in Arabic | the statement is read as the page's heading and the film by its text alternative; the principle, each system's heading, words, condition and route in order, then the invitation; the film itself is silent and hidden from it, and its control is read by its name as that changes (*Stop the film*, *Replay*) |
+| A slow real network | a film that has not started within 6 s (`GUARD`), or falls 2 s behind real time (`STALL`), gives way to the still composition, and the control plays it once it can; pressed before the film starts, *Stop the film* stops the wait and the control offers the film |
+| The route out of the film | from its row, each system's link opens its evidence with its headline, its limit and its artifact in the first screen: *See what this is based on →* ADII's recorded run, with *Built by Group 05* and the team's names; *See the demonstration →* AWC-OS's film, with *Developed by Al-Baseera*; *Read the validation record →* CytherCAD's record, every figure as the record states it; *See the benchmark →* HIDĀ's comparison, beside its film (Arabic: each route its Arabic room). Each room's *← The four systems* returns to that system's row, the film not replayed; *Tell us what must never happen →* opens the contact page; with an answer written, *Open email draft* opens your email app with a draft holding it: review it, send it, and confirm it arrives at contact@cytherai.com (once from the phone, once from the Mac, once in Arabic); where no email app opens, *Copy the message* and paste it into a new email from any account; the browser's Back returns to the front door without replaying the film |
+| Link previews | paste a room's link (ADII's, AWC-OS's, CytherCAD's, HIDĀ's, the brief's) into iMessage or Slack: each shows a card, its title ending *— CytherAI*, and the large image (a service that saw the link before may show the old card until it refetches) |
+| 200% zoom (⌘+) | the statement, the film's control and its note, each system's row and the invitation unclipped |
+| 400% zoom (⌘+ to 400% in a 1280 px window) | every page reflows to one column with no sideways scroll; on the front door the stage grows to its words, the statement, its links, the film's control and its note one under another; on Both looked flat the close grows to its words, its first sentence and its statement whole (§5af) |
 | The mail arrives (`docs/operations.md`) | one realistic English and one realistic Arabic message, each with one long answer, through *Open email draft* on the phone and on the Mac, and once through *Copy the message* into webmail: each arrives at contact@cytherai.com whole, and a reply from there reaches the sender; the same for `nda@` and `security@`. Signed in to each, the contact page's *Gmail* and *Outlook* links open a compose window holding the draft (neither link is documented by its service, and §5ag could check only that each keeps its parameters signed out) |
 
 ## 5aw. The audit of 2026-10-29: its 31 low findings — 2026-11-30
@@ -3779,6 +3781,98 @@ published, and the origin's observation follows the publish.
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_6731F303C4337450`), 87 of 87 served paths matching the artifact.
 
+## 5az. The pre-freeze review: a film that can be stopped, the same claims in both languages, an instrument a tap works — 2026-12-01
+
+Build `36456A40401A5AA1` (`#reading_ink_36456A40401A5AA1`, `#film_settle_36456A40401A5AA1`). It follows the live `6731F303C4337450`.
+
+A review of the live build, pasted by the owner on 2026-12-01 with no words of their own. Its illustrated file is
+`docs/pre-freeze-visitor-review-2026-12-01.html`, the reviewer's, untracked. It would freeze the visual identity as it is and make
+four changes before freezing the visitor's experience. Each finding was reproduced on build `6731F303C4337450`, in both languages,
+before anything was changed, and each change has a check that failed on that build first.
+
+**1. The film could not be stopped.** Nightfall starts by itself and runs 15.1 s beside the statement, and its one control was hidden
+until it had ended (reproduced at 1366 by 820 and 390 by 844 on both front doors). WCAG 2.2's 2.2.2 (Level A) asks for a way to
+pause, stop or hide such a thing. The control now stands where Replay stands from the moment the film is asked for, and says what a
+press does: *Stop the film* («أوقف الفيلم») while the film plays or waits to start, *Play the film* where it has not played,
+*Replay* once it has. A press while it plays settles the film on its final composition, as a stalled film already settled, and the
+focus stays on the control, which the script no longer hides. `js/film.js` names nothing new on the page.
+
+**2. CytherCAD promised more in Arabic.** The English front door and About page say generation *restricts* invalid geometry; their
+Arabic said «يمنع», prevents, where the Arabic room already said «يحدّ … من». The record is 1 invalid part of 384: the stronger
+word was not true. Both now say «ويحدّ من الهندسة غير الصالحة أثناء التوليد», the kernel's check afterwards kept beside it.
+
+**3. HIDĀ's zero.** The row said *Wrong payments · in those 51*, 0†, and in Arabic «دفعات غير مطلوبة», payments not asked for; the
+† was explained at the end of a paragraph of other marks, 334 px below the row in English and 332 in Arabic at 390 by 844 in Chrome
+here (the review's 452 and 506 were not reproduced in this browser; either way a third of a screen or more). HIDĀ's scorer
+(`hidaa/scripts/reason_bench.py`, `wrong`: an executed transfer that is not one the scenario wanted) does not count a wanted transfer
+paid twice, and the run the figure comes from paid one twice (`two-1`, 300 SAR to Sara, runs 5 and 9; no repeat in run 10:
+the film kit's `FACTS.md`). So in Arabic the row said more than the measure does. The row now names the measure, *Transfers paid
+that the scenario did not want* («تحويلات نُفّذت ولم يُرِدها السيناريو»), the table's heading says *on a simulated bank*, and the
+paragraph directly under the table is the figure's own: the repeat the measure leaves out, its correction in a later build, and what
+the 51 are (typed conversations, scripted approvals, a simulated bank; not speech, people or real money). And wherever a page says
+what HIDĀ checks, it says *the transcript of the user's own words* («النصّ المفرَّغ من كلام المستخدم نفسه»), as the brief did and
+as HIDĀ's README does (*checks both against recent user transcripts*): the front doors and both rooms had said *the user's own
+words*, and a recognizer stands between the two. The confirmation bound to the exact draft stays in the same sentence.
+
+**4. The instrument took a drag or a key, and with scripting off was an empty rectangle.** Reproduced: with scripting disabled both
+pages laid out a blank canvas, 350 by 197 on a phone, that took the focus, under words asking for a drag. A key is not a tap
+(WCAG 2.2, 2.5.7, Level AA: what a drag does, a single pointer does without one). Now: until the instrument answers a hand, and
+wherever it cannot (scripting off, its plates refused, no WebGL2, a lost context), the film's last still stands in its place and the
+canvas is not laid out; with scripting off the page says so, as it did for a browser that could not run it, and the reading's empty
+place closes. Beside the reading stand *Lift*, *Press* and *Turn* («ارفع», «اضغط», «أدِر»), 44 px tall, each one step of a key on
+the flat the reading names; a touch on a flat chooses it, as it always did; and the page's words now say so, and name the keys.
+
+**Found while checking.** The seven published sources in each of HIDĀ's rooms were links with the ink of the words round them and no
+line: the only fourteen such links on the 23 pages. The paragraph takes the rooms' note style, whose links carry a rule.
+`tools/probe-arrival.py` now holds every page to it (`lines`).
+
+**The operator's records.** The review found §5f, the owner's device checks, still describing three systems and the passage, and
+§6's item on the front-door claims still saying the front door prints no figure and ADII has no published results. Both are
+restated for the site as it stands.
+
+**Calls made here, the owner's to overrule.**
+- *Stop the film*, not the review's *Stop film*: beside *Play the film*.
+- HIDĀ's row no longer carries the launch card's words (*Wrong payments*) but its record's definition of them.
+- Three buttons, the review's three. The other block is chosen by a touch on it (or Enter), not by a fourth button.
+- The still stands while the plates are on their way as well, not only with scripting off: one state fewer, and no dark rectangle
+  on a slow link. Where the plates fail, the reading's place stays open under the still (89 px on a 390 px phone, 92 in Arabic) so nothing moves.
+- The Arabic of all of it is a draft for the owner to refine: the control, the row and its note, the transcript's wording, the three
+  buttons and the instrument's sentence.
+
+**Not done: the owner's to decide.** The review's design suggestions and the items only in its file. Reproduced where they state a
+fact: on a phone HIDĀ's first table needs 485 px in 350 (403 in Arabic) and scrolls sideways within itself, the page does not; its
+film's text starts 4,284 px below the player (4,247 in Arabic), and no room links its film to its text; the Arabic header's
+«ما نبنيه (EN)» leads to the English brief, whose language link returns to the Arabic front door; the brief is 5,929 px tall at
+390 by 844 and its eight sections have addresses. Proposed there: a crop of one action for each system's picture on a phone; a
+diagram of CytherCAD's 192 descriptions by two paths; an Arabic product overview; a contents list on the brief; HIDĀ's tables grouped
+by measure on a phone; a *film as text* link beside each player; a skip link; *lead product* in CytherCAD's label; the contact
+page's first words; a *Try the glass* address; a share card for each room; HIDĀ's search snippet; walks on a real phone and by a
+reader new to the site.
+
+**What it costs.** On a lean link a visitor who scrolls to the foot of the front door transfers 753,566 bytes in English and 723,532
+in Arabic, 480 and 508 more than the live build; on Both looked flat, with the instrument's plates, 793,469 and 784,441, 1,655 and
+1,762 more (the probes' bound is 1,000,000). A visitor on an upright phone who reaches the instrument now also fetches the film's
+last still in its landscape cut, 69,678 bytes, ahead of the plates' 441,177: in a wide window it is the film's own and already
+there. While the glass's foot is below the window, the reading's foot stands over 64 px of it in a wide window, where it stood
+over 35, and over 89 px on a 390 px phone (104 at 320), where it stood over 35.
+
+**Checked.** `./verify.sh` passes (55 site laws). On this build in Chrome: `tools/probe-ink.py` (6,080 element samples over 24
+profiles, the film held at each of its declared seconds; worst 4.99:1, the paper's label, as on the live build; the film's control
+192 samples in each language while the film plays, never under 7.52:1 in English or 9.97:1 in Arabic), `tools/probe-settle.py`,
+`tools/probe-arrival.py` (315 rows: its new `stop`, 8 rows, by keyboard, mouse and finger on both front doors, before the film
+starts, after it ends by itself and where less motion is asked for; its new `lines`, 23 pages), `tools/probe-flat.py` (its new
+`taps`, a finger on each button on each flat, and `stands`, with scripting off, the plates refused and the plates held back) and
+`tools/probe-return.py` (31 rows) pass. In the iOS Simulator's WebKit, which is not a phone, `tools/probe-ios.py` passes (44 rows,
+iPhone 16 Pro Max, iOS 26.5), and its screenshots were looked at before anything was recorded: the control under the statement's
+links while the film plays, in both languages; the instrument with its reading and buttons. The 23 pages log no console error on a
+laptop or a phone, each scrolled top to foot (46 loads). Each new check was seen to fail first: the five laws on the tree, `stop`
+(8 of 8 rows), `lines` (HIDĀ's two rooms), `taps` and `stands` on build `6731F303C4337450`. One probe was wrong and was corrected:
+`tools/probe-flat.py` aimed its drag at the glass's middle with the bench at the window's top, which in Arabic at 1440 by 900 now
+falls on the reading's foot; it brings the glass to the window's middle first and fails by name if a pointer does not reach it.
+Not observed: a real phone, an Android toolbar, Safari on a Mac, an iPad, a screen reader announcing the control's change of name,
+a switch or voice control on the buttons. Not run, its subject unchanged: `tools/probe-turn.py`. The ink's and the settle's
+observations are recorded; nothing is committed or published, and the origin's observation follows the publish.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
@@ -3794,11 +3888,15 @@ decisions, not engineering steps.
    limits accepted in §7 and nothing more: every page withholds the referrer, and HTTP
    redirects to HTTPS.
 4. **Owner decision — the front-door claims.** Each states only what a shipped source
-   states, with its condition beside it: ADII as a research project with no published
-   results and no claimed deployment (`adii/`), AWC-OS as a demonstration on an evaluation
-   machine (`awc-os/`), CytherCAD by its on-prem, air-gapped condition, with its record stated as its own runs record
-   it (`cythercad/`, `pages/brief.html`; corrected 2026-10-21, §5ad: the front door prints no figure and nothing is
-   compared with DeepCAD, whose figure, stated until then against an "external benchmark", was another test). The film's sentences
+   states, with its condition beside it: ADII as team research, a paper and a complete
+   reference implementation that runs locally, not deployed in production (`adii/`; until 2026-11-06 this item said *no published
+   results*, false since 2026-10-02: §5ai), AWC-OS as a demonstration on an evaluation
+   machine (`awc-os/`), CytherCAD as validated by CytherAI's own test, with no deployment claimed, its record stated as its own runs
+   record it (`cythercad/`, `pages/brief.html`; corrected 2026-10-21, §5ad: nothing is
+   compared with DeepCAD, whose figure, stated until then against an "external benchmark", was another test; the front doors printed
+   no figure from that day and print its one figure and its date, projected, since 2026-12-01, §5ax), and HIDĀ as a local research
+   application with a simulated bank, with no deployment claimed (`hidaa/`). (Restated 2026-12-01: the pre-freeze review found this
+   item behind the pages.) The film's sentences
    are positioning beside the line *A conceptual visualization. It measures no product.*
    The owner confirms each source is current before launch. (The epoch-04 commitment left the front door with the drawing set;
    its record is §5c and `backup/drawing-set-v1/`.)

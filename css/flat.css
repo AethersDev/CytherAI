@@ -36,18 +36,23 @@
    since the gesture its words ask for is up and down), so there is always a margin to scroll the page by. On a phone on its
    side it stood 427 px tall in a 390 px window, with 42 px beside it (the review of 2026-11-06). 280 px: a floor at 400% zoom */
 #bench figure{margin:40px auto 0;width:min(100%,1180px,max(280px,(100vh - 140px)*16/9));width:min(100%,1180px,max(280px,(100svh - 140px)*16/9))}
-#press,#bench .fallback{display:block;width:100%;aspect-ratio:16/9;background:var(--lift,#111118)}
+#press,#bench .fallback{display:block;width:100%;aspect-ratio:16/9;background:var(--lift,#111118)}#bench .fallback{height:auto}
+/* until the glass answers a hand, and wherever it cannot (scripting off, no WebGL2, a refused shader, a lost context), the film's last still
+   stands in its place and the canvas is not laid out: with scripting off it was an empty rectangle that took the focus, under words asking
+   for a drag (the review of 2026-12-01) */
+body:not(.pressable) #press,.no-press #press,.pressable:not(.no-press) #bench .fallback{display:none}
 /* the glass takes a hand only once it answers one: before its plates load, and in its fallback, the still, it showed the grab and kept the
    finger's swipe, and nothing moved (2026-11-28) */
-.pressable #press{touch-action:none;cursor:grab}.pressable #press:active{cursor:grabbing}#press:focus-visible{outline:2px solid var(--warm);outline-offset:6px}#bench .fallback{display:none;height:auto}
-.no-press #press{display:none}.no-press #bench .fallback{display:block}
-/* the reading stays in view while any of the glass does, over its foot on its own ground; never upper-cased: µm is not MM */
-#bench figcaption{position:sticky;bottom:0;margin-top:4px;padding-block:10px;background:var(--ground);color:var(--soft);font-size:12px;text-transform:none;letter-spacing:.02em}
-body:not(.pressable) #reading,.no-press #reading{visibility:hidden}   /* a reading only of glass that is drawn: before its plates, and under the still
-   that stands in for it, the caption read an instrument that was not there, after a lost context its last reading (2026-11-28) */
+.pressable #press{touch-action:none;cursor:grab}.pressable #press:active{cursor:grabbing}#press:focus-visible{outline:2px solid var(--warm);outline-offset:6px}
+/* the reading stays in view while any of the glass does, over its foot on its own ground; never upper-cased: µm is not MM. Beside it, what a
+   drag does by a tap (WCAG 2.2, 2.5.7): each button one step of a key, on the flat the reading names; a finger's target, 44 px */
+#bench figcaption{position:sticky;bottom:0;margin-top:4px;padding-block:10px;background:var(--ground);color:var(--soft);font-size:12px;text-transform:none;letter-spacing:.02em;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.taps{display:flex;gap:8px}.taps button{min-width:72px;min-height:44px;padding-inline:14px;border:1px solid var(--soft);border-radius:22px;color:var(--ink);letter-spacing:inherit}.taps button:hover{border-color:var(--ink)}
+body:not(.pressable) #bench figcaption,.no-press #bench figcaption{visibility:hidden}   /* a reading, and buttons, only of glass that is drawn: before its
+   plates, and under the still that stands in for it, the caption read an instrument that was not there, after a lost context its last reading (2026-11-28) */
 /* the close carries a sentence before its statement and one after it */
 .close p{font-size:17px;line-height:1.55;color:var(--soft);max-width:50ch;margin:0}.close p+h2{margin-top:22px}.close h2+p{margin-top:20px}
-.lost{display:none}.no-press .lost{display:inline}
+.lost{display:none}.no-press .lost{display:inline}@media(scripting:none){.lost{display:inline}#bench figcaption{display:none}}
 /* how it was made and what it is not: on the ground, a reading measure */
 .notes{position:relative;z-index:2;background:var(--ground);padding:120px 5vw 0;display:flow-root}   /* its last margin stays on the ground */
 .notes section{max-width:46rem;margin:0 0 72px}
