@@ -7,14 +7,16 @@
 @font-face{font-family:Plex;src:url(../adii/fonts/ibm-plex-mono-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-300.woff2) format("woff2");font-weight:300}
 @font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-400.woff2) format("woff2");font-weight:400}
-/* one environment whatever the device's theme (the owner, 2026-10-20): the film, dark, at the head of a page on the identity's
-   paper (2026-11-25; from 2026-10-20 until then the film's predecessor went on under the scroll: backup/passage-v1/). The
-   dark tokens are the film's, and Both looked flat's (css/flat.css); .paper re-names them for what stands on paper */
+/* one environment whatever the device's theme (the owner, 2026-10-20): the film, dark, at the head of the page; its night goes
+   on under it for the principle and comes back for the invitation, and the four systems stand on the identity's paper between
+   (2026-12-01; all of it was on paper from 2026-11-25, and until then the film's predecessor went on under the scroll:
+   backup/passage-v1/). The dark tokens are the film's, and Both looked flat's (css/flat.css); a system's row re-names them for
+   what stands on paper */
 :root{color-scheme:light;--ground:#07070a;--ink:#ece7dc;--dim:#8f8c99;--soft:#cfcac0;--warm:#ffad57;--rule:#ffffff22;--hover:#fff;--paper:#f4f1ea;--pen:#16161a;--graphite:#4a4741;--slate:#6b675f;--hairline:#d4cec2}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Public,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
-a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offset:6px}:is(header,.paper,body>footer) :focus-visible{outline-color:var(--pen)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offset:6px}:is(header,.system,body>footer) :focus-visible{outline-color:var(--pen)}
 .mono{font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 header{position:absolute;top:0;inset-inline:0;height:92px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:var(--paper);border-bottom:1px solid var(--hairline)}
 .side{display:flex;align-items:center;gap:24px}
@@ -31,7 +33,7 @@ header{position:absolute;top:0;inset-inline:0;height:92px;z-index:3;display:flex
 @media(scripting:none){#film{display:none}[data-state] .stage{background:var(--ground) url(../film/nightfall-landscape.jpg) center/cover}}@media(scripting:none) and (orientation:portrait){[data-state] .stage{background-image:url(../film/nightfall-portrait.jpg)}}
 .landing{position:absolute;inset-inline-start:5vw;bottom:var(--foot);max-width:min(860px,90vw);margin:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 /* the darkness under the frame's foot */
-.stage::after{content:"";position:absolute;inset-inline:0;bottom:0;z-index:-1;height:max(150px,22vh);pointer-events:none;background:linear-gradient(transparent,#07070acc 40%,#07070af7)}
+.stage::after{content:"";position:absolute;inset-inline:0;bottom:0;z-index:-1;height:max(150px,22vh);pointer-events:none;background:linear-gradient(transparent,#07070acc 40%,#07070a)}
 .landing::before{content:"";position:absolute;inset-block:-12vh -14vh;inset-inline:-10vw -28vw;z-index:-1;background:radial-gradient(ellipse at 35% 55%,#07070ab8,#07070a66 45%,transparent 72%)}
 [dir=rtl] .landing::before{background:radial-gradient(ellipse at 65% 55%,#07070ac4,#07070a8c 45%,transparent 72%)}   /* a shade more: the film's frames are not mirrored, and its glare is on the right */
 .on{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
@@ -51,28 +53,54 @@ header{position:absolute;top:0;inset-inline:0;height:92px;z-index:3;display:flex
    fallback face, narrower, which kept one row 10 px further and gave way when the face arrived, the whole page 35 px down; and the
    Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28) */
 html{scroll-padding-top:72px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){html{scroll-padding-top:0}}   /* what focus or an anchor brings in view stands clear of the bar, in one row or two */
-/* the page on paper: the principle, the four systems, the invitation. Each system is a row, its name, what it is for, then what it
-   does, its condition and its route, always on show; narrow, they stack */
-.paper{position:relative;padding:0 5vw;background:var(--paper);color:var(--ink);--ground:var(--paper);--ink:#16161a;--soft:#4a4741;--dim:#6b675f;--warm:#16161a;--rule:#807a70;--hover:#4a4741}
+/* the page under the film: the principle on the film's night, as its final title; the four systems on paper, so the first turn
+   to paper is the first system; the invitation back in the night, inside the room the film leaves from (its first frame). Each
+   system is a row: its name, what it is for, what it does, its condition and its route, always on show, beside a frame of its
+   own evidence; narrow, they stack */
+.paper{position:relative;padding:0 5vw;background:var(--paper)}
 .paper>section{max-width:1296px}.paper small{display:block;color:var(--dim)}
 /* its label stands in the strip under the film. Brought to the top it stops 52 px down at every width, behind the shortest header (56 px, one row), so
    none of the film shows, and its label 98 px down, clear of the tallest (94 px, two rows): the rows follow the words, not the width */
-#principle{padding-block:46px 80px;scroll-margin-top:-20px}#principle h2{margin-top:72px}@media(max-width:460px){#principle{scroll-margin-top:-52px}}@media(max-height:480px){#principle{scroll-margin-top:0}}
-.system{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);column-gap:48px;align-items:baseline;padding-block:48px 56px;border-top:1px solid var(--hairline)}
-.system h3{font-family:News,serif;font-weight:300;font-size:clamp(26px,2.7vw,40px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+#principle,#talk{max-width:none;margin-inline:-5vw;padding-inline:5vw;background:var(--ground);color:var(--ink)}
+#principle{padding-block:46px 124px;scroll-margin-top:-20px}#principle h2{margin-top:72px;font-size:clamp(34px,5.4vw,84px)}#principle+.system{border-top:0}@media(max-width:460px){#principle{scroll-margin-top:-52px}}@media(max-height:480px){#principle{scroll-margin-top:0}}
+.system{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;column-gap:72px;align-items:start;padding-block:72px 84px;border-top:1px solid var(--hairline);color:var(--ink);--ground:var(--paper);--ink:#16161a;--soft:#4a4741;--dim:#6b675f;--warm:#16161a;--rule:#807a70;--hover:#4a4741}
+.system>:is(small,h3,div){grid-column:1}.system>div{margin-top:26px}
+/* a system's picture: a frame of its own evidence on the film's ground, or, where its room has no picture, its record's figure. A
+   pointer on it goes where the row's route goes; the route stays the row's one named link */
+.plate{grid-column:2;grid-row:1/span 3;margin:0}
+.plate div{position:relative;display:grid;place-items:center;aspect-ratio:16/10;overflow:hidden;background:#07070a}
+.plate img{display:block;height:auto}.plate a{position:absolute;inset:0}
+.plate figcaption{margin-top:12px;color:var(--dim);text-wrap:balance}
+#adii .plate img{width:86%;box-shadow:0 20px 70px #000c}
+#awc-os .plate img{width:100%;height:100%;object-fit:cover}
+#hidaa .plate div{place-items:start center}#hidaa .plate img{width:60%;margin-top:7%;box-shadow:0 20px 70px #000c}
+#hidaa .plate div::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,#07070a 82%)}
+.fig{font-family:News,serif;font-weight:300;font-size:clamp(64px,9.4vw,136px);line-height:1;letter-spacing:-.03em;color:var(--paper)}
+.system h3{font-family:News,serif;font-weight:300;font-size:clamp(26px,2.7vw,40px);line-height:1.12;letter-spacing:-.01em;margin:22px 0 0;text-wrap:balance}
 .system p{font-size:17px;line-height:1.55;color:var(--soft);margin:0;max-width:52ch}.system .cond{font-size:14px;color:var(--dim);margin-top:16px}
 .route{position:relative;display:inline-block;font-size:15px;border-bottom:1px solid var(--rule);padding-block:3px 4px}.route:hover{color:var(--warm);border-color:var(--warm)}
 .system .route{margin-top:18px}.paper .route::after{content:"";position:absolute;inset:-9px -8px}   /* a finger's target, 44 px tall */
-#talk{padding-block:104px 120px;border-top:1px solid var(--hairline)}#talk nav{display:flex;gap:28px;align-items:center;margin-top:32px;flex-wrap:wrap}#talk .route{margin-top:40px;font-size:14px;color:var(--soft)}
+#talk{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:min(92vh,820px);padding-block:104px 28px;background-image:url(../film/nightfall-landscape-open.jpg);background-size:cover;background-position:center;background-repeat:no-repeat;--col:min(36rem,44vw)}
+/* the darkness its words read by is where they are, however they wrap (placed by shares of the section it was not: at 320 px the
+   headline rose out of it, 2.67:1). On its side the room keeps its lit half: the words keep to one column on the wall's side, in
+   either language, and the darkness is that column from the page's edge, then fades into the room */
+#talk div{max-width:var(--col)}@media(orientation:landscape){[dir=rtl] #talk div{margin-inline-start:auto}}
+#talk::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:calc(5vw + var(--col) + 16vw);background:linear-gradient(to right,#07070ad9 calc(100% - 16vw),#07070a00)}
+/* upright, the room stands above its words, as wide as the page, and the night under it is whole from where they begin */
+@media(orientation:portrait){#talk{--room:min(92.5vw + 140px,68vh);--col:none;min-height:0;padding-top:var(--room);background-image:url(../film/nightfall-portrait-open.jpg);background-size:100% auto;background-position:top}
+ #talk::before{inset:calc(var(--room) - 140px) 0 0;width:auto;background:linear-gradient(#07070a00,#07070a 120px)}}
+#talk nav{display:flex;gap:28px;align-items:center;margin-top:32px;flex-wrap:wrap}#talk .route{margin-top:40px;font-size:14px;color:var(--soft)}
+#talk small{display:block;margin-top:56px;color:var(--soft)}
 .mail{font:13px Plex,monospace;color:var(--soft);border-bottom:1px solid var(--rule);padding-block:5px 4px}.mail:hover{color:var(--warm);border-color:var(--warm)}
 body>footer{position:relative;z-index:2;background:var(--paper);border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:40px 5vw 40px;color:var(--slate)}body>footer a{display:inline-block;padding:6px 3px}body>footer a:hover{color:var(--pen)}
-@media(max-width:900px){.system{grid-template-columns:1fr;row-gap:14px}.system div{margin-top:4px}}
+@media(max-width:900px){.system{grid-template-columns:1fr;grid-template-rows:none}.system>h3{margin-top:10px}.plate{grid-column:1;grid-row:3;margin-top:22px}.system>div{grid-row:4;margin-top:22px}}
 @media(max-width:760px){header{padding:0 20px}.bar{min-height:56px}.side,.bar .side{gap:12px}.logo{height:30px}.top{font-size:13px;padding-block:4px 5px}
  .stage{--foot:max(14vh,104px);padding:0 20px}.note{inset-inline-start:20px;max-width:calc(100% - 40px);bottom:14px}
  .landing{inset-inline:20px;max-width:none}.landing h1,.paper h2{font-size:30px}.landing nav,#talk nav{gap:18px;margin-top:18px}.solid{font-size:14px;padding:13px 16px;min-height:46px}.plain{font-size:14px}
  #replay{inset-inline-end:20px;bottom:calc(14vh - 36px)}
  [data-state] .landing::before{inset-block:-6vh -14vh;inset-inline:-20px;background:linear-gradient(transparent,#07070ab8 18%)}   /* on a phone the statement crosses the whole width of the film, so its darkness does too */
- .paper{padding:0 20px}#principle{padding-bottom:48px}#principle h2{margin-top:40px}.system{padding-block:36px 40px}.system p{font-size:16px}#talk{padding-block:72px 80px}body>footer{padding:32px 20px 32px}}
+ .paper{padding:0 20px}#principle,#talk{margin-inline:-20px;padding-inline:20px}#principle{padding-bottom:72px}#principle h2{margin-top:40px}.system{padding-block:40px 48px}.system p{font-size:16px}
+ #talk{padding-bottom:22px}#talk small{margin-top:40px}body>footer{padding:32px 20px 32px}}
 @media(max-height:480px){[data-state]{--peek:0px}.bar{position:absolute}[data-state] .landing::before{inset-block:-48px -20vh;inset-inline:-5vw -100vw;background:linear-gradient(transparent,#07070ac4 48px)}}   /* on its side a phone's statement takes up the frame, whatever runs behind it */
 /* a window too short for the statement (400% zoom; a small phone on its side): the stage grows to its words (the audit of 2026-10-29) */
 @media(max-height:300px),(max-width:359px) and (max-height:360px){
@@ -80,7 +108,7 @@ body>footer{position:relative;z-index:2;background:var(--paper);border-top:1px s
 /* Arabic (ar/): the Arabic type, never letter-spaced (it breaks the joins), taller lines for its marks; Latin names keep their own */
 :lang(ar) body{font-family:Arabic,Public,sans-serif}
 :lang(ar) .mono{font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}
-:lang(ar) :is(.landing h1,.paper h2,.paper h3){font-family:Arabic,sans-serif;font-weight:300;letter-spacing:0;line-height:1.45;text-wrap:balance}
+:lang(ar) :is(.landing h1,.paper h2,.paper h3,.fig){font-family:Arabic,sans-serif;font-weight:300;letter-spacing:0;line-height:1.45;text-wrap:balance}
 @media(max-width:760px){:lang(ar) :is(.landing h1,.paper h2){font-size:26px}}
 :lang(ar) .paper p{line-height:1.85}
 :lang(ar) [lang=en]{unicode-bidi:isolate;white-space:nowrap}   /* a Latin name in Arabic text stays whole, in its own order */

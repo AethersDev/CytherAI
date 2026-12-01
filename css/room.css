@@ -57,6 +57,9 @@ table{display:block;overflow-x:auto;border-collapse:collapse;color:var(--soft);m
 .record{background:var(--lift);border:1px solid var(--rule);padding:16px 20px 14px}.record table{display:table;width:100%;margin:0}.record td{color:var(--ink);text-align:end;white-space:nowrap;padding-inline-end:0}.record thead th+th{text-align:end;padding-inline-end:0}   /* a record with two columns of figures (HIDĀ's): each heading over its own */
 .words{max-width:46rem;margin-top:24px}.words th{color:var(--ink);vertical-align:top;white-space:nowrap}.words td{font:15px/1.55 Public,sans-serif}
 section>:is(ol,ul){max-width:46rem;padding-inline-start:22px;margin:16px 0 0;color:var(--soft)}section>:is(ol,ul)>li{font-size:15px;line-height:1.6;margin-top:8px}
+/* a room that is all words takes a picture too (2026-12-01): on About, the identity's own object, beside the words on a wide window and under the headline on a narrow one */
+.plate{float:inline-end;width:min(54%,700px);margin-block:12px 56px;margin-inline:72px 0}.plate img{display:block;width:100%;height:auto}#team{clear:both}
+@media(max-width:900px){.plate{float:none;width:auto;margin:24px 0 32px}}
 .team{list-style:none;margin:0;padding:0;max-width:46rem}.team li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
 .team strong{display:block;font-weight:600}.team span{display:block;font-size:15px;color:var(--dim);margin-top:2px}
 /* the ways on: the front door's two, a solid one and a plain one */

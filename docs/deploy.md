@@ -3553,6 +3553,88 @@ recorded; nothing is committed or published, and the origin's observation follow
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_C943ECBAE114F9A4`), 86 of 86 served paths matching the artifact.
 
+## 5ax. One site: the night under the film, a picture for each system, the room at the close — 2026-12-01
+
+Build `0171AEFDCAECB0B7` (`#reading_ink_0171AEFDCAECB0B7`, `#film_settle_0171AEFDCAECB0B7`). It follows the live `C943ECBAE114F9A4`.
+
+The owner, 2026-11-30, of the live site: after the film a visitor sees *a white pages with texts nothing special*, and the film and
+the page under it look *more like diffrient website not connected or as it should be as a one identity*. Photographs of the live
+build showed what that was. Under the film the front door was about two and a half windows of words with no picture in them, and
+the film ended at a ruled line. About, the brief, the contact and legal pages and CytherCAD's room had no picture either. The site
+had taken the identity kit's paper, ink and logo (§5ap) and none of its pictures.
+
+Three mock-ups were made on a copy of the live build, outside the repository (`~/Desktop/cyther-studies/site-one-identity-mock/`,
+`compare.html`): A, the film's night opening the page and closing it; B, all paper, with the kit's renderings of the mark as a
+part; C, the film as a framed plate on paper. The owner, 2026-12-01: *A for the front door. Use B's photograph of the mark on
+About.* Of A: *"The model proposes. The system decides." reads like the film's final title. The first turn to paper then coincides
+with the first system*; *I'd take the extra darkness for it. Keep the lamp-lit room behind "Tell us what must never happen." We see
+the building from outside at the top of the page and end up inside it when we're invited to talk*; *For CytherCAD, I'd keep 1 of
+384.*
+
+**What changed.**
+- **The principle** stands on the film's ground in the film's inks, and the film's foot ends in that ground, so no line rules the
+  film off from it. The paper's inks belong to a system's row now, not to everything under the film (`css/film.css`). Its title is
+  larger, up to 84 px.
+- **Each system's row** shows a frame of its own evidence beside its words (`.plate`), on the film's ground: the frame its room's
+  recording or film stands on (ADII's run, AWC-OS's film in the page's language, HIDĀ's launch film). CytherCAD's room has no
+  picture, so its row shows its record's figure, *1 of 384*, with what it counts, whose test it was and its date under it. The
+  figure and the date are projections (`validation:T2C192-INV-1-384:cyther` and `:date`; `:ar` and `:date_ar` on the Arabic door),
+  the first the front doors print since §5ad. A pointer on a picture opens the row's room. That link is outside the tab order and
+  hidden from a screen reader, since the row's route already names the room. A picture declares its size and is fetched as the
+  visitor nears it.
+- **The invitation** stands over the film's first frame, the lamp-lit room the film leaves from, in each orientation's own frame,
+  and a line under it says what the picture is.
+- **About**, in both languages, shows the identity kit's rendering of the mark as a part on its own drawing
+  (`assets/identity/standard-001.jpg`, the kit's bytes, IMG-033), captioned as a design not yet made.
+
+**Found on the way, each by a check that failed first.**
+- *The invitation at 320 px.* Its darkness was first placed by shares of the section, as the mock-up's was. On a phone 320 px wide
+  the headline takes a third line and rose out of it: 2.67:1 (`tools/probe-ink.py`, 320 by 844, a candidate before this one). The
+  darkness is now tied to the words. In a window on its side the words keep to one column on the wall's side of the room, in either
+  language, and the darkness is that column from the page's edge, then fades into the room; the lamp stays lit. In Arabic the
+  column is therefore on the left, its lines flush right within it. Upright, the frame stands above the words, as wide as the
+  page, and the night under it is whole from where they begin. `tools/test-site.py` holds the inks to 4.5:1 over the brightest
+  pixel a picture can hold, so no window, language or frame is left to luck.
+- *A label on its headline.* A rule further down the stylesheet reset the margin the new row gave its headline. In wide windows
+  each system's label stood directly on its headline, and in Arabic 1 px into it. `tools/probe-arrival.py` (`layout`) failed on
+  the Arabic door at its six windows 1,200 px wide and up. The margin is set at that rule.
+- *The probe on the live build.* `tools/probe-arrival.py` was restated first (`read`: the principle and the invitation on the
+  film's ground, the systems on paper; `edges`: across the film's foot; `plates`, new: each system's picture is shown and a real
+  pointer on it opens the room its route names) and run on `C943ECBAE114F9A4`, where it failed as it should: the principle and
+  the invitation on paper, no picture to press, and 230 levels of brightness across the film's foot.
+
+**Held by.** `tools/test-site.py`: the principle and the invitation on the film's ground with only a system's row re-naming the
+inks, and the invitation over the film's first frames with one line naming them; each row with one picture, its room's own, led
+where its route leads, sized and lazy, or the record's figure where the room has none; the invitation's darkness as wide as its
+words' column; the About pages' picture, its real size and its caption. The Arabic door is still held to the English one's shape,
+its two marks being the record's Arabic fields. `tools/test-projection.py` P3: the front doors print the record's one figure and
+its date, each in its language, and no other mark. `docs/asset-promotion-log.md`: IMG-033.
+
+**Calls made here, the owner's to overrule.**
+- The line under the invitation (*From the film above: the room it leaves, and returns to*) and the four captions are new copy;
+  the Arabic ones are drafts, as the rest of the Arabic copy was.
+- CytherCAD's figure is in one size of type. The mock-up set *of* smaller; a mark holds text alone, and the figure stays a mark.
+- In a window on its side the Arabic invitation stands on the left, where the wall is. On the right it covered the lamp.
+- Only the front doors and About changed. The brief, the contact and legal pages and CytherCAD's room are still words alone.
+- The kit's rendering is a shade darker than the site's paper (its own ground), as it was in the mock-up.
+
+**What it costs.** On a lean link (Save-Data, 2G, under 1 Mbit/s) a visitor who scrolls to the foot of the front door now
+transfers 750,026 bytes in English and 720,000 in Arabic, where the live build transferred 451,922 and 423,048
+(`tools/probe-arrival.py`, `lean`; its bound is 1,000,000). The difference is the three pictures; the invitation's frame was
+already the film's preloaded first frame. A visitor who does not scroll fetches none of them. The share of the page's length that
+is dark went from 27% to 45% at 1,440 by 900 and from 24% to 38% at 390 by 844 (46% and 38% in Arabic). The owner took the extra
+darkness on the mock-up, which measured 45% and 34%; the phone's is higher here because the room now stands above the invitation's
+words there instead of behind them.
+
+**Checked.** `./verify.sh` passes. On this build in Chrome: `tools/probe-ink.py` (5,698 element samples over 24 profiles, worst
+4.99:1, the paper's label as before), `tools/probe-settle.py`, `tools/probe-arrival.py` (284 rows), `tools/probe-flat.py` and
+`tools/probe-return.py` (31 rows) pass. In the iOS Simulator's WebKit, which is not a phone, `tools/probe-ios.py` passes (32 rows,
+iPhone 16 Pro Max). Beyond the ink probe's six windows, its own measure was run over the invitation's words alone at 32 window
+sizes in each language, from 320 by 568 to 2,560 by 1,440, both ways up: the lowest is 8.55:1 (the address, in English, at 844 by
+390). The four changed pages log no console error on a laptop or a phone (8 loads). Not run, its subject unchanged:
+`tools/probe-turn.py`. The ink's and the settle's observations are recorded; nothing is committed or published, and the origin's
+observation follows the publish.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

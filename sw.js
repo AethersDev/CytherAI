@@ -3,7 +3,7 @@
  * reads what is published; a file named by its bytes (?v=) from the cache. No install prompts. No app-store energy. Just offline capability.
  */
 
-var CACHE = 'cytherai-substrate-C943ECBAE114F9A4';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
+var CACHE = 'cytherai-substrate-0171AEFDCAECB0B7';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
 
 /* "/" when the worker is served from the origin root, as docs/deploy.md requires. */
 var SCOPE = new URL('./', self.location).pathname;
@@ -25,7 +25,7 @@ var ASSETS = [
   // cannot play (offline included), and the fonts it draws
   // its type with (shared with adii/)
   'js/film.js?v=0c3ad3e6295b',
-  'css/film.css?v=c12501f9bf29',
+  'css/film.css?v=a2d6528a11db',
   'film/nightfall-landscape.jpg',
   'film/nightfall-portrait.jpg',
   'adii/fonts/newsreader-variable.woff2',
@@ -37,7 +37,7 @@ var ASSETS = [
   'fonts/ibm-plex-sans-arabic-300.woff2',
   'fonts/ibm-plex-sans-arabic-400.woff2',
   // the stylesheet of the rooms: the contact pages, the About pages, the brief and the legal pages above draw with it
-  'css/room.css?v=06ccdd941271',
+  'css/room.css?v=dcd1a907d6af',
   'manifest.webmanifest',
   // the logo in every header (tools/render-mark.py), named by its bytes like the stylesheets
   'assets/logo/cytherai-ink.svg?v=d84165ce30d6',
