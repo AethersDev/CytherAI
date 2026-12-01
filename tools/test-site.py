@@ -819,13 +819,73 @@ class SiteContractTests(unittest.TestCase):
 
     def test_every_same_page_link_lands_where_it_names(self) -> None:
         """A link to a place on its own page names an element of that page, and on a front door a section of it that opens on
-        its own words (its first link landed on a wordless second of the passage until the audit of 2026-11-05)."""
+        its own words (its first link landed on a wordless second of the passage until the audit of 2026-11-05). The link that
+        skips the header names the page's main, and has a law of its own."""
         for page in HTML_FILES:
             parsed = parse_page(page)
-            for target in (a["href"][1:] for t, a in parsed.tags if t == "a" and a.get("href", "").startswith("#")):
+            for target in (a["href"][1:] for t, a in parsed.tags if t == "a" and a.get("href", "").startswith("#") and a.get("class") != "skip"):
                 self.assertIn(target, parsed.ids, f"{page}: #{target}")
                 if page in ("index.html", "ar/index.html"):
                     self.assertRegex((ROOT / page).read_text(encoding="utf-8"), rf'<section [^>]*id="{target}"[^>]*><small [^>]*>[^<]+</small><h', f"{page}: #{target}")
+
+    def test_a_keyboard_can_pass_the_header(self) -> None:
+        """Until the review of 2026-12-02 a keyboard reached what a page is for after the header's five stops, on every page.
+        Each page's first stop is now *Skip to content* («انتقل إلى المحتوى»): off the window until it has the focus, then over
+        everything at the window's top, in the header's own colours; it moves the focus to the page's main, which draws no ring
+        of its own (it is not a control). One rule in both sheets. tools/probe-arrival.py (`skip`) presses it on every page."""
+        rule = (".skip{position:fixed;top:8px;inset-inline-start:8px;z-index:6;padding:10px 18px;border:1px solid #f8ead663;border-radius:22px;"
+                "background:#242424;color:#faf5eb;font-size:15px;transform:translateY(calc(-100% - 16px))}.skip:focus{transform:none}main:focus{outline:none}")
+        for sheet in ("css/film.css", "css/room.css"):
+            css = (ROOT / sheet).read_text(encoding="utf-8")
+            self.assertIn(rule, css, sheet)
+            self.assertLess(max(int(z) for z in re.findall(r"z-index:(\d+)", css.replace(rule, ""))), 6, f"{sheet}: it stands over everything")
+        self.assertGreaterEqual(wcag("#faf5eb", "#242424"), 4.5)
+        for page in HTML_FILES:
+            html = (ROOT / page).read_text(encoding="utf-8")
+            words = "انتقل إلى المحتوى" if re.search(r'^<!doctype html>\n<html lang="ar"', html, re.I) else "Skip to content"   # in the page's language
+            self.assertRegex(html, r'<body[^>]*>\n<a class="skip" href="#main">' + words + "</a>\n", page)
+            self.assertEqual(len(re.findall(r"<main[ >]", html)), 1, page)
+            self.assertRegex(html, r'<main(?: class="[^"]+")? id="main" tabindex="-1">', page)
+
+    def test_each_player_has_its_text_beside_it(self) -> None:
+        """A room's film, or its recorded run, has its text a press away, in the player's own caption (the review of 2026-12-02:
+        HIDĀ's text began more than 4,200 px below its player on a phone, and ADII's and AWC-OS's sat in a closed disclosure).
+        Where the text is in a disclosure, its address names the text's first paragraph, inside it, so that following it opens
+        the disclosure there: Chrome 158 and the iOS Simulator's WebKit (26.5) open a closed details for a fragment inside its
+        content and not for the details itself, by a link or by the address. Until then #text named the details, and Arabic
+        ADII's link to it, under the arrival, landed on a closed summary."""
+        for page, href, words in (("adii/index.html", "#text", "Read the run ↓"), ("awc-os/index.html", "#text", "Read the film as text ↓"),
+                                  ("hidaa/index.html", "#text", "Read the film as text ↓"), ("ar/adii.html", "../adii/#text", "اقرأ نصّ التشغيل بالإنجليزية ←"),
+                                  ("ar/awc-os.html", "#text", "اقرأ الفيلم نصًّا ↓"), ("ar/hidaa.html", "#text", "اقرأ الفيلم نصًّا ↓")):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            marked = ' hreflang="en"' if href.startswith("../") else ""
+            self.assertRegex(html, r'<figure id="(?:run|film)"><video [^\n]*</video><figcaption>[^<\n]*(?:<span lang="en">[^<]+</span>[^<\n]*)? <a class="plain" href="'
+                             + re.escape(href) + '"' + marked + ">" + re.escape(words) + "</a></figcaption></figure>", page)
+            self.assertEqual(html.count(f'href="{href}"'), 1, f"{page}: one way to it")
+        for page in ("adii/index.html", "awc-os/index.html", "ar/awc-os.html"):
+            self.assertRegex((ROOT / page).read_text(encoding="utf-8"), r'<details>\n<summary>[^<]+</summary>\n\s*<p id="text">', page)
+        css = (ROOT / "css/room.css").read_text(encoding="utf-8")
+        self.assertIn("figcaption .plain{display:table;margin-top:16px;font-family:Public,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}"
+                      ":lang(ar) figcaption .plain{font-family:Arabic,Public,sans-serif}", css, "a link of the page's own, under the caption's words")
+
+    def test_the_brief_says_what_is_whose_at_its_head(self) -> None:
+        """The brief ran about seven screens on a phone, and which work is CytherAI's and which a team's was told one section at
+        a time (the review of 2026-12-02). Under its introduction, its contents: each group named by the label its sections carry,
+        each section by its own name, in the brief's order, and its access last."""
+        html = (ROOT / "pages/brief.html").read_text(encoding="utf-8")
+        toc = re.search(r'<p class="limit">[^\n]+</p>\n<nav class="toc" aria-label="Contents"><ul>\n(.*?)\n</ul></nav>\n<section id="cythercad"', html, re.S)
+        self.assertIsNotNone(toc, "the contents, between the introduction and the first section")
+        rows = [(re.findall(r'<span class="label">([^<]+)</span>', li), re.findall(r'<a href="#([\w-]+)">([^<]+)</a>', li)) for li in toc.group(1).split("\n")]
+        sections = re.findall(r'<section id="([\w-]+)" aria-labelledby="[\w-]+">\n(?:<span class="label">([^<]+)</span>\n)?<h2 id="[\w-]+">([^<]+)</h2>', html)
+        self.assertEqual([i for _, links in rows for i, _ in links], [i for i, _, _ in sections], "every section, in order")
+        named = {i: (label, h2.split(" — ")[0]) for i, label, h2 in sections}
+        self.assertEqual([[(i, w) for i, w in links] for _, links in rows], [[(i, named[i][1]) for i, _ in links] for _, links in rows], "each by its name")
+        groups = {"CytherAI’s systems": ("CytherAI’s lead product", "CytherAI’s second system", "CytherAI’s product"),
+                  "The founder’s public work": ("The founder’s public work",), "Team projects": ("A team project",)}
+        for heads, links in rows[:-1]:
+            self.assertEqual(len(heads), 1)
+            self.assertTrue(all(named[i][0] in groups[heads[0]] for i, _ in links), heads)
+        self.assertEqual(rows[-1], ([], [("clearance", "Qualified access")]))
 
     def test_every_address_a_page_prints_is_a_link(self) -> None:
         """An address on a page opens a draft to it (the audit of 2026-11-05 found the front door's was plain text)."""

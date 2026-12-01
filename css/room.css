@@ -18,6 +18,9 @@
 :root{color-scheme:light;--ground:#f4f1ea;--ink:#16161a;--dim:#6b675f;--soft:#4a4741;--warm:#16161a;--rule:#16161a24;--hover:#4a4741;--lift:#ebe7dd;--edge:#807a70;--wrong:#b33a26}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:Public,sans-serif;-webkit-font-smoothing:antialiased}
+/* the first Tab on every page: past the header to what the page is for (the review of 2026-12-02 counted five stops before it), off the
+   window until it has the focus, then over everything, in the header's colours; the main it gives the focus to is no control, and draws no ring */
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:6;padding:10px 18px;border:1px solid #f8ead663;border-radius:22px;background:#242424;color:#faf5eb;font-size:15px;transform:translateY(calc(-100% - 16px))}.skip:focus{transform:none}main:focus{outline:none}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--warm);outline-offset:6px}
 /* the front door's header and lockup, the same links on every page (2026-11-07), kept in view: the films' bar of smoked glass, declaration
@@ -51,6 +54,8 @@ p{font-size:17px;line-height:1.55;color:var(--soft);margin:18px 0 0;max-width:48
 figure{margin:0}video{display:block;width:100%;aspect-ratio:16/9;background:var(--lift);border:1px solid var(--rule)}
 .tall video{aspect-ratio:4/5;width:min(100%,62vh)}   /* a portrait film (HIDĀ's, 4:5): whole in the window, never taller than it */
 figcaption{margin-top:12px;font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+/* under a player's caption, its text a press away, in the page's own type (the review of 2026-12-02) */
+figcaption .plain{display:table;margin-top:16px;font-family:Public,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}:lang(ar) figcaption .plain{font-family:Arabic,Public,sans-serif}
 section{margin-top:96px;padding-top:40px;border-top:1px solid var(--rule)}
 /* the artifact as text, verbatim: quiet, opened on request */
 details{margin-top:24px;max-width:46rem}summary{cursor:pointer;display:inline-block;font-size:15px;border-bottom:1px solid var(--edge);padding-block:3px 4px}summary::after{content:" ↓";content:" ↓"/""}details[open]>summary::after{content:" ↑";content:" ↑"/""}summary:hover{color:var(--warm);border-color:var(--warm)}
@@ -79,6 +84,8 @@ section>:is(ol,ul){max-width:46rem;padding-inline-start:22px;margin:16px 0 0;col
 .legal .dates{font-family:Plex,monospace;font-size:12px;color:var(--dim);margin-top:14px}.legal ul{margin:12px 0 0;padding-inline-start:22px}.legal li{margin-top:6px}.legal strong{color:var(--ink);font-weight:600}
 .legal a{border-bottom:1px solid var(--edge)}.legal a:hover{color:var(--warm);border-color:var(--warm)}
 .box{background:var(--lift);border:1px solid var(--rule);padding:6px 20px 18px;margin-top:20px}
+/* the brief's contents, under its introduction: whose each piece of work is, at a glance (the review of 2026-12-02) */
+.toc{max-width:46rem;margin-top:32px}.toc ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.toc li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px;padding-block:8px;border-bottom:1px solid var(--rule);font-size:15px}.toc .label{flex:0 0 15rem}@media(max-width:620px){.toc .label{flex-basis:100%}}.toc a{display:inline-block;padding-block:3px;border-bottom:1px solid var(--edge)}.toc a:hover{color:var(--warm);border-color:var(--warm)}
 .brief .record,section>.record{max-width:46rem;margin-top:24px}.brief section>p{max-width:46rem}section>.label{margin-bottom:14px}cite{font-style:normal;color:var(--ink)}
 .missing section{margin-top:64px}
 /* the contact page: three short answers, handed to the visitor's own mail app */
