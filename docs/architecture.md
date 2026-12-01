@@ -48,7 +48,7 @@ flowchart TD
 ```
 
 The front door loads one stylesheet and one deferred script, both with SRI; `js/film.js` reads no module and publishes
-nothing. It is the same whatever the device's theme, a dark film at the head of a page on paper (the identity's paper and ink: its header and footer since 2026-11-23, the four systems under the film since 2026-11-25, between the film's night under the principle and at the invitation since 2026-12-01; the rooms are on that paper whole): light mode (`js/theme.js` and the header's switch) retired on
+nothing. It is the same whatever the device's theme, a dark film at the head of a page on paper (the identity's paper and ink: its footer since 2026-11-23, its header too until that became a bar of smoked glass on every page on 2026-12-01, the four systems under the film since 2026-11-25, between the film's night under the principle and at the invitation since 2026-12-01; the rooms are on that paper whole): light mode (`js/theme.js` and the header's switch) retired on
 2026-10-20 to `backup/theme-switch-v1/`. No page loads the two record modules (THE EXCEPTION, the
 last that did, retired on 2026-10-16 to `backup/exception-v1/`): the projector and the verifiers
 run them under jsc, the manifest first. Their public surface is an inventory
@@ -92,7 +92,7 @@ run them under jsc, the manifest first. Their public surface is an inventory
 1. It removes `no-js` once it has run to its end, which is what the probes read (`tools/probe-settle.py`); no rule draws on it
    since the passage retired, so an engine that throws keeps the stage's dark ground under the statement. The statement and its two links need no script: the markup shows them (`.landing.on`) from the first paint, over the film, the `h1` and its links exposed to everyone from the start (until 2026-11-05 they waited for the film's 10.6th second). The film's text alternative is
    a `.sr` paragraph before it. The header's mark is the CytherAI logo, one image of
-   `assets/logo/cytherai-ink.svg`, on the paper header (`tools/render-mark.py`; `cytherai.svg`, in the sheet's Ink, is the cards'); `tools/test-site.py` holds every header to it and it to the computed mark.
+   `assets/logo/cytherai.svg`, the sheet's own, light on the header's smoked glass since 2026-12-01 (`tools/render-mark.py`; `cytherai-ink.svg`, the identity's ink, was the paper header's and is the Arabic card's, in the tree, not served); `tools/test-site.py` holds every header to it and it to the computed mark.
 2. It picks the film and its poster by orientation (`film/nightfall-landscape.mp4` or
    `film/nightfall-portrait.mp4`) and plays it muted. Reduced motion, and a request to save data or a connection the browser calls 2G or estimates under 1 Mbit/s, skip straight to the still state with *Play the film* and download no film (the latter three no worker either: never "3g" by itself, `docs/deploy.md` §5ag, §5ai); a refused play, a media error, or no
    start within `GUARD` (6 s) does the same. The button says *Play the film* until the film has played on the page and *Replay*

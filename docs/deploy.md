@@ -3637,6 +3637,146 @@ observation follows the publish.
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_0171AEFDCAECB0B7`), 87 of 87 served paths matching the artifact.
 
+## 5ay. Every header a bar of smoked glass; the invitation keeps the last word — 2026-12-01
+
+Build `6731F303C4337450` (`#reading_ink_6731F303C4337450`, `#film_settle_6731F303C4337450`). It follows the live `0171AEFDCAECB0B7`.
+
+Two reviews of §5ax's build, pasted by the owner on 2026-12-01.
+
+**The first** kept the design and asked for one cut at the next copy pass: the line under the invitation, *From the film above: the
+room it leaves, and returns to*, and its Arabic. *The returning lamp already makes the connection. On the narrow phone, the
+explanation gets the last word after the invitation.* It is cut in both languages, with its two rules; the invitation ends on its
+route, 92 px above the footer (72 on a phone), where the line had left it about as far. The review also reported both homepages
+serving `C943ECBAE114F9A4`, the origin's check pending. That was so when it looked. When it was pasted the origin's observation was
+admitted (`f86de0a`) and both pages served `0171AEFDCAECB0B7`, read again that day.
+
+**The second** was a study: a header of smoked glass, floating clear of the window's edges, and a warm ivory finish for the main
+buttons, made on a copy of the live build with one stylesheet over the two front doors (kept, with its pictures, in
+`~/Desktop/cyther-studies/site-glass-header-study/reviewer/`). It stated its own limits: looked at in Chrome at three widths in both
+languages, on the film's settled frame; contrast during playback, scrolling and WebKit not verified; one reservation, the phone's
+two-row panel, whose bright rim it would soften.
+
+**It reverses two recorded decisions**, so it was measured on a copy first and the owner asked. On 2026-11-23 a liquid-glass header
+was mocked and the plain paper one chosen (§5ap). On 2026-11-06 the re-check found the statement showing through the header by 40
+levels of 255 as it scrolled under, and from then `tools/probe-arrival.py` held that nothing does (§5ai).
+
+What the copy showed (the study as its author made it, on build `0171AEFDCAECB0B7`; pictures in `…/site-glass-header-study/checks/`):
+- `tools/probe-ink.py` passes on it, the film held at each of its sixteen declared seconds: 5,722 element samples over 24 profiles,
+  no header link below 6.21:1. Its worst was 4.65:1 where the live build's is 4.99: a paragraph on the paper just under the bar,
+  in the bar's drop shadow.
+- Opened on the address *The four systems* goes to, in a wide window, the film's note stood beside the bar: at 1,366 px *A
+  CONCEPTUAL VISUALIZAT* out to its left and the rest under the glass, in Arabic the whole line to its right. The arrival probe's
+  `layout` step, restated first to say so, failed 12 of its 38 rows on the study.
+- The statement passes behind the bar and beside it as the page scrolls. Under a floating bar that cannot be otherwise.
+- The study showed the ink logo through a filter (`brightness(0) invert(.94)`): a neutral grey that is neither of the logo's inks.
+- The study covered the two front doors. The header is every page's one header (2026-11-07). Both looked flat draws with
+  `css/film.css` and takes the bar with it; the rooms were mocked in the same bar.
+
+The owner was asked where the glass header should go, the cost stated (the statement passing behind and beside it, against the two
+decisions above), with three answers: every page, the pages with a film, or keep the paper header. *Every page.*
+
+**What changed.**
+- **The header, on all 23 pages**, is one bar of smoked glass: 16 px from the window's top, at most 880 px wide and never nearer
+  than 24 px to a side; on a phone (620 px and under) 8 px from the top and from each side. A body of `#242424` at 85%, a faint warm
+  sheen over it, a 1 px rim, a 16 px blur of what is behind. Fixed over the films, sticky in the rooms, where it is a dark capsule
+  over the paper. `css/film.css` `.bar` and `css/room.css` `header`, declaration for declaration (`tools/test-site.py`).
+- **The logo in it** is the sheet's own light one, `assets/logo/cytherai.svg`, now served and precached; `cytherai-ink.svg` leaves
+  the served set and stays in the tree for the Arabic card (IMG-022).
+- **A solid button on the film's ground** (the front doors' two, Both looked flat's one) is ivory and rounded, in ink. On paper the
+  rooms' buttons stay square.
+- **Where an address lands.** In a wide window the principle stops 14 px down, so the film's note is off the window at either
+  height it stands at, and its label stands 84 px down, under the bar; a system's row stops 84 px down, exactly the foot of the
+  row before it, so nothing of that row shows beside the bar. On a phone the principle stops 52 px down as before: the bar there
+  is as wide as the page less its margins and has the note wholly behind it. In one column (760 px and under) a system's row,
+  and the invitation, stop 64 px down, their edge behind the bar: the row before has just left the window, and the row's label
+  stands 104 px down, clear of two rows of the bar (88 px). For that a row's foot is 64 px in one column, where it was 48. The
+  first window leaves 104 px of night under the film in a wide window (92 before, and still on a phone), since the label stands
+  24 px lower in it.
+- **The second row.** In the glass bar the identity's type needs it up to 407 px in English and 396 in Arabic (the fallback face up
+  to 398 and 386; measured), where the band of paper needed it up to 451 and 439. The rule takes it by width at those figures, so a
+  cold first paint takes the same rows. A 412 or 430 px phone now has one row.
+- **The line under the invitation** is gone.
+- No script changed. `js/film.js` still counts the film out of view by the bar's own height.
+
+**What the first build of it showed, and what was changed for it.** The study's author left WebKit unverified. The first candidate
+(`3968D9A9596561D9`, never recorded) passed all six browser probes, and its pictures from the iOS Simulator (iPhone 16 Pro Max,
+iOS 26.5; WebKit, not a phone) showed what none of them looked for.
+- **An iPhone drew the page on under its status bar.** At the principle's address, the landing of the page's main button, *Play
+  the film* stood over the Wi-Fi and battery marks (in Arabic, over the clock); at a system's address the principle's headline
+  stood under the clock; in a room, the text before a section. The live build shows none of this: its header of paper stands at
+  the window's top edge. Found by experiment in the Simulator, twenty throwaway variants of the build:
+  the status area takes the **body's** colour, and neither the root's background nor the page's theme colour changes it; iOS
+  keeps the page out of it only when a fixed or sticky element it can hit stands at the window's top edge; a strip that is a
+  pseudo-element of the body is not found at 1, 3, 8 or 20 px, in paper, night or the bar's own grey, with or without the
+  pointer; a part of the bar itself is. So each bar reaches the edge by a part of itself that paints nothing (`::before`, as
+  wide as the bar, from its border up to the edge), and the status area is whole again, in the page's paper, as on the live
+  build. `tools/probe-ios.py` has a step for it, `status`: on the first candidate 10 of its 12 rows failed (the ground under the
+  status bar varying by up to 133 levels of 255); on this build all read 0.
+- **A phone kept a cut line of the row before in the 8 px above the bar**, at every system's address and the invitation's, in
+  Chrome as in the Simulator: the row stopped 104 px down, where focus stops, and the row before ended 53 px above it. The
+  arrival probe's `layout` step now asks, at each of its windows, that the section before an address has left the window and the
+  section's first words are clear of the bar; on the first candidate 20 of its 42 rows failed, every one-column window taller
+  than 480 px. Hence the landing in one column, above.
+- **Between 461 and 760 px, 2 px of the film's note stood at the window's top** at the principle's address (the note is 14 px
+  over the film's foot in one column, 18 otherwise, and the principle stopped 16 px down). `layout` had no window there; it has two
+  now, 600 and 700 px, and the principle stops 14 px down.
+
+**What it reverses, and what holds instead.** The arrival probe's `ghost` step is retired, its history kept in the probe's
+docstring: what passes under the glass shows, blurred, and beside it plainly. What the bar must keep is its words, and that is held
+by arithmetic, not by a sample: over white, the brightest thing that can pass under it, the body alone, at every stop of its sheen,
+holds the links at 6.33:1 and *Talk to us*, under its own tint, at 5.26:1, with nothing counted from the blur (over the paper
+6.51 and 5.43; over the night 10.44 and 8.38). The ivory button's ink holds 10.17:1 on its darkest stop over black. The law fails
+when the body is thinned, when a shadow is added, when the rooms' bar differs from the films' or when the button's ink fades (each
+tried in a copy of the tree).
+
+**Different from the study, and why.**
+- **No drop shadow.** It is what took the paper's ink from 4.99:1 to 4.65 where the probe looked, and by arithmetic slate on paper
+  falls under 4.5:1 once a shadow darkens the paper by more than about 5%, which the study's does at the bar's edge. The bar has
+  its rim and its inner light only.
+- **The logo is its file**, not a filter over the other.
+- **The phone's rim is quieter**, the reviewer's reservation: the border at 22% where it was 39%, the top light at 15% for 31%, no
+  lower glow.
+- One breakpoint for the bar (620 px) where the study left the links 13 px up to 760; the ring of focus in the links' own ink where
+  the study named a new cream; the button's own blur, behind a body 85 to 96% opaque, left out; the links not allowed to wrap among
+  themselves, which no width needs (six pages at nineteen widths from 280 to 1,024 px: every link inside the bar, no sideways scroll).
+- **Forced colours.** The study drew system-colour borders and put a white square behind the logo. Here the bar keeps its own
+  colours where colours are forced, since its logo is a picture, which no palette repaints: in Chrome's emulation of a light
+  forced palette the bar stands as it does elsewhere, logo and links on it. (By reasoning only, not observed: on a dark forced
+  palette the ink logo of the paper header would have had nothing to stand on.)
+- **Reduced transparency**: a solid `#292725` body and no blur, as the study had it (read back from Chrome's emulation).
+
+**Calls made here, the owner's to overrule.**
+- The rooms' buttons stay square and in ink: the reviewer kept what stands on paper matte and square, and the study rounded only the
+  buttons on the dark.
+- The browser's theme colour stays paper on every page. On a film page the browser's own bar is then paper above a dark film; not
+  seen on an Android phone here.
+- Past the top of a film page, pulled down, a browser shows the page's paper above the film, where the paper header used to meet it.
+- The label under the film stands lower in a wide first window, and the strip is 12 px taller for it.
+- **An iPhone's status area is paper above the film**, as it is on the live build, where the header of paper continued it; now a
+  dark bar floats under it. It is the body's colour, the only thing found to set it. A night body on the pages with a film
+  would give them a night status area (tried in the Simulator: the film then fills the screen to its top) and, with it, a night
+  status area and a night edge wherever the page is pulled past its end, over the systems' paper too. Not done: the owner's.
+- In one column each system's row is 16 px longer at its foot, so a phone's front door is 64 px longer.
+
+**What it costs.** On a lean link a visitor who scrolls to the foot of the front door transfers 753,086 bytes in English and
+723,024 in Arabic, 3,060 more than the live build in each (`tools/probe-arrival.py`, `lean`; its bound is 1,000,000). In one column
+the front door is 64 px longer. The top 16 px of every window, as wide as the bar, takes the pointer and does nothing with it (8 px on
+a phone): what scrolls through that strip cannot be pressed there. The blur is the browser's, on one element; `tools/probe-settle.py`
+still finds nothing running once the film is still.
+
+**Checked.** `./verify.sh` passes. On this build in Chrome: `tools/probe-ink.py` (5,698 element samples over 24 profiles, the film
+held at each of its declared seconds; worst 4.99:1, the paper's label, as on the live build; the header's links, 2,192 samples over
+the film and the paper, never under 6.21:1; the ivory buttons 10.17:1), `tools/probe-settle.py`, `tools/probe-arrival.py` (284
+rows, its `layout` at 21 windows in both languages), `tools/probe-flat.py` and `tools/probe-return.py` (31 rows) pass. In the iOS
+Simulator's WebKit, which is not a phone, `tools/probe-ios.py` passes (44 rows, iPhone 16 Pro Max, iOS 26.5; its 12 `status`
+rows read 0 levels). The 23 pages log no console error on a laptop or a phone, each scrolled top to foot (46 loads). The bar was
+looked at where colours are forced and where transparency is reduced, in Chrome's emulation of each. Each new law was seen to
+fail first: the glass law and the edge law on mutants in a copy of the tree, `layout` and `status` on the first candidate. Not
+observed: an iPad (no simulator of one is installed; the bar there is at most 880 px of a wider window, and whether iOS takes
+its part at the edge as it does a phone's is unknown), an Android phone's toolbar, Safari on a Mac, a real iPhone. Not run, its
+subject unchanged: `tools/probe-turn.py`. The ink's and the settle's observations are recorded; nothing is committed or
+published, and the origin's observation follows the publish.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

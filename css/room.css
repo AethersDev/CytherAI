@@ -20,17 +20,23 @@
 body{margin:0;background:var(--ground);color:var(--ink);font-family:Public,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--warm);outline-offset:6px}
-/* the front door's header and lockup, the same links on every page (2026-11-07), kept in view on its own ground; where its links do not fit
+/* the front door's header and lockup, the same links on every page (2026-11-07), kept in view: the films' bar of smoked glass, declaration
+   for declaration (css/film.css, 2026-12-01; a band of this paper until then), a dark capsule over the paper. Where its links do not fit
    beside the brand they take a second row, and in a window too short to spare it, it scrolls away */
-header{position:sticky;top:0;z-index:5;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;row-gap:10px;padding:10px 5vw;background:var(--ground);border-bottom:1px solid #d4cec2}
-html{scroll-padding-top:80px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){header{position:static}}
-@media(max-width:451px){.side:lang(en){flex-basis:100%}}@media(max-width:439px){.side:lang(ar){flex-basis:100%}:lang(ar) .top{line-height:19px}}   /* where the identity's type takes a second row, the links take it from the first paint: a first visit lays the page out in the
+header{position:sticky;top:16px;z-index:5;width:min(880px,calc(100% - 48px));min-height:58px;margin:16px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:8px 14px;padding-inline-start:22px;border:1px solid #f8ead663;border-radius:30px;background:linear-gradient(168deg,#f9eccd21,transparent 39%,#3329202b 72%,#eed9be19),#242424d9;box-shadow:inset 0 1px 0 #fff6df4f,inset 0 -1px 1px #fff4da26;-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
+header::before{content:"";position:absolute;inset:auto 0 100%;height:17px}   /* as the films' bar: it reaches the window's top edge unseen, so an iPhone draws nothing of the page under its status bar */
+html{scroll-padding-top:84px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){header{position:static}}
+@media(max-width:407px){.side:lang(en){flex-basis:100%}}@media(max-width:396px){.side:lang(ar){flex-basis:100%}:lang(ar) .top{line-height:19px}}   /* where the identity's type takes a second row, the links take it from the first paint: a first visit lays the page out in the
    fallback face, narrower, which kept one row 10 px further and gave way when the face arrived, the whole page 35 px down; and the
-   Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28) */
-.talk{color:var(--ink);border:1px solid #16161a66;padding:6px 12px}.top[aria-current]{color:var(--ink);border-color:var(--ink)}
-.side{display:flex;align-items:center;gap:24px}
-.wordmark{display:inline-flex;align-items:center}.logo{display:block;height:34px;width:auto}
-.top{font-size:14px;color:var(--soft);border-bottom:1px solid var(--rule);padding-block:3px 4px}.top:hover{color:var(--warm);border-color:var(--warm)}
+   Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28). In the glass bar the type needs the second row up
+   to 407 px in English and 396 in Arabic, the fallback up to 398 and 386 (2026-12-01; 451 and 439 in the band of paper) */
+.side{display:flex;align-items:center;gap:16px}
+.wordmark{display:inline-flex;align-items:center}.logo{display:block;height:28px;width:auto}
+.top{font-size:14px;color:#faf5eb;border-bottom:1px solid transparent;padding-block:3px 4px}.top:hover{color:#fff;border-color:#f5e0bb}
+.side .talk{border:1px solid #fff0d766;border-radius:20px;background:#fff1d914;padding:6px 14px}.top[aria-current]{border-color:#f5e0bb}
+header :focus-visible{outline-color:#faf5eb;outline-offset:3px}
+@media(prefers-reduced-transparency:reduce){header{background:#292725;-webkit-backdrop-filter:none;backdrop-filter:none}}@media(forced-colors:active){header{forced-color-adjust:none}}
+@media(max-width:620px){header{top:8px;margin-top:8px;width:calc(100% - 16px);gap:4px 12px;padding:8px 12px;border-color:#f8ead638;border-radius:20px;box-shadow:inset 0 1px 0 #fff6df26}.side{gap:10px}.logo{height:25px}.top{font-size:13px;padding-block:4px 5px}.side .talk{padding-inline:8px}}
 main{max-width:calc(1296px + 10vw);padding:48px 5vw 0}   /* from the edge the header, the footer and the front door start at */
 .label{display:block;font-family:Plex,monospace;font-size:12px;line-height:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}:lang(ar) .label{line-height:18px}   /* the height each face gives it: left to the face, it grew 3 px when the Arabic one arrived, and the page under it moved (2026-11-28) */
 h1{font-family:News,serif;font-weight:300;font-size:clamp(32px,3.2vw,46px);line-height:1.06;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance}h1 [data-m]{white-space:nowrap}
@@ -86,7 +92,7 @@ textarea:focus-visible{outline-offset:2px}
 .also{list-style:none;padding:0;margin:20px 0 0;font-size:15px;color:var(--soft)}.also li{margin-top:10px}.also a{border-bottom:1px solid var(--edge)}.also a:hover{color:var(--warm);border-color:var(--warm)}
 body>footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:120px;padding:0 5vw 40px;font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}body>footer a{display:inline-block;padding:6px 3px}body>footer a:hover{color:var(--ink)}
 @media(max-width:860px){.arrival{grid-template-columns:1fr;grid-template-areas:"head" "limit" "fig" "body"}.arrival figure{margin-top:28px}}
-@media(max-width:760px){header{min-height:56px;padding:10px 20px}.side{gap:12px}.logo{height:30px}.top{font-size:13px;padding-block:4px 5px}main{padding:24px 20px 0}h1{font-size:32px}p{font-size:16px}section{margin-top:64px}body>footer{margin-top:80px;padding:0 20px 32px}}
+@media(max-width:760px){main{padding:24px 20px 0}h1{font-size:32px}p{font-size:16px}section{margin-top:64px}body>footer{margin-top:80px;padding:0 20px 32px}}
 /* Arabic: its type, never letter-spaced, taller lines; a Latin name keeps its own order */
 :lang(ar) body,section:lang(ar){font-family:Arabic,Public,sans-serif}   /* and a block of Arabic on a page in another language: the 404's */
 :lang(ar) :is(.label,figcaption,body>footer){font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}

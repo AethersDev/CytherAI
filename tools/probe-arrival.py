@@ -21,22 +21,29 @@ bar      At the top, at every section and at the foot, *Talk to us* is what a po
 nav      Every page, arriving at its top, then halfway and at its foot, on a desktop and two phones: What we build, About and Talk to us are
          what a pointer reaches, and pressing each opens the brief, About and the contact page of its language. Until 2026-11-07 only the
          front doors named a way to talk, and no page's header named the brief or About (the owner's success test, 2026-11-07).
-ghost    The statement scrolling under the bar does not show through it: the same scroll with the statement shown and hidden, at
-         most GHOST levels of 255 apart. It showed by 40 until the re-check of 2026-11-06.
+         (Retired 2026-12-01, `ghost`: the statement scrolling under the bar did not show through it, within 1 level of 255; it had
+         shown by 40 until the re-check of 2026-11-06. The bar is glass now, the owner's choice, and what passes under it shows
+         by design; what it must keep is its links' ink, which tools/test-site.py holds over the brightest ground there is and
+         tools/probe-ink.py measures over the film.)
 lean     Save-Data, a connection the browser calls 2G, and one it estimates under 1 Mbit/s fetch no film and no worker, and the
          film's last frame stands; "3g", which Chrome reports on a loopback server, still plays the film.
 slow     The same under real throttling, where Chrome itself names the link and calls even 50 kbit/s "3g": Slow 3G and 2G fetch no
          film, Slow 4G does, and the statement stands on all three. Both films were fetched on the first two until 2026-11-06.
 edges    The film's foot meets the night under it with no line, and under the footer's top the paper is unbroken: neighbouring
          pixel rows stay within EDGE levels. (Until 2026-12-01 the film ended on paper, at a line meant to be there; the lines
-         meant to be there now are the header's, the first system's and the footer's.)
+         meant to be there now are the first system's and the footer's.)
 contact  A draft of nothing opens nothing and asks again, at the question it takes the visitor to and in view there; a draft says what should be happening; a long one drops the links to
          webmail that would refuse it. The hand-off to the OS is the one seam stubbed: no email app opens.
-layout   At nineteen windows, 320×256 (400% zoom) to 2560×1440: the statement whole on its stage, the note and Replay
+layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statement whole on its stage, the note and Replay
          clear of it and of each other, each system's words clear of each other, no sideways scroll; and, opened on the principle, none
-         of the film under the header and the principle's label clear of it, however many rows the header's words take.
+         of the film under the header, the film's note nowhere beside it (the bar floats since 2026-12-01: the note is off the
+         window, or wholly behind the glass) and the principle's label clear of it, however many rows the header's words take; and,
+         opened on a system or the invitation, the section before it has left the window (its last words are above the window's top,
+         where the page can scroll that far) and the section's first words are clear of the header. On the first build of the
+         floating bar a phone kept a cut line of the row before in the 8 px above the bar at every such address.
 targets  Each link or control a pointer takes outside a sentence is at least 24 × 24 CSS px (WCAG 2.2, 2.5.8).
-swap     The header takes its rows from the first paint: at the widths round where its words wrap, it is as tall with the faces
+swap     The header takes its rows from the first paint: at the widths round where its words wrap (380 to 415 px in the glass bar; 424
+         to 460 in the band of paper it was until 2026-12-01), it is as tall with the faces
          blocked (the fallback a cold first paint lays out in) as with them loaded, on both front doors, contact pages and
          Both looked flat. Until 2026-11-28 the narrower fallback kept one row 10 px further, and the face's arrival moved
          the whole page 35 px (CLS 0.15 to 0.31 on a cold visit at 430 px in Arabic and 446 in English).
@@ -59,7 +66,7 @@ def module(name, file):
     return m
 ps, ink = module("settle", "probe-settle.py"), module("ink", "probe-ink.py")   # the server, Chrome and tab; the PNG reader
 DIST, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
-GOOD, EDGE, GHOST = 2500, 4, 1
+GOOD, EDGE = 2500, 4
 DESK, PHONE = (1440, 900, 1, False), (390, 844, 2, True)
 LANGS = (("/", "contact.html"), ("/ar/", "contact.html"))
 FIRST = """window.__p = {lcp: [], cls: 0};
@@ -234,26 +241,6 @@ def bar(tab, origin):
             record("bar", not missed and tab.js("location.pathname").endswith(contact), page=lang, device=name, moments=n + 2, covered_at=missed, opened=tab.js("location.pathname"))
 
 
-def ghost(tab, origin):
-    shot = lambda: ink.pixels(base64.b64decode(tab.send("Page.captureScreenshot", format="png", optimizeForSpeed=True)["data"]))
-    for lang, _ in LANGS:
-        for name, spec in (("desktop", DESK), ("phone", PHONE)):
-            fresh(tab, spec, origin + lang + "#principle")
-            tab.js("scrollTo(0, 0)"); time.sleep(0.6)
-            bar, left, right, top, bottom = tab.js("(g => { g.selectNodeContents(document.querySelector('.landing')); const b = g.getBoundingClientRect(); return [Math.round(document.querySelector('.bar').getBoundingClientRect().bottom), Math.floor(b.left), Math.ceil(b.right), Math.round(b.top), Math.round(b.bottom)]; })(document.createRange())")
-            worst, d = 0, spec[2]
-            for y in range(top - bar + 4, bottom, 32):   # the statement and its links passing under the bar
-                tab.js(f"scrollTo(0, {y})"); time.sleep(0.25)
-                w, _, shown = shot()
-                tab.js("document.querySelector('.landing').style.visibility = 'hidden'"); time.sleep(0.1)
-                hidden = shot()[2]
-                tab.js("document.querySelector('.landing').style.visibility = ''")
-                for row in range(bar * d):   # above the statement alone: the scrollbar, a desktop's overlay, comes and goes at the edge
-                    a, b = (row * w + left * d) * 3, (row * w + right * d) * 3
-                    worst = max(worst, max(abs(p - q) for p, q in zip(shown[a:b], hidden[a:b])))
-            record("ghost", worst <= GHOST, page=lang, device=name, show_through=worst, bound=GHOST)
-
-
 def slow(origin):
     for lang, _ in LANGS:
         for name, net, plays in (("Slow 4G", dict(latency=562, downloadThroughput=1.47e6 / 8, uploadThroughput=675e3 / 8), True),
@@ -384,7 +371,9 @@ LAYOUT = """(() => { const r = s => { const e = document.querySelector(s); if (!
   const ink = s => { const g = document.createRange(); g.selectNodeContents(document.querySelector(s)); const b = g.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
   return {stage: r('.stage'), landing: r('.landing'), nav: ink('.landing nav'), note: ink('.note'), replay: r('#replay'), bar: r('.bar'), fixed: getComputedStyle(document.querySelector('.bar')).position === 'fixed',
           systems: [...document.querySelectorAll('.system')].map(s => ['small', 'h3', 'div'].map(q => { const g = document.createRange(); g.selectNodeContents(s.querySelector(q)); const b = g.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; })), width: document.documentElement.scrollWidth}; })()"""
-WINDOWS = ((2560, 1440), (1920, 1080), (1470, 779), (1440, 900), (1280, 720), (1200, 665), (844, 390), (720, 450), (667, 375), (568, 320), (441, 900), (440, 956), (430, 932), (390, 844), (375, 667), (360, 640), (320, 844), (320, 568), (320, 256))
+ARRIVED = """(t => { const words = e => { const out = []; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n; n = w.nextNode();) { if (!n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); out.push(...[...r.getClientRects()].filter(q => q.width > 2)); } return out; };
+  return [Math.max(...words(t.previousElementSibling).map(q => q.bottom)), Math.min(...words(t).map(q => q.top)), Math.max(0, document.querySelector('.bar').getBoundingClientRect().bottom), scrollY + innerHeight < document.documentElement.scrollHeight - 1]; })(document.querySelector(location.hash))"""
+WINDOWS = ((2560, 1440), (1920, 1080), (1470, 779), (1440, 900), (1280, 720), (1200, 665), (844, 390), (720, 450), (700, 900), (667, 375), (600, 900), (568, 320), (441, 900), (440, 956), (430, 932), (390, 844), (375, 667), (360, 640), (320, 844), (320, 568), (320, 256))
 
 
 def layout(tab, origin):
@@ -393,11 +382,13 @@ def layout(tab, origin):
         for w, h in WINDOWS:
             fresh(tab, (w, h, 1, False), origin + lang + "#principle")   # still: Replay is shown
             time.sleep(0.15); foot, edge, label = tab.js("[document.querySelector('.stage'), document.querySelector('.bar'), document.querySelector('#principle small')].map((e, i) => e.getBoundingClientRect()[i < 2 ? 'bottom' : 'top'])")
+            beside = tab.js("((n, b) => n.bottom > 0.5 && !(n.left >= b.left && n.right <= b.right && n.top >= b.top - 0.5 && n.bottom <= b.bottom))(...['.note', '.bar'].map(q => document.querySelector(q).getBoundingClientRect()))")
             edge = max(0, edge)   # a bar that scrolls away has gone above the window
             tab.js("scrollTo(0, 0)"); time.sleep(0.15)
             g, bad = tab.js(LAYOUT), []
             if foot > edge + 0.5: bad.append(f"{foot - edge:.0f} px of the film under the header")
             if label < edge: bad.append("the principle's label under the header")
+            if beside: bad.append("the film's note beside the header")
             if g["landing"][1] < g["stage"][1] or g["landing"][3] > g["stage"][3]: bad.append("statement cut")
             if meet(g["landing"], g["bar"]): bad.append("statement under the bar")
             if meet(g["landing"], g["note"]): bad.append("statement on the note")
@@ -405,6 +396,11 @@ def layout(tab, origin):
             if any(meet(a, b) for s in g["systems"] for i, a in enumerate(s) for b in s[i + 1:]): bad.append("a system's words on each other")
             if any(r[0] < -0.5 or r[2] > w + 0.5 for s in g["systems"] for r in s): bad.append("a system's words past the window")
             if g["width"] > w: bad.append(f"sideways scroll {g['width']}")
+            for frag in ("adii", "awc-os", "talk"):   # after the night, after a row, after the last row
+                fresh(tab, (w, h, 1, False), origin + lang + "#" + frag); time.sleep(0.15)
+                left, first, edge, more = tab.js(ARRIVED)
+                if more and left > 0.5: bad.append(f"#{frag}: {left:.0f} px of the words before it left in the window")
+                if first < edge: bad.append(f"#{frag}: its first words under the header")
             record("layout", not bad, page=lang, window=f"{w}x{h}", defects=sorted(set(bad)))
 
 
@@ -441,7 +437,7 @@ def swap(tab, origin):
             tab.send("Network.setBlockedURLs", urls=["*.woff2"] if blocked else [])
             fresh(tab, (480, 800, 2, True), origin + path)
             tab.js("document.fonts.ready.then(() => 1)")
-            for w in range(424, 462, 2):
+            for w in range(380, 416):
                 view(tab, (w, 800, 2, True)); time.sleep(0.03)
                 seen.setdefault(w, []).append(tab.js(head))
         tab.send("Network.setBlockedURLs", urls=[])
@@ -454,7 +450,7 @@ origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, route, read, plates, anchor, bar, nav, ghost, edges, contact, layout, targets, arabic, swap):
+    for step in (paint, opening, route, read, plates, anchor, bar, nav, edges, contact, layout, targets, arabic, swap):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)

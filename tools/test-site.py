@@ -534,7 +534,10 @@ class SiteContractTests(unittest.TestCase):
         it writes, and every served page's header and every card must show the logo file and nothing else for the mark: one
         <img class="logo"> in the home link (the cards: in their .mark), no other drawing of it and no Seal. The law has
         teeth: two positions swapped is a mark the generator refuses, and a page with the Seal back, or with the logo dropped,
-        fails."""
+        fails. A header shows the sheet's own logo, light, since 2026-12-01, when every header became a bar of smoked glass
+        (test_the_header_is_one_bar_of_smoked_glass); from 2026-11-23 it showed the ink one, on paper, which the Arabic card
+        still draws with. Neither is ever recoloured by a filter: the study the glass came from did that, and got a grey that
+        is neither ink."""
         spec = importlib.util.spec_from_file_location("render_mark", ROOT / "tools/render-mark.py")
         mark = importlib.util.module_from_spec(spec); spec.loader.exec_module(mark)
         self.assertEqual(mark.SEQ, (4, 2, 1, 0, 1, 0, 0, 0), "the figure that describes itself")
@@ -543,8 +546,10 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual((ROOT / "assets/logo/cytherai-ink.svg").read_text(encoding="utf-8"), mark.logo_svg(mark.PEN), "the logo on paper is the computed one, in the identity's ink")
         self.assertEqual((ROOT / "icon.svg").read_text(encoding="utf-8"), mark.icon_svg(), "the icon is the computed one")
         self.assertEqual((ROOT / "favicon.ico").read_bytes(), mark.favicon(), "favicon.ico is the computed icon")
-        named = hashlib.sha256((ROOT / "assets/logo/cytherai-ink.svg").read_bytes()).hexdigest()[:12]   # generate-integrity.sh's NAMED
-        logo = re.compile(r'<img class="logo" src="(?:\.\./|/)?assets/logo/cytherai-ink\.svg\?v=' + named + r'" width="131" height="34" alt="">')   # every header is on paper since 2026-11-23
+        named = hashlib.sha256((ROOT / "assets/logo/cytherai.svg").read_bytes()).hexdigest()[:12]   # generate-integrity.sh's NAMED
+        logo = re.compile(r'<img class="logo" src="(?:\.\./|/)?assets/logo/cytherai\.svg\?v=' + named + r'" width="131" height="34" alt="">')   # every header is smoked glass since 2026-12-01
+        for sheet in ("css/film.css", "css/room.css"):
+            self.assertNotRegex((ROOT / sheet).read_text(encoding="utf-8"), r"\.logo\{[^}]*filter", f"{sheet}: the logo is its file, never a filter over another")
         card = re.compile(r'<div class="mark"><img src="\.\./assets/logo/cytherai(?:\.svg" width="162" height="42"|-ink\.svg#svgView\(viewBox\([\d.,]+\)\)" width="238" height="57") alt=""></div>')
         def defect(page: str, html: str) -> str | None:
             if any("seal" in names.split() for names in re.findall(r'class=["\']([^"\']*)["\']', html)) or "cyther<span>ai</span>" in html:
@@ -587,8 +592,9 @@ class SiteContractTests(unittest.TestCase):
     def test_the_front_door_is_one_environment(self) -> None:
         """The front door keeps one deliberately lit environment whatever the device's theme (the owner, 2026-10-20: light
         mode re-tokened only the footer by then, a promise the page did not keep, and retired): no switch, no theme on the
-        root and no colour-scheme query in css/film.css. Since 2026-11-23 the header and the footer are on the identity's paper (the
-        owner: Nightfall is the main piece, the identity's paper and ink are merged round it), and from 2026-11-25 to 2026-12-01 everything
+        root and no colour-scheme query in css/film.css. Since 2026-11-23 the footer is on the identity's paper (the
+        owner: Nightfall is the main piece, the identity's paper and ink are merged round it; the header was too, until it became a
+        bar of glass on 2026-12-01: test_the_header_is_one_bar_of_smoked_glass), and from 2026-11-25 to 2026-12-01 everything
         under the film was; since then the four systems are, between the film's night under the principle and at the invitation
         (test_the_film_s_night_opens_the_page_and_closes_it). What stands on paper takes the rooms' inks, by the same names. Every ink holds 4.5:1 on its ground, dark and paper alike, tokens read from
         css/film.css and never restated here. (Text over the film itself, and over its frame at the invitation, is measured in a browser: CY-SEM-003.)"""
@@ -603,13 +609,13 @@ class SiteContractTests(unittest.TestCase):
         for ink in ("ink", "soft", "dim", "warm"):
             with self.subTest(ink=ink):
                 self.assertGreaterEqual(wcag(tok[ink], tok["ground"]), 4.5, f"--{ink} on --ground")
-        for ink in ("pen", "graphite", "slate"):
+        for ink in ("pen", "slate"):
             with self.subTest(ink=ink):
                 self.assertGreaterEqual(wcag(tok[ink], tok["paper"]), 4.5, f"--{ink} on --paper")
         inks = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})", re.search(r"^\.system\{([^}]*)\}", css, re.M).group(1)))   # the row's own rule
         room = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})", re.search(r":root\{([^}]*)\}", (ROOT / "css/room.css").read_text(encoding="utf-8")).group(1)))
         self.assertEqual((inks["ink"], inks["soft"], inks["dim"], inks["rule"]), (room["ink"], room["soft"], room["dim"], room["edge"]), "a link's line is an edge, 3:1")
-        for rule in ("header{", "body>footer{", ".paper{"):           # the frame is paper, and opaque: nothing of the film shows through it
+        for rule in ("body>footer{", ".paper{"):                      # the paper is opaque: nothing of the film shows through it
             self.assertIn("background:var(--paper)", re.search(re.escape(rule) + r"[^}]*\}", css).group(0), rule)
 
     def test_the_film_s_night_opens_the_page_and_closes_it(self) -> None:
@@ -619,7 +625,9 @@ class SiteContractTests(unittest.TestCase):
         and *we see the building from outside at the top of the page and end up inside it when we're invited to talk*). So the
         principle and the invitation stand on the film's own ground, in its inks, by the root's names: only a system's row
         re-names them for paper, and the dark ring of focus is the paper's alone. The invitation stands over the film's first
-        frame, the room it leaves from, in each orientation, and says what that picture is."""
+        frame, the room it leaves from, in each orientation, and has the last word: the lamp coming back says what the picture
+        is, and a line that said so (*From the film above: the room it leaves, and returns to*, on one build) took the last word
+        from the invitation, most of all on a narrow phone (the review of 2026-12-01)."""
         css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
         night = re.search(r"#principle,#talk\{([^}]*)\}", css)
         self.assertTrue(night, "one rule gives the principle and the invitation their ground")
@@ -627,12 +635,14 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("color:var(--ink)", night.group(1))
         self.assertEqual([sel.strip() for sel, _ in re.findall(r"([^{}]+)\{([^{}]*--ink:[^{}]*)\}", css)], [":root", ".system"],
                          "the film's inks hold under the film but on a system's row")
-        self.assertIn(":is(header,.system,body>footer) :focus-visible{outline-color:var(--pen)}", css)
+        self.assertIn(":is(.system,body>footer) :focus-visible{outline-color:var(--pen)}", css)
         self.assertRegex(css, r"#talk\{[^}]*url\(\.\./film/nightfall-landscape-open\.jpg\)")
         self.assertRegex(css, r"@media\(orientation:portrait\)\{#talk\{[^}]*url\(\.\./film/nightfall-portrait-open\.jpg\)")
         for page in ("index.html", "ar/index.html"):
             talk = re.search(r'<section id="talk".*?</section>', (ROOT / page).read_text(encoding="utf-8"), re.S).group(0)
-            self.assertEqual(len(re.findall(r'<small class="mono">[^<]+', talk)), 1, f"{page}: the picture behind the invitation is named once")
+            self.assertRegex(talk, r'<a class="route" href="[^"]+">[^<]+</a></div></section>$', f"{page}: the invitation ends on its way on")
+            self.assertNotIn("<small", talk, f"{page}: and nothing under it explains the picture")
+        self.assertNotIn("#talk small", css, "nor is a line under it styled")
 
     def test_the_invitation_reads_over_its_picture_however_its_words_wrap(self) -> None:
         """Words over a photograph read by the darkness under them, and that darkness has to be where the words are. Placed by
@@ -719,9 +729,9 @@ class SiteContractTests(unittest.TestCase):
         going home, then What we build (the brief), About, Talk to us (the contact page) and the other language, in that order, in the
         page's own language, the page itself marked. Until then the front doors named the three systems and a way to talk (the audit of
         2026-11-05: the next way to talk was ten screens down), every other page only a way back, and the brief and About were in the
-        footers alone. It stays in view, fixed over the films and sticky in the rooms."""
-        self.assertIn(".bar{position:fixed", (ROOT / "css/film.css").read_text(encoding="utf-8"))
-        self.assertIn("header{position:sticky;top:0", (ROOT / "css/room.css").read_text(encoding="utf-8"))
+        footers alone. It stays in view, fixed over the films and sticky in the rooms, the bar's own margin from the window's top."""
+        self.assertIn(".bar{position:fixed;top:16px", (ROOT / "css/film.css").read_text(encoding="utf-8"))
+        self.assertIn("header{position:sticky;top:16px", (ROOT / "css/room.css").read_text(encoding="utf-8"))
         for page in HTML_FILES:
             with self.subTest(page=page):
                 ar, tags = page.startswith("ar/"), parse_page(page).tags
@@ -736,6 +746,70 @@ class SiteContractTests(unittest.TestCase):
                 self.assertEqual(links[2][0], "top talk")
                 self.assertEqual([local_target(page, h) for _, h, rest in links if 'aria-current="page"' in rest],
                                  [page] if page in {local_target(page, h) for _, h, _ in links} else [])
+
+    def test_the_header_is_one_bar_of_smoked_glass(self) -> None:
+        """Every page's header is one bar of smoked glass, floating clear of the window's edges, so a film fills the first screen
+        round it (the owner, 2026-12-01, on the reviewer's study of that day, asked where it should go: *Every page*). It reverses
+        two things on purpose: the band of paper chosen over a glass bar on 2026-11-23, and the rule of 2026-11-06 that nothing
+        passing under the header shows through it. What the glass must keep instead is its words: its dark body alone holds
+        the links' ink at 4.5:1 over the brightest thing that can pass under it, white, at every stop of its sheen and under
+        the tint of *Talk to us*, with no help counted from the blur. It casts no shadow: the study's took the ink of the
+        paper's words under its edge from 4.99:1 to 4.65 where the probe looked, and by arithmetic lower at the edge itself.
+        The rooms' bar is the films', declaration for declaration. Where transparency is to be reduced the body is solid; where
+        colours are forced it keeps its own, since its logo is a picture no palette can repaint. On the film's own ground the
+        solid button is the same family: ivory, in ink that holds on its darkest stop over black."""
+        strip = lambda path: re.sub(r"/\*.*?\*/", "", (ROOT / path).read_text(encoding="utf-8"), flags=re.S)
+        film, room = strip("css/film.css"), strip("css/room.css")
+        def rule(css: str, selector: str) -> dict[str, str]:
+            found = re.findall(r"(?:^|[}\n])\s*" + re.escape(selector) + r"\{([^}]*)\}", css)
+            self.assertTrue(found, f"no rule for {selector}")
+            return dict(d.split(":", 1) for d in found[0].split(";"))
+        bar, rooms = rule(film, ".bar"), rule(room, "header")
+        glass = ("width", "min-height", "gap", "padding", "padding-inline-start", "border", "border-radius", "background", "box-shadow",
+                 "-webkit-backdrop-filter", "backdrop-filter")
+        self.assertEqual([bar.get(k) for k in glass], [rooms.get(k) for k in glass], "the rooms' bar is the films'")
+        self.assertNotIn(None, [bar.get(k) for k in glass])
+        self.assertEqual(bar["width"], "min(880px,calc(100% - 48px))", "it floats clear of the window's edges")
+        self.assertTrue(all(layer.startswith("inset ") for layer in bar["box-shadow"].split(",")), "and casts no shadow on what passes under it")
+        for ours, theirs in ((".top", ".top"), (".top:hover", ".top:hover"), (".side .talk", ".side .talk"), (".logo", ".logo"), (".side", ".side"),
+                             (".bar :focus-visible", "header :focus-visible")):
+            self.assertEqual(rule(film, ours), rule(room, theirs), f"{ours}: one header")
+        rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        over = lambda top, alpha, under: tuple(alpha * t + (1 - alpha) * u for t, u in zip(top, under))
+        show = lambda c: "#" + "".join(f"{round(v):02x}" for v in c)
+        layers = re.findall(r"#([0-9a-fA-F]{6})([0-9a-fA-F]{2})\b", bar["background"])
+        self.assertGreaterEqual(len(layers), 2, "a sheen over a body")
+        smoked = over(rgb(layers[-1][0]), int(layers[-1][1], 16) / 255, (255, 255, 255))     # the body over white: nothing brighter can pass under it
+        lit = [smoked] + [over(rgb(c), int(a, 16) / 255, smoked) for c, a in layers[:-1]]     # and under each stop of the sheen at its strongest
+        tint = re.fullmatch(r"#([0-9a-fA-F]{6})([0-9a-fA-F]{2})", rule(film, ".side .talk")["background"])
+        ink = rule(film, ".top")["color"]
+        for ground in lit + [over(rgb(tint.group(1)), int(tint.group(2), 16) / 255, g) for g in lit]:
+            self.assertGreaterEqual(wcag(ink, show(ground)), 4.5, f"a link on the glass at its brightest, {show(ground)}")
+        self.assertGreaterEqual(wcag(rule(film, ".bar :focus-visible")["outline-color"], show(max(lit, key=sum))), 3, "the ring of focus on it")
+        for css, selector in ((film, ".bar"), (room, "header")):
+            self.assertRegex(css, r"@media\(prefers-reduced-transparency:reduce\)\{" + re.escape(selector) + r"\{background:#[0-9a-fA-F]{6};-webkit-backdrop-filter:none;backdrop-filter:none\}\}")
+            self.assertIn("@media(forced-colors:active){" + selector + "{forced-color-adjust:none}}", css)
+        solid = rule(film, ".solid")
+        stops = re.findall(r"#([0-9a-fA-F]{6})([0-9a-fA-F]{2})\b", solid["background"])
+        self.assertTrue(stops, "the solid button on the film's ground is ivory")
+        for c, a in stops:
+            self.assertGreaterEqual(wcag(solid["color"], show(over(rgb(c), int(a, 16) / 255, (0, 0, 0)))), 4.5, f"its ink on #{c} over black")
+
+    def test_the_header_reaches_the_window_s_top_edge_unseen(self) -> None:
+        """iOS draws a page on under the status bar unless a fixed or sticky element it can hit stands at the window's top edge
+        (the iOS Simulator, 26.5, 2026-12-01: a strip that is a pseudo-element of the body is not found, whatever its height or
+        colour; a part of the bar itself is, and the status area then takes the body's colour, whole). The bar floats 16 px
+        clear of that edge, 8 on a phone, and on the first build of it *Play the film* stood over an iPhone's Wi-Fi and battery
+        marks at the principle's address, the principle's headline under its clock at a system's. So each bar reaches the edge by
+        a part of itself that paints nothing: as wide as the bar, from its border up to the edge at either of its heights, taking
+        the pointer as the bar does. `tools/probe-ios.py` (`status`) is the observation."""
+        for path, selector in (("css/film.css", ".bar"), ("css/room.css", "header")):
+            css = re.sub(r"/\*.*?\*/", "", (ROOT / path).read_text(encoding="utf-8"), flags=re.S)
+            self.assertEqual(re.findall(re.escape(selector) + r"::before\{([^}]*)\}", css), ['content:"";position:absolute;inset:auto 0 100%;height:17px'], path)
+            tops = [int(t) for t in re.findall(r"[{}\n]" + re.escape(selector) + r"\{(?:[^}]*?;)?top:(\d+)px", css)]
+            self.assertEqual(sorted(tops), [8, 16], f"{path}: where the bar floats, wide and on a phone")
+            self.assertIn(";border:1px solid ", re.search(r"\n" + re.escape(selector) + r"\{([^}]*)\}", css).group(1), path)
+            self.assertGreaterEqual(17, max(tops) + 1, f"{path}: from under its 1 px border up to the window's edge")
 
     def test_a_lean_link_is_one_rule(self) -> None:
         """The film and Both looked flat give way on the same links: a request to save data, a connection the browser calls 2G, or
@@ -784,15 +858,18 @@ class SiteContractTests(unittest.TestCase):
         """The pages a visitor reaches from the front door (2026-10-21) are rooms of it: each draws with css/room.css, opens
         with the front door's lockup going home, and ends with its footer. Since 2026-11-23 a room is on the identity kit's
         Paper, in its Ink (the owner: the site should read as an established company's, not as an all-dark page), the same
-        paper and ink as the front door's header and footer; until then its tokens were the front door's dark ones. Every
+        paper and ink as the front door's footer (and its header's, until that became a bar of glass on every page, 2026-12-01);
+        until then its tokens were the front door's dark ones. Every
         ink holds 4.5:1 on the ground and on the lifted ground under a field or an artifact, a field's edge 3:1."""
         film = (ROOT / "css/film.css").read_text(encoding="utf-8")
         room = (ROOT / "css/room.css").read_text(encoding="utf-8")
         hexes = lambda css: dict(re.findall(r"--([\w-]+):(#[0-9a-fA-F]{6})\b", re.search(r":root\{([^}]*)\}", css).group(1)))
         tok, front = hexes(room), hexes(film)
         self.assertEqual((tok["ground"], tok["ink"]), ("#f4f1ea", "#16161a"), "the identity kit's Paper and Ink")
-        self.assertEqual((front["paper"], front["pen"], front["graphite"], front["slate"]), (tok["ground"], tok["ink"], tok["soft"], tok["dim"]),
-                         "the front door's header and footer are the rooms' paper and inks")
+        self.assertEqual((front["paper"], front["pen"], front["slate"]), (tok["ground"], tok["ink"], tok["dim"]), "the front door's footer is the rooms' paper and inks")
+        named = set(re.findall(r"--([\w-]+):", film))
+        self.assertEqual(named - set(re.findall(r"var\(--([\w-]+)", film + (ROOT / "css/flat.css").read_text(encoding="utf-8"))), set(),
+                         "the front door names nothing it does not draw with")
         for ground in ("ground", "lift"):
             for ink in ("ink", "soft", "dim", "warm", "wrong"):
                 with self.subTest(ink=ink, ground=ground):
@@ -896,7 +973,7 @@ class SiteContractTests(unittest.TestCase):
                 meta = {a.get("property") or a.get("name"): a.get("content") for t, a in tags if t == "meta"}
                 front = page in ("index.html", "ar/index.html")
                 self.assertTrue(title.startswith("CytherAI — ") if front else title.endswith(" — CytherAI"), title)
-                self.assertEqual(meta.get("theme-color"), "#f4f1ea")   # the paper every page opens on (its header)
+                self.assertEqual(meta.get("theme-color"), "#f4f1ea")   # the identity's paper: a room's ground, and the frame a browser gives a film page (its header was paper until 2026-12-01)
                 self.assertTrue(meta.get("description"))
                 if page == "404.html":
                     continue   # served at every missing path: a page no one shares
