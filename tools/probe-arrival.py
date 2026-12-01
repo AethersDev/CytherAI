@@ -11,8 +11,10 @@ opening  On an ordinary link, the frame shown before the film plays is the film'
          film's ending stood there, so it showed before its opening.
 route    *The four systems*, pressed while the film plays (0.3 s and 5 s in) and again from the page's foot, brings the principle
          in under the bar and, the film out of view, stops it.
-read     Read on in the film's company: the film plays while any of it is in view; the page under it is on paper, with no scene
-         behind it, and each system's words and route are on show and what a pointer reaches, in the page's own order.
+read     Read on in the film's company: the film plays while any of it is in view; under it the principle and the invitation stand
+         on the film's night and each system on paper (2026-12-01; all on paper from 2026-11-25), with no scene behind any of
+         them, and each system's words and route are on show and what a pointer reaches, in the page's own order.
+plates   Each system's picture is there once the visitor reaches it, and a pointer on it opens the room its row's route names.
 anchor   An address naming a section (#principle, #adii, #awc-os, #cythercad) opens on it, its heading shown clear of the bar, and
          so does the address changing on the open page.
 bar      At the top, at every section and at the foot, *Talk to us* is what a pointer reaches, and pressing it opens the contact page.
@@ -25,8 +27,9 @@ lean     Save-Data, a connection the browser calls 2G, and one it estimates unde
          film's last frame stands; "3g", which Chrome reports on a loopback server, still plays the film.
 slow     The same under real throttling, where Chrome itself names the link and calls even 50 kbit/s "3g": Slow 3G and 2G fetch no
          film, Slow 4G does, and the statement stands on all three. Both films were fetched on the first two until 2026-11-06.
-edges    Under the film's foot, and under the footer's top, the paper is unbroken: neighbouring pixel rows stay within EDGE levels,
-         with no band of the scene left in it. (Both edges are lines meant to be there, as the header's is.)
+edges    The film's foot meets the night under it with no line, and under the footer's top the paper is unbroken: neighbouring
+         pixel rows stay within EDGE levels. (Until 2026-12-01 the film ended on paper, at a line meant to be there; the lines
+         meant to be there now are the header's, the first system's and the footer's.)
 contact  A draft of nothing opens nothing and asks again, at the question it takes the visitor to and in view there; a draft says what should be happening; a long one drops the links to
          webmail that would refuse it. The hand-off to the OS is the one seam stubbed: no email app opens.
 layout   At nineteen windows, 320×256 (400% zoom) to 2560×1440: the statement whole on its stage, the note and Replay
@@ -170,15 +173,34 @@ def read(tab, origin):
             missed = []
             for i, section in enumerate(tab.js("[...document.querySelectorAll('.paper > section')].map(s => s.id)")):
                 tab.js(PLACE % i); time.sleep(0.25)
-                ground = tab.js(f"(s => getComputedStyle(s.parentElement).backgroundColor + ' ' + document.elementsFromPoint(innerWidth / 2, Math.min(innerHeight - 2, s.getBoundingClientRect().bottom - 2)).some(e => e.id === 'film'))(document.getElementById('{section}'))")
+                ground = tab.js(f"(s => [s, s.parentElement].map(e => getComputedStyle(e).backgroundColor).find(c => c !== 'rgba(0, 0, 0, 0)') + ' ' + document.elementsFromPoint(innerWidth / 2, Math.min(innerHeight - 2, s.getBoundingClientRect().bottom - 2)).some(e => e.id === 'film'))(document.getElementById('{section}'))")
                 for part in ("h2, #%s h3" % section, "p", ".cond", "a.route"):
                     for j in range(tab.js(f"document.querySelectorAll('#{section} {part}').length")):
                         tab.js(f"document.querySelectorAll('#{section} {part}')[{j}].scrollIntoView({{block: 'center', behavior: 'instant'}})"); time.sleep(0.05)
                         seen = tab.js(f"(e => {{ const c = getComputedStyle(e), r = document.createRange(); r.selectNodeContents(e); const b = r.getClientRects()[0], at = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return c.visibility === 'visible' && c.opacity === '1' && !!at && (at === e || e.contains(at)); }})(document.querySelectorAll('#{section} {part}')[{j}])")
                         if not seen: missed.append(f"{section} {part}")
-                if ground != "rgb(244, 241, 234) false": missed.append(f"{section} on {ground}")
+                if ground != ("rgb(7, 7, 10) false" if section in ("principle", "talk") else "rgb(244, 241, 234) false"): missed.append(f"{section} on {ground}")
             gone = tab.js("document.body.dataset.state === 'still' && document.getElementById('film').paused")
             record("read", going and gone and not missed, page=lang, device=name, film_half_in_view_plays=going, out_of_view_stopped=gone, not_on_show=missed)
+
+
+def plates(tab, origin):
+    loaded = "(i => !i || (i.complete && i.naturalWidth > 0))(document.querySelector('#%s .plate img'))"   # CytherCAD's is its record's figure, in type
+    for lang, _ in LANGS:
+        for name, spec, touch in (("desktop", DESK, False), ("phone", PHONE, True)):
+            for system in ("adii", "awc-os", "cythercad", "hidaa"):
+                fresh(tab, spec, f"{origin}{lang}#{system}"); time.sleep(0.4)
+                there = tab.js(f"!!document.querySelector('#{system} .plate div')")
+                if there:
+                    tab.js(f"document.querySelector('#{system} .plate div').scrollIntoView({{block: 'center', behavior: 'instant'}})")
+                    ps.until(tab, loaded % system, 5)
+                shown, want = there and tab.js(loaded % system), tab.js(f"document.querySelector('#{system} a.route').pathname")
+                hit = there and press(tab, f"#{system} .plate a", touch)
+                for _ in range(40 if hit else 0):
+                    if tab.js("location.pathname") == want:
+                        break
+                    time.sleep(0.1)
+                record("plates", shown and hit and tab.js("location.pathname") == want, page=lang, device=name, system=system, shown=shown, pointer_on_it=hit, opened=tab.js("location.pathname"), route=want)
 
 
 def anchor(tab, origin):
@@ -325,12 +347,12 @@ def edges(tab, origin):
             h = tab.js("innerHeight")
             tab.js(f"scrollTo(0, {round(h * 0.4)})"); time.sleep(0.6)
             seam = tab.js("Math.round(document.querySelector('.stage').getBoundingClientRect().bottom)")
-            a = jump(tab, (seam + 13) * spec[2])                      # under the film's foot, above the paper's first words
+            a = jump(tab, seam * spec[2])                             # across the film's foot: its last rows and the night's first
             tab.js("scrollTo(0, document.documentElement.scrollHeight)"); time.sleep(1.2)
             foot = tab.js("Math.round(document.querySelector('body>footer').getBoundingClientRect().top)")
             b = jump(tab, (foot + 14) * spec[2])                      # inside the footer's own paper, clear of its edge and above its words
             paper = tab.js("getComputedStyle(document.querySelector('body>footer')).backgroundColor")
-            record("edges", a <= EDGE and b <= EDGE and paper == "rgb(244, 241, 234)", page=lang, device=name, under_the_film=a, footer_paper=b, ground=paper, bound=EDGE)
+            record("edges", a <= EDGE and b <= EDGE and paper == "rgb(244, 241, 234)", page=lang, device=name, across_the_film_s_foot=a, footer_paper=b, ground=paper, bound=EDGE)
 
 
 def contact(tab, origin):
@@ -432,7 +454,7 @@ origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, route, read, anchor, bar, nav, ghost, edges, contact, layout, targets, arabic, swap):
+    for step in (paint, opening, route, read, plates, anchor, bar, nav, ghost, edges, contact, layout, targets, arabic, swap):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)

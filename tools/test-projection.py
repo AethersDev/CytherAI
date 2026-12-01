@@ -4,8 +4,9 @@
 P1  the committed pages equal their projection (tools/project-manifest.py --check);
 P2  the validation display rows are the checksum-bearing identifiers, in order;
 P3  the brief and CytherCAD's rooms print every identifier (a new record cannot be silently omitted); the
-    front doors print no projection (since 2026-10-21: the comparison they printed, 0.00% against DeepCAD's 10.00%
-    on "an external benchmark", was not what the run's own record shows; docs/deploy.md §5ad), and no count;
+    front doors print the record's one figure and its date, each in its language, and no other projection or count
+    (from 2026-10-21 to 2026-12-01 they printed none: the comparison they had printed, 0.00% against DeepCAD's 10.00%
+    on "an external benchmark", was not what the run's own record shows; docs/deploy.md §5ad);
 P4  a projected value corrupted in a page is detected;
 P5  an unknown projection name is refused by the manifest itself, and never written;
 P6  a manifest edit moves every printed site of the value it owns, on every page, and nothing else;
@@ -53,7 +54,8 @@ check(all(isinstance(r.get("date"), str) and isinstance(r.get("descriptions"), s
 for page in ("pages/brief.html", "cythercad/index.html", "ar/cythercad.html"):
     printed = {n.split(":")[1] for n in names[page] if n.startswith("validation:") and n.endswith(":cyther")}
     check(printed == set(record["index"]), "P3 %s prints every validation identifier" % page)
-check(names["index.html"] == [] and names["ar/index.html"] == [], "P3 the front doors print no projection, and no count")
+check(names["index.html"] == [FIGURE, "validation:T2C192-INV-1-384:date"] and names["ar/index.html"] == ["validation:T2C192-INV-1-384:ar", "validation:T2C192-INV-1-384:date_ar"],
+      "P3 the front doors print the record's one figure and its date, each in its language, and no other projection: %s · %s" % (names["index.html"], names["ar/index.html"]))
 served = [line for line in open(os.path.join(ROOT, "deploy.paths"), encoding="utf-8").read().split() if line.endswith(".html")]
 check(sorted(PM.PAGES) == sorted(served), "P3 every served page is projected and checked, not a list of five: a mark on any other was never read (%d of %d)" % (len(PM.PAGES), len(served)))
 # P4 — on CytherCAD's room, which prints the record's figure

@@ -79,7 +79,7 @@ for (const r of VALIDATION) {
 
 /* ================= projections — every manifest fact the pages print =================
    tools/project-manifest.py writes these strings into the marked elements of pages/brief.html
-   and CytherCAD's rooms (data-m="name"; the front doors print none since 2026-10-21), so the documents keep their facts as bytes
+   and CytherCAD's rooms (data-m="name"; the front doors, which printed none from 2026-10-21, print its one figure and its date since 2026-12-01), so the documents keep their facts as bytes
    and a reader without scripts still has them; no page reads them back. A printed count
    or figure that is not a projection is a second authority — which is how the strata once
    stated 06 INDEXED while only the floor derived the count. An unknown name is INVALID,

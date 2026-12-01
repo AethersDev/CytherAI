@@ -588,9 +588,10 @@ class SiteContractTests(unittest.TestCase):
         """The front door keeps one deliberately lit environment whatever the device's theme (the owner, 2026-10-20: light
         mode re-tokened only the footer by then, a promise the page did not keep, and retired): no switch, no theme on the
         root and no colour-scheme query in css/film.css. Since 2026-11-23 the header and the footer are on the identity's paper (the
-        owner: Nightfall is the main piece, the identity's paper and ink are merged round it), and since 2026-11-25 everything
-        under the film is. What stands on paper takes the rooms' inks, by the same names. Every ink holds 4.5:1 on its ground, dark and paper alike, tokens read from
-        css/film.css and never restated here. (Text over the film itself is measured in a browser: CY-SEM-003.)"""
+        owner: Nightfall is the main piece, the identity's paper and ink are merged round it), and from 2026-11-25 to 2026-12-01 everything
+        under the film was; since then the four systems are, between the film's night under the principle and at the invitation
+        (test_the_film_s_night_opens_the_page_and_closes_it). What stands on paper takes the rooms' inks, by the same names. Every ink holds 4.5:1 on its ground, dark and paper alike, tokens read from
+        css/film.css and never restated here. (Text over the film itself, and over its frame at the invitation, is measured in a browser: CY-SEM-003.)"""
         css = (ROOT / "css/film.css").read_text(encoding="utf-8")
         for absent in ("data-theme", "prefers-color-scheme", "#theme"):
             self.assertNotIn(absent, css, absent)
@@ -605,11 +606,100 @@ class SiteContractTests(unittest.TestCase):
         for ink in ("pen", "graphite", "slate"):
             with self.subTest(ink=ink):
                 self.assertGreaterEqual(wcag(tok[ink], tok["paper"]), 4.5, f"--{ink} on --paper")
-        inks = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})", re.search(r"\.paper\{([^}]*)\}", css).group(1)))
+        inks = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})", re.search(r"^\.system\{([^}]*)\}", css, re.M).group(1)))   # the row's own rule
         room = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})", re.search(r":root\{([^}]*)\}", (ROOT / "css/room.css").read_text(encoding="utf-8")).group(1)))
         self.assertEqual((inks["ink"], inks["soft"], inks["dim"], inks["rule"]), (room["ink"], room["soft"], room["dim"], room["edge"]), "a link's line is an edge, 3:1")
         for rule in ("header{", "body>footer{", ".paper{"):           # the frame is paper, and opaque: nothing of the film shows through it
             self.assertIn("background:var(--paper)", re.search(re.escape(rule) + r"[^}]*\}", css).group(0), rule)
+
+    def test_the_film_s_night_opens_the_page_and_closes_it(self) -> None:
+        """One site, not a film and then another (the owner, 2026-11-30: after the film *all they see is a white pages with texts
+        nothing special*, and the film and the page under it *looks more like diffrient website*; of the mock-up chosen on
+        2026-12-01: the principle *reads like the film's final title*, the first turn to paper *coincides with the first system*,
+        and *we see the building from outside at the top of the page and end up inside it when we're invited to talk*). So the
+        principle and the invitation stand on the film's own ground, in its inks, by the root's names: only a system's row
+        re-names them for paper, and the dark ring of focus is the paper's alone. The invitation stands over the film's first
+        frame, the room it leaves from, in each orientation, and says what that picture is."""
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
+        night = re.search(r"#principle,#talk\{([^}]*)\}", css)
+        self.assertTrue(night, "one rule gives the principle and the invitation their ground")
+        self.assertIn("background:var(--ground)", night.group(1))
+        self.assertIn("color:var(--ink)", night.group(1))
+        self.assertEqual([sel.strip() for sel, _ in re.findall(r"([^{}]+)\{([^{}]*--ink:[^{}]*)\}", css)], [":root", ".system"],
+                         "the film's inks hold under the film but on a system's row")
+        self.assertIn(":is(header,.system,body>footer) :focus-visible{outline-color:var(--pen)}", css)
+        self.assertRegex(css, r"#talk\{[^}]*url\(\.\./film/nightfall-landscape-open\.jpg\)")
+        self.assertRegex(css, r"@media\(orientation:portrait\)\{#talk\{[^}]*url\(\.\./film/nightfall-portrait-open\.jpg\)")
+        for page in ("index.html", "ar/index.html"):
+            talk = re.search(r'<section id="talk".*?</section>', (ROOT / page).read_text(encoding="utf-8"), re.S).group(0)
+            self.assertEqual(len(re.findall(r'<small class="mono">[^<]+', talk)), 1, f"{page}: the picture behind the invitation is named once")
+
+    def test_the_invitation_reads_over_its_picture_however_its_words_wrap(self) -> None:
+        """Words over a photograph read by the darkness under them, and that darkness has to be where the words are. Placed by
+        shares of the section it was not: on a phone 320 px wide the headline took a third line, rose out of it and read at
+        2.67:1 (tools/probe-ink.py, 2026-12-01). So it is tied to the words. On its side the picture keeps its lit half: the
+        words keep to one column and the darkness is that column's width from the page's edge. Upright the picture stands above
+        them and the night under it is whole from where they begin. Either way the inks hold 4.5:1 over the brightest pixel a
+        picture can hold, so no window size, language or frame is left to luck; the browser measures six (CY-SEM-003)."""
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
+        tokens = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})\b", re.search(r":root\{([^}]*)\}", css).group(1)))
+        self.assertIn("#talk div{max-width:var(--col)}", css, "the words keep to one column")
+        pool = re.search(r"#talk::before\{([^}]*)\}", css).group(1)
+        dark = re.search(r"left:0;width:calc\(5vw \+ var\(--col\) \+ (\d+vw)\);background:linear-gradient\(to right,(#[0-9a-fA-F]{6})([0-9a-fA-F]{2}) calc\(100% - (\d+vw)\),#07070a00\)", pool)
+        self.assertTrue(dark, "and the darkness is that column from the page's edge, at one strength, before it fades into the room")
+        self.assertEqual(dark.group(1), dark.group(4), "its full strength ends where the column ends")
+        alpha = int(dark.group(3), 16) / 255
+        worst = "#" + "".join(f"{round(255 * (1 - alpha) + int(dark.group(2)[k:k + 2], 16) * alpha):02x}" for k in (1, 3, 5))   # over white
+        for ink in ("ink", "soft", "warm"):
+            self.assertGreaterEqual(wcag(tokens[ink], worst), 4.5, f"--{ink} over the brightest pixel, darkened")
+        upright = re.search(r"@media\(orientation:portrait\)\{(.*?)\}\}", css, re.S).group(1)
+        self.assertRegex(upright, r"#talk\{[^}]*padding-top:var\(--room\)", "upright, the words begin under the picture")
+        self.assertRegex(upright, r"#talk::before\{[^}]*inset:calc\(var\(--room\) - 140px\) 0 0;[^}]*linear-gradient\(#07070a00,#07070a 120px\)", "where the night is whole")
+        for door in ("index.html", "ar/index.html"):
+            talk = re.search(r'<section id="talk"[^>]*>(.*?)</section>', (ROOT / door).read_text(encoding="utf-8"), re.S).group(1)
+            self.assertRegex(talk, r"^<div>.*</div>$", f"{door}: every word of the invitation is in the column")
+
+    def test_each_system_shows_a_frame_of_its_own_evidence(self) -> None:
+        """Under the film the front door had no picture at all (2026-11-30). Each system's row shows one, and it is its room's
+        own: the frame the room's film or recording stands on, in the page's language where the room has one. CytherCAD's room
+        has no picture, so its row shows its record's figure, projected. The picture leads where the row's route leads, for a
+        pointer only: the route stays the row's one named link. Its real size is declared, so the page does not move when it
+        arrives, and it is fetched as the visitor nears it."""
+        for door in ("index.html", "ar/index.html"):
+            rows = re.findall(r'<section class="system" id="([\w-]+)"[^>]*>(.*?)</section>', (ROOT / door).read_text(encoding="utf-8"), re.S)
+            self.assertEqual(len(rows), 4, door)
+            for system, row in rows:
+                with self.subTest(door=door, system=system):
+                    figures = re.findall(r'<figure class="plate">(.*?)</figure>', row, re.S)
+                    self.assertEqual(len(figures), 1, "one picture")
+                    figure, room = figures[0], local_target(door, re.search(r'<a class="route" href="([^"]+)"', row).group(1))
+                    leads = re.findall(r'<a href="([^"]+)" tabindex="-1" aria-hidden="true">', figure)
+                    self.assertEqual([local_target(door, href) for href in leads], [room], "it leads to the row's room, outside the tab order")
+                    self.assertEqual(len(re.findall(r"<figcaption[ >]", figure)), 1, "and says what it is")
+                    posters = [local_target(room, a["poster"]) for t, a in parse_page(room).tags if t == "video"]
+                    images = [dict(re.findall(r'([\w-]+)="([^"]*)"', img)) for img in re.findall(r"<img ([^>]*)>", figure)]
+                    if not posters:
+                        self.assertEqual(images, [], "a room with no picture lends none")
+                        self.assertRegex(figure, r'<span class="fig" data-m="validation:[\w-]+:(?:cyther|ar)">', "its record's figure, projected")
+                        continue
+                    self.assertEqual([local_target(door, image["src"]) for image in images], posters, "the frame its room stands on")
+                    width, height, _ = image_size((ROOT / posters[0]).read_bytes())
+                    self.assertEqual((images[0]["width"], images[0]["height"], images[0]["loading"], images[0]["alt"]), (width, height, "lazy", ""))
+
+    def test_the_about_pages_show_the_mark_as_a_part(self) -> None:
+        """A room that is all words takes a picture too, and About is the identity's home (the owner, 2026-12-01: *the photograph of
+        the mark as a physical part gives the identity kit a natural home*): the kit's rendering of STANDARD No. 001 on its own
+        drawing, its bytes the kit's (docs/asset-promotion-log.md, IMG-033), its real size declared, named as what it is."""
+        for page in ("pages/about.html", "ar/about.html"):
+            with self.subTest(page=page):
+                figures = re.findall(r'<figure class="plate">(.*?)</figure>', (ROOT / page).read_text(encoding="utf-8"), re.S)
+                self.assertEqual(len(figures), 1)
+                image = dict(re.findall(r'([\w-]+)="([^"]*)"', re.search(r"<img ([^>]*)>", figures[0]).group(1)))
+                self.assertEqual(local_target(page, image["src"]), "assets/identity/standard-001.jpg")
+                width, height, _ = image_size((ROOT / "assets/identity/standard-001.jpg").read_bytes())
+                self.assertEqual((image["width"], image["height"]), (width, height))
+                self.assertTrue(image["alt"].strip(), "the picture is content: it is described")
+                self.assertIn("STANDARD No. 001", re.search(r"<figcaption[^>]*>(.*?)</figcaption>", figures[0], re.S).group(1))
 
     def test_the_statement_stands_from_the_first_paint(self) -> None:
         """A visitor learns what the page says, and has its two links, at the first paint: the markup shows the statement, no
@@ -966,7 +1056,7 @@ class SiteContractTests(unittest.TestCase):
             tags = parse_page(page).tags
             return ([a["id"] for t, a in tags if t == "video"], [local_target(page, a["href"]).removeprefix("ar/").replace("/index", "") for t, a in tags if t == "a" and a.get("class") == "route"],
                     [a["id"] for t, a in tags if t == "section" and a.get("id")],
-                    [a["data-m"] for t, a in tags if a.get("data-m")])
+                    [re.sub(r":(?:ar|date_ar)$", lambda m: {":ar": ":cyther", ":date_ar": ":date"}[m.group(0)], a["data-m"]) for t, a in tags if a.get("data-m")])   # the Arabic figure and date are the record's own fields
         self.assertEqual(shape("ar/index.html"), shape("index.html"))
         for page, lang, direction in (("index.html", "en", None), ("ar/index.html", "ar", "rtl"),
                                       ("contact.html", "en", None), ("ar/contact.html", "ar", "rtl"),

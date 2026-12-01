@@ -35,6 +35,20 @@ state it records, and their Deployment lines describe the build identity of thei
 
 ---
 
+## IDENTITY-PART — the mark as a part, on the About pages
+
+| | |
+|---|---|
+| Asset ID | IMG-033 |
+| Classification | **ILLUSTRATIVE** — a rendering of the mark designed as a part (STANDARD No. 001) on its own engineering drawing, a design and not a manufactured object; the caption beside it on each About page says so |
+| Source | The identity kit's rendering, `deliver/standard/photos/hero.jpg` in `~/Desktop/cyther-studies/cyther-rod/cytherai/identity` (outside the repository): Blender, Cycles, from the kit's checked CAD solids (`standard/render.py`), measured by its `verify.py`. Copied byte for byte; nothing in this repository renders it. |
+| Output | `assets/identity/standard-001.jpg` · 2400×1500 · 217,440 bytes |
+| SHA-256 | standard-001.jpg `dc76ce4b4d606cd9ee4116b63ae796456783bb3943de6b9c1b33ae7ae1a48432` |
+| Deployment | Listed in `deploy.paths`; shown by `pages/about.html` and `ar/about.html` (`tools/test-site.py` holds both to it and to its real size). |
+| Owner sign-off | The owner, 2026-12-01, of the mock-up that showed it there: *the photograph of the mark as a physical part gives the identity kit a natural home* |
+
+---
+
 ## IDENTITY-CARD — English link preview, the identity kit's
 
 | | |

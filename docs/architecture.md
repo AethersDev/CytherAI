@@ -7,9 +7,9 @@ framework, package graph, bundle, or server application.
 
 The homepage is **the film** (since 2026-10-12; since 2026-11-23 Nightfall, 15.125 seconds, where a twelve-second film
 stood: `backup/front-door-film-v1/`), rendered offline and
-silent, with its statement as HTML over it; then, on the identity's paper and in the page's own flow (since 2026-11-25),
-the principle, the four systems, each with its words, its condition and one route into its evidence, and the
-invitation. From 2026-10-20 until then a second scene, the passage, went on under the scroll (`backup/passage-v1/`). Its
+silent, with its statement as HTML over it; then, in the page's own flow (since 2026-11-25), the principle on the film's
+night, the four systems on the identity's paper, each with its words, its condition, one route into its evidence and a
+frame of that evidence, and the invitation over the film's first frame (since 2026-12-01; all on paper until then). From 2026-10-20 until then a second scene, the passage, went on under the scroll (`backup/passage-v1/`). Its
 predecessors are retired whole, each a verbatim snapshot with every verifier that established its laws and its own
 `verify.sh`: **THE UNHAPPENED** to `backup/unhappened-v1/` (commit `011ffd0`; this guide as
 it stood for it is `git show 011ffd0:docs/architecture.md`), **the drawing set** to
@@ -21,7 +21,7 @@ nothing of their design is carried into the front door.
 
 ```mermaid
 flowchart TD
-  I["index.html — the film's statement; on paper, the principle, the four systems, the invitation"] --> CSS2["css/film.css"]
+  I["index.html — the film's statement; the principle on its night, the four systems on paper, the invitation in its room"] --> CSS2["css/film.css"]
   I --> F["js/film.js — the film, the worker"]
   F --> MED["film/ — two films, each with its first frame and its last"]
   F --> SW["sw.js registration"]
@@ -48,7 +48,7 @@ flowchart TD
 ```
 
 The front door loads one stylesheet and one deferred script, both with SRI; `js/film.js` reads no module and publishes
-nothing. It is the same whatever the device's theme, a dark film at the head of a page on paper (the identity's paper and ink: its header and footer since 2026-11-23, everything under the film since 2026-11-25; the rooms are on that paper whole): light mode (`js/theme.js` and the header's switch) retired on
+nothing. It is the same whatever the device's theme, a dark film at the head of a page on paper (the identity's paper and ink: its header and footer since 2026-11-23, the four systems under the film since 2026-11-25, between the film's night under the principle and at the invitation since 2026-12-01; the rooms are on that paper whole): light mode (`js/theme.js` and the header's switch) retired on
 2026-10-20 to `backup/theme-switch-v1/`. No page loads the two record modules (THE EXCEPTION, the
 last that did, retired on 2026-10-16 to `backup/exception-v1/`): the projector and the verifiers
 run them under jsc, the manifest first. Their public surface is an inventory
@@ -65,7 +65,7 @@ run them under jsc, the manifest first. Their public surface is an inventory
 
 | Path | Role | Public artifact? | Change rule |
 |---|---|---|---|
-| `index.html` | The film's statement; the principle, ADII, AWC-OS, CytherCAD and the invitation, on paper | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints no projected figure since 2026-10-21 (`tools/test-projection.py`) |
+| `index.html` | The film's statement; the principle on its night, ADII, AWC-OS, CytherCAD and HIDĀ on paper, each with a frame of its evidence, and the invitation over the film's first frame | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints the record's one figure and its date, projected, and no other (`tools/test-projection.py`) |
 | `ar/index.html`, `ar/contact.html`, `ar/adii.html`, `ar/awc-os.html`, `ar/cythercad.html` | The front door, the contact page and each system's evidence, in Arabic (AWC-OS with its Arabic film and text; ADII's run and CytherCAD's record in their original English) | Yes | Every HTML byte moves the build identity; the Arabic front door keeps the English one's film, sections, routes and figures (`tools/test-site.py`) |
 | `fonts/` | IBM Plex Sans Arabic 300 and 400, with its licence | Yes | Shipped unmodified (the licence reserves the name "Plex"); precached |
 | `css/film.css`, `js/film.js` | The front door's style and its script | Yes | Hashed (SRI); a change requires `./generate-integrity.sh` and re-stamping; reading ink over the film is a browser observation (CY-SEM-003) |
@@ -120,7 +120,7 @@ the orientation while still), starts again.
 
 - Canonical facts come from `CytherManifest`: the validation figures of the brief and CytherCAD's rooms are
   projections, written into the pages by the projector; the record states what its run's own files show (corrected
-  2026-10-21, `docs/deploy.md` §5ad), and the front doors print no figure.
+  2026-10-21, `docs/deploy.md` §5ad), and the front doors print its one figure and its date, in CytherCAD's row, and no other.
 - The film is a pre-rendered illustration. The page says so under the
   film (*A conceptual visualization. It measures no product.*); no motion on the front door
   claims to correspond to a system event, and nothing on it is computed in the browser.
@@ -141,7 +141,7 @@ the orientation while still), starts again.
 | `/awc-os/`, `/ar/awc-os.html` | AWC-OS's evidence as a room, in English and in Arabic, each with its own film: `css/room.css`, no script; their way back is `#awc-os-evidence` |
 | `/cythercad/`, `/ar/cythercad.html` | CytherCAD's validation record as a room, and its Arabic introduction: `css/room.css`, no script, projected figures; their way back is `#cythercad-evidence` |
 | `/pages/brief.html` | The capability brief as a room, the site's one portfolio story: CytherCAD's and SijilOS's records, the founder's public repositories, the two team projects, credited, and qualified access (CytherCAD's record is also its own room) |
-| `/pages/about.html`, `/ar/about.html` | What CytherAI is, then its team: the founder's name, role, LinkedIn and GitHub; `css/room.css`, no script |
+| `/pages/about.html`, `/ar/about.html` | What CytherAI is, beside the identity kit's rendering of the mark as a part (`assets/identity/standard-001.jpg`, since 2026-12-01), then its team: the founder's name, role, LinkedIn and GitHub; `css/room.css`, no script |
 | `/pages/privacy.html` | The privacy policy as a room, its text as written |
 | `/pages/security.html` | The security and disclosure policy as a room, its text as written |
 | `/pages/terms.html` | The terms of service as a room, its text as written |
