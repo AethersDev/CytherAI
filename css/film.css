@@ -26,8 +26,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offse
 [data-state]{--peek:104px}
 .stage{--foot:17vh;position:relative;z-index:2;height:calc(100vh - var(--peek,0px));height:calc(100svh - var(--peek,0px));padding:0 5vw;overflow:hidden}
 #film{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;background:var(--ground)}
-/* where scripting is off, its last frame (an engine paints its own player over a film no script started) */
-@media(scripting:none){#film{display:none}[data-state] .stage{background:var(--ground) url(../film/nightfall-landscape.jpg) center/cover}}@media(scripting:none) and (orientation:portrait){[data-state] .stage{background-image:url(../film/nightfall-portrait.jpg)}}
+/* Before the player takes over, the first paint can stand on its own even if the script never arrives.
+   Use the already preloaded opening frame for ordinary motion and the settled frame for still visits. */
+.no-js [data-state] .stage{background:var(--ground) var(--waiting-frame) center/cover;--waiting-frame:url(../film/nightfall-landscape-open.jpg)}
+.no-js #film:not([poster]){visibility:hidden}
+@media(orientation:portrait){.no-js [data-state] .stage{--waiting-frame:url(../film/nightfall-portrait-open.jpg)}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.no-js [data-state] .stage{--waiting-frame:url(../film/nightfall-landscape.jpg)}}
+@media(orientation:portrait) and (prefers-reduced-motion:reduce),(orientation:portrait) and (scripting:none){.no-js [data-state] .stage{--waiting-frame:url(../film/nightfall-portrait.jpg)}}
 .landing{position:absolute;inset-inline-start:5vw;bottom:var(--foot);max-width:min(860px,90vw);margin:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 /* the darkness under the frame's foot */
 .stage::after{content:"";position:absolute;inset-inline:0;bottom:0;z-index:-1;height:max(150px,22vh);pointer-events:none;background:linear-gradient(transparent,#07070acc 40%,#07070a)}

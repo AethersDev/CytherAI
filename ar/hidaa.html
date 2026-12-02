@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/hidaa/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/hidaa.html">
-<meta name="build-hash" content="F7A45D48DAF3D7D6">
+<meta name="build-hash" content="3C9F37D479E83C01">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- HIDĀ's benchmark in Arabic, a room of the front door (css/room.css), 2026-11-30: the English room's arrival, table,
@@ -49,6 +49,28 @@
 <figure id="film"><video controls playsinline preload="metadata" poster="../hidaa/media/poster.jpg"><source src="../hidaa/media/hidaa-film.mp4" type="video/mp4"></video><figcaption>الفيلم · 48 ثانية · موسيقى وصوتٌ واحد مولَّد آليًا <a class="plain" href="#text">اقرأ الفيلم نصًّا ↓</a></figcaption></figure>
 </div>
 <nav class="next" aria-label="من هنا"><a class="solid" href="contact.html">أخبرنا بما يجب ألّا يحدث أبدًا ←</a><a class="plain" href="./#hidaa">→ الأنظمة الأربعة</a></nav>
+<section id="launch-results" aria-labelledby="launch-results-h">
+<h2 id="launch-results-h">نتائج فيلم الإطلاق كاملة</h2>
+<p>اختبرنا Cohere Transcribe Arabic (07-2026) محليًا على Mac M4، بنسخة MLX ذات 8 بت باستخدام mlx-audio. شمل القياس 41,392 مدخلًا في خمس مجموعات كاملة. أُرجئ MGB-2 لاحتياجه إلى ترخيص. يعرض الجدول نسبة خطأ الكلمات، والقيمة الأقل أفضل.</p>
+<table><thead><tr><th scope="col">مجموعة الاختبار</th><th scope="col">حِداء · التقييم الحالي</th><th scope="col">حِداء · التقييم السابق</th><th scope="col">ElevenLabs Scribe v2</th><th scope="col">Cohere في جدول IFM</th><th scope="col">أدنى نسبة في جدول IFM</th></tr></thead><tbody>
+<tr><th scope="row">Common Voice 18</th><td>5.30</td><td>5.86</td><td>8.71</td><td>5.82</td><td>5.19, Speechmatics Melia 1</td></tr>
+<tr><th scope="row">MASC noisy</th><td>25.72</td><td>26.86</td><td>27.15</td><td>27.07</td><td>25.44, Jais-ASR</td></tr>
+<tr><th scope="row">Casablanca</th><td>45.63</td><td>49.35</td><td>50.20</td><td>49.71</td><td>46.41, Speechmatics Melia 1</td></tr>
+<tr><th scope="row">MASC clean</th><td>16.29</td><td>19.10</td><td>16.91</td><td>19.60</td><td>16.12, Jais-ASR</td></tr>
+<tr><th scope="row">SADA</th><td>36.70</td><td>37.16</td><td>33.96</td><td>37.47</td><td>28.92, Audar-ASR-V1-Turbo</td></tr>
+<tr><th scope="row">MGB-2</th><td>لم يُختبر</td><td>لم يُختبر</td><td>10.30</td><td>15.54</td><td>9.59, Jais-ASR</td></tr>
+</tbody></table>
+<p>استُخدمت نسخة أداة التقييم المؤرخة في 27 يوليو 2026 للعمود الحالي. وفي العمود السابق أُزيلت علامات الترقيم أولًا. قاست IFM نموذج Scribe v2 دون تحديد إصدار أداة التقييم. بقيت نتيجة حِداء أقل من نتيجته في Common Voice 18 وMASC noisy وCasablanca في الحالتين. كانت نتيجة Scribe أقل في SADA، وتغيّب هذا التفوق الثابت في MASC clean إذ يتغير الترتيب بحسب التقييم. سجّل Speechmatics نسبة 5.19٪ في Common Voice 18.</p>
+<h3>اختبار IFM الداخلي</h3>
+<p>اختبرت IFM هذه النماذج بأداة تقييم واحدة. أرقام Cohere تخص النموذج بالدقة الكاملة. لم تُختبر نسخة حِداء المحلية ذات 8 بت على هذه المقاطع.</p>
+<table><thead><tr><th scope="col">المقاطع</th><th scope="col">Cohere بالدقة الكاملة</th><th scope="col">HUMAIN Voice</th><th scope="col">ElevenLabs Scribe v2</th><th scope="col">أدنى نسبة</th></tr></thead><tbody>
+<tr><th scope="row">المقاطع كلها · 2,500</th><td>42.8</td><td>36.0</td><td>34.8</td><td>33.3, Jais-ASR</td></tr>
+<tr><th scope="row">السعودية · بحسب البلد</th><td>47.0</td><td>33.7</td><td>31.7</td><td>31.7, Scribe v2</td></tr>
+<tr><th scope="row">ضوضاء شديدة · 171 مقطعًا</th><td>62.9</td><td>54.4</td><td>55.1</td><td>54.4, HUMAIN Voice</td></tr>
+</tbody></table>
+<p>رسوم الدقيقة بحسب الأسعار المنشورة في 30 نوفمبر 2026. حِداء: 0 ريال رسوم استدلال خارجية، ويتحمل المشغّل الجهاز والكهرباء والدعم والتشغيل. HUMAIN: ‏0.51 ريال لكل دقيقة تبدأ بلا خطة، أو 0.38 ريال في خطة Scale بسعر 649 ريالًا شهريًا، وتشمل التعرّف والنموذج والصوت. ElevenLabs: ‏0.08 دولار للدقيقة بعد الحصة وتُحسب كلفة النموذج والاتصالات على حدة. Voho: ‏0.26 ريال للدقيقة بعد الحصة.</p>
+<p><a href="https://ifm.ai/blog/jais-asr/">جداول IFM وطريقة التقييم</a></p>
+</section>
 <section id="platforms" aria-labelledby="platforms-h">
 <h2 id="platforms-h">مقارنة المنصات</h2>
 <h3>تشغيل الوكيل الصوتي</h3>

@@ -201,6 +201,9 @@ Chrome is installed (158 on 2026-12-01); browser observations are driven over CD
 `Emulation.setDeviceMetricsOverride` viewport, `./generate-integrity.sh` first or SRI
 blocks every module).
 
+The interrupted-visit regression is `.venv/bin/python tools/probe-interruptions.py dist <out.json>`. It runs English and Arabic media restarts, clipboard fallbacks, history and disconnected navigation in a disposable Chrome profile. The original and corrected schedules are in `docs/deploy.md` §5bb.
+For a returning visitor coming from a known build, give `tools/probe-return.py` the previous artifact with `--from-network-first <dir>` for workers from `6a7d56d` onward. Use `--from <dir>` for the earlier cache-first worker. The two histories have different expected first pages.
+
 After changing any served file (anything in `deploy.paths`, HTML included — the build
 identity is the served-artifact manifest), re-run `./generate-integrity.sh` (SRI + the
 `build-hash` meta + the worker cache name), then `python3 tools/vaic_restamp.py` (re-stamps
