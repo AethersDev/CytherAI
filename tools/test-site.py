@@ -480,12 +480,13 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual(re.findall(r"'([^']+)'", re.search(r"var ASSETS = \[(.*?)\n\];", SW_SOURCE, re.DOTALL).group(1))[0],
                          "index.html", "the stamp is read from ASSETS[0]")
         fetch_handler = SW_SOURCE[SW_SOURCE.index("addEventListener('fetch'"):]
-        self.assertEqual(len(re.findall(r"caches\.open\(CACHE\)\.then\(function \(cache\) \{\n\s+return cache\.match\(key\)", fetch_handler)), 2,
-                         "the handler reads this build's cache only, never a sibling's")
+        self.assertEqual(re.findall(r"caches\.open\(([^)]+)\)", fetch_handler), ["CACHE", "CACHE"],
+                         "both fetch paths open only the active build's cache")
         self.assertNotIn("caches.match(", fetch_handler)
-        # a navigation to a directory reads its precached index: "/" is index.html, "/ar/" is ar/index.html (offline, an Arabic
-        # visitor whose worker was installed from the English page reached an error page before this; docs/deploy.md §5q)
-        self.assertIn("path.slice(SCOPE.length) + 'index.html'", fetch_handler)
+        self.assertIn("if (path.endsWith('/')) documentPath += 'index.html';", fetch_handler)
+        self.assertIn("ASSETS.includes(documentPath)", fetch_handler)
+        self.assertIn("return cache.match(documentPath)", fetch_handler)
+        self.assertIn("return cache.match(e.request).then", fetch_handler, "asset versions remain exact")
         # a page is the network's first and the cache's only when that fails, past the HTTP cache, so a returning visitor reads what
         # is published (2026-11-06, tools/probe-return.py); nothing is kept from the HTTP cache's copy (SW-1, SW-2) or unverified
         self.assertIn("fetch(e.request.url, { cache: 'no-cache', redirect: 'manual' }).catch(", fetch_handler)
@@ -662,7 +663,7 @@ class SiteContractTests(unittest.TestCase):
         worst = "#" + "".join(f"{round(255 * (1 - alpha) + int(dark.group(2)[k:k + 2], 16) * alpha):02x}" for k in (1, 3, 5))   # over white
         for ink in ("ink", "soft", "warm"):
             self.assertGreaterEqual(wcag(tokens[ink], worst), 4.5, f"--{ink} over the brightest pixel, darkened")
-        upright = re.search(r"@media\(orientation:portrait\)\{(.*?)\}\}", css, re.S).group(1)
+        upright = re.search(r"@media\(orientation:portrait\)\{(#talk\{.*?)\}\}", css, re.S).group(1)
         self.assertRegex(upright, r"#talk\{[^}]*padding-top:var\(--room\)", "upright, the words begin under the picture")
         self.assertRegex(upright, r"#talk::before\{[^}]*inset:calc\(var\(--room\) - 140px\) 0 0;[^}]*linear-gradient\(#07070a00,#07070a 120px\)", "where the night is whole")
         for door in ("index.html", "ar/index.html"):

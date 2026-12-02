@@ -11,13 +11,14 @@ const portrait = matchMedia("(orientation: portrait)");
    at 50 kbit/s too. The estimate tells them apart: loopback 1.5, Slow 4G 1.3, Fast 3G 1.65; Slow 3G 0.4, 2G 0.05 (2026-11-06,
    throttled). Above it the film's own GUARD and STALL measure what the link does */
 const link = navigator.connection || {}, lean = link.saveData || /2g/.test(link.effectiveType) || link.downlink < 1;
-const stillMotion = lean || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const root = new URL("../", document.currentScript.src);   // the site's root: the films and the worker are the same from ar/
 const GUARD = 6000;  // ms the film may take to start before its final frame stands in: Safari starts it only once it expects to play
                      // through, about 4 s in on a 2.4–3.2 Mbit/s link
 const STALL = 2000;  // ms the film may then fall behind real time, in all, while the page is visible, before its final frame stands
                      // in: short pauses count together (on Slow 4G they stretched its 12 s to 21)
 let timer = 0, guard = 0, last = 0, at = 0, behind = 0, started = false, enlisted = false;
+let playbackAttempt = 0;
 const again = replay.textContent;   // Replay's word once the film has played here; until then the button offers to play it (2026-11-28)
 /* the film's one control stays where it is and says what a press does: it stops the film while it plays or waits to (it runs
    15 s beside the statement: WCAG 2.2, 2.2.2), and plays it once it is still. Never hidden once shown, so a press keeps the
@@ -33,14 +34,20 @@ function source(load) {
                           : (p ? "film/nightfall-portrait.jpg" : "film/nightfall-landscape.jpg"), root).href;
   if (load) v.src = new URL(p ? "film/nightfall-portrait.mp4" : "film/nightfall-landscape.mp4", root).href;
   else if (v.hasAttribute("src")) {
-    const drop = () => { if (body.dataset.state === "still") { v.removeAttribute("src"); v.load(); } };
-    const frame = new Image(); frame.src = v.poster;
+    const attempt = playbackAttempt, frame = new Image();
+    frame.src = v.poster;
+    const drop = () => {
+      if (attempt === playbackAttempt && body.dataset.state === "still" && v.poster === frame.src) {
+        v.removeAttribute("src"); v.load();
+      }
+    };
     frame.decode().then(drop, drop);   // a frame that cannot be had (an EncodingError) drops the source all the same
   }
 }
 /* an ended film keeps its last frame, if it is this orientation's (a phone turned while it played ended on the other's,
    cropped); one stopped short of its end gives way to the poster, the same composition */
 function still(e) {
+  playbackAttempt++;
   clearInterval(timer); clearTimeout(guard); v.pause();
   if (!(e && e.type === "ended" && v.src.includes(portrait.matches ? "-portrait." : "-landscape."))) source(false);
   body.dataset.state = "still"; replay.hidden = false; replay.textContent = started ? again : replay.dataset.play;
@@ -53,15 +60,20 @@ function tick() {
   if (behind > STALL) still();
 }
 function film() {
-  if (v.hasAttribute("src")) v.currentTime = 0; else source(true);
+  const attempt = ++playbackAttempt;
+  if (v.src.endsWith(portrait.matches ? "-portrait.mp4" : "-landscape.mp4")) v.currentTime = 0; else source(true);
   body.dataset.state = "film"; replay.hidden = false; replay.textContent = replay.dataset.stop; started = false; behind = 0; last = v.currentTime; at = performance.now();
   clearInterval(timer); timer = setInterval(tick, 80);
   clearTimeout(guard); guard = setTimeout(still, GUARD);
-  v.play().then(() => { clearTimeout(guard); started = true; }, still);
+  // A stopped play() can settle after a new press. Only the current attempt owns the timers and label.
+  v.play().then(() => {
+    if (attempt === playbackAttempt) { clearTimeout(guard); started = true; }
+  }, () => { if (attempt === playbackAttempt) still(); });
 }
 v.addEventListener("ended", still);
 v.addEventListener("error", still);
 replay.addEventListener("click", () => body.dataset.state === "film" ? still() : film());
+reducedMotion.addEventListener("change", e => { if (e.matches && body.dataset.state === "film") still(); });
 portrait.addEventListener("change", () => { if (body.dataset.state === "still") source(false); });
 /* a visitor who has read past it is done with it: it plays on while any of it shows under the header, and never out of view */
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && body.dataset.state === "film") still(); },
@@ -84,7 +96,7 @@ function enlist() {
    which restores even the top: Chrome without its back-forward cache replayed the film to a visitor back from the
    contact page): that is not the visitor's moment */
 const how = (performance.getEntriesByType("navigation")[0] || {}).type;
-if (stillMotion || location.hash.length > 1 || scrollY > innerHeight / 4 || how === "back_forward") still();
+if (lean || reducedMotion.matches || location.hash.length > 1 || scrollY > innerHeight / 4 || how === "back_forward") still();
 else film();
 
 /* last: it tells the probes this script ran to its end (tools/probe-settle.py). An engine that throws above keeps it, and the

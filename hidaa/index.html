@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/hidaa/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/hidaa.html">
-<meta name="build-hash" content="F7A45D48DAF3D7D6">
+<meta name="build-hash" content="3C9F37D479E83C01">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- HIDĀ's benchmark, a room of the front door (css/room.css), 2026-11-30: its arrival says what CytherAI measured and under
@@ -49,6 +49,28 @@
 <figure id="film"><video controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/hidaa-film.mp4" type="video/mp4"></video><figcaption>The film · 48 seconds · music and one synthesized voice <a class="plain" href="#text">Read the film as text ↓</a></figcaption></figure>
 </div>
 <nav class="next" aria-label="From here"><a class="solid" href="../contact.html">Tell us what must never happen →</a><a class="plain" href="../#hidaa">← The four systems</a></nav>
+<section id="launch-results" aria-labelledby="launch-results-h">
+<h2 id="launch-results-h">Full launch results</h2>
+<p>HIDĀ Hear ran Cohere Transcribe Arabic (07-2026) locally on an M4 Mac using an 8-bit MLX conversion with mlx-audio. We scored all 41,392 entries across five complete public sets. MGB-2 requires licensed access and was deferred. Values are word error rates in percent. Lower is better.</p>
+<table><thead><tr><th scope="col">Test set</th><th scope="col">HIDĀ · current scorer</th><th scope="col">HIDĀ · earlier scorer</th><th scope="col">ElevenLabs Scribe v2</th><th scope="col">Cohere in IFM’s table</th><th scope="col">Lowest in IFM’s table</th></tr></thead><tbody>
+<tr><th scope="row">Common Voice 18</th><td>5.30</td><td>5.86</td><td>8.71</td><td>5.82</td><td>5.19, Speechmatics Melia 1</td></tr>
+<tr><th scope="row">MASC noisy</th><td>25.72</td><td>26.86</td><td>27.15</td><td>27.07</td><td>25.44, Jais-ASR</td></tr>
+<tr><th scope="row">Casablanca</th><td>45.63</td><td>49.35</td><td>50.20</td><td>49.71</td><td>46.41, Speechmatics Melia 1</td></tr>
+<tr><th scope="row">MASC clean</th><td>16.29</td><td>19.10</td><td>16.91</td><td>19.60</td><td>16.12, Jais-ASR</td></tr>
+<tr><th scope="row">SADA</th><td>36.70</td><td>37.16</td><td>33.96</td><td>37.47</td><td>28.92, Audar-ASR-V1-Turbo</td></tr>
+<tr><th scope="row">MGB-2</th><td>not run</td><td>not run</td><td>10.30</td><td>15.54</td><td>9.59, Jais-ASR</td></tr>
+</tbody></table>
+<p>The current scorer is dated 27 July 2026. The earlier column uses the preceding scorer after removing punctuation. IFM measured Scribe v2 and did not identify its scorer revision. HIDĀ’s reported WER is lower than Scribe’s on Common Voice 18, MASC noisy and Casablanca under both scorings. Scribe has the lower figure on SADA. MASC clean changes order. Speechmatics reported 5.19% on Common Voice 18.</p>
+<h3>IFM’s internal speech benchmark</h3>
+<p>IFM evaluated these recognizers using the same clips and scorer. The Cohere column measures the full-precision model. The local HIDĀ 8-bit build was not run on these clips.</p>
+<table><thead><tr><th scope="col">Clips</th><th scope="col">Full-precision Cohere</th><th scope="col">HUMAIN Voice</th><th scope="col">ElevenLabs Scribe v2</th><th scope="col">Lowest in IFM’s table</th></tr></thead><tbody>
+<tr><th scope="row">All 2,500</th><td>42.8</td><td>36.0</td><td>34.8</td><td>33.3, Jais-ASR</td></tr>
+<tr><th scope="row">Saudi Arabia (by-country table)</th><td>47.0</td><td>33.7</td><td>31.7</td><td>31.7, Scribe v2</td></tr>
+<tr><th scope="row">Very noisy, 171</th><td>62.9</td><td>54.4</td><td>55.1</td><td>54.4, HUMAIN Voice</td></tr>
+</tbody></table>
+<p>Provider terms on 30 November 2026. HIDĀ has zero external inference fees. The operator supplies hardware, power, support and operations. HUMAIN Voice charges 0.51 SAR per started minute without a plan, or 0.38 SAR at Scale (649 SAR monthly), including recognition, the model and synthesis. ElevenAgents charges US$0.08 per minute beyond quota, with language-model and telephony charges billed separately. Voho charges 0.26 SAR per minute beyond quota.</p>
+<p><a href="https://ifm.ai/blog/jais-asr/">IFM’s tables and scoring method</a></p>
+</section>
 <section id="platforms" aria-labelledby="platforms-h">
 <h2 id="platforms-h">Platform comparison</h2>
 <h3>Operating the agent</h3>

@@ -2,7 +2,7 @@
 """A returning visitor with a publish between two visits (no obligation; run after any change to sw.js, to how js/film.js registers
 it, or to how a page names its resources). The question the owner asked on 2026-11-06: does a visitor keep seeing the last build?
 
-    .venv/bin/python tools/probe-return.py <dist-dir> <out-dir> [--from <older-dist>]
+    .venv/bin/python tools/probe-return.py <dist-dir> <out-dir> [--from-network-first <older-dist> | --from <legacy-cache-first-dist>]
 
 One origin serves <dist-dir> and then the build after it, made in a throwaway copy: every stylesheet and script differs, as a real
 publish's do (a worker test whose bytes do not differ proves nothing), with its ?v=, integrity, stamp and cache name following. It sends
@@ -20,8 +20,9 @@ window   A publish part way (Pages' CDN answers any ?v= from its one copy of the
          as anyone's would; afterwards it must be whole. Until 2026-11-06 the worker kept the old bytes under the new names, and the page
          then failed on every load until the next publish, which only clearing the site's data could end. Then one page still old: no
          install until it is new, or the offline copy would name files the worker does not hold.
-upgrade  With --from: a visitor on an older build's worker, which cannot be changed from here. The first load after a publish is that
-         build, whole; once its film has ended the next load is the new build; and after the next publish, the first load is new.
+upgrade  With --from-network-first the first load must already show the new build. With --from, use a legacy cache-first worker
+         from before the 2026-11-06 change. Its first load must still show the older build. Both must serve a whole page and move
+         to the current build once the film has ended. The first load after the following publish must show the next build.
 ios      The first load after a publish, and a return during a publish part way and after it, in the iOS Simulator's WebKit, in a copy whose CSP
          lets a diagnostic script report, since iOS Safari has no CDP. It takes no scripted touch, so a load is a URL opened; a Safari relaunch
          is not a real return, only the nearest.
@@ -38,7 +39,10 @@ ps = importlib.util.module_from_spec(spec); spec.loader.exec_module(ps)
 # the browser's own update check is what is under test, and --disable-background-networking holds it back by many seconds
 launch = subprocess.Popen
 subprocess.Popen = lambda cmd, **kw: launch([c for c in cmd if c != "--disable-background-networking"], **kw)
-ap = argparse.ArgumentParser(); ap.add_argument("dist"); ap.add_argument("out"); ap.add_argument("--from", dest="older"); ap.add_argument("--no-ios", action="store_true")
+ap = argparse.ArgumentParser(); ap.add_argument("dist"); ap.add_argument("out"); ap.add_argument("--no-ios", action="store_true")
+previous_worker = ap.add_mutually_exclusive_group()
+previous_worker.add_argument("--from", dest="legacy", metavar="CACHE_FIRST_DIST", help="previous worker serves cached HTML first")
+previous_worker.add_argument("--from-network-first", metavar="DIST", help="previous worker requests published HTML first")
 ARGS = ap.parse_args()
 DIST, OUT = Path(ARGS.dist).resolve(), Path(ARGS.out); OUT.mkdir(parents=True, exist_ok=True)
 FRONT, ROOMS = ("/", "/ar/"), ("/contact.html", "/ar/contact.html", "/pages/brief.html", "/pages/about.html", "/ar/privacy.html", "/adii/", "/ar/adii.html", "/flat/")
@@ -245,12 +249,12 @@ def window(origin, was, new, next_dir):
     v.close()
 
 
-def upgrade(origin, older, was, new, next_dir):
+def upgrade(origin, older, was, new, next_dir, first_build):
     publish(older)
     v = Visitor(origin, ["/pages/brief.html"])
     publish(was["dir"])
     a = v.open("/")
-    record("upgrade", whole(a, stamp(older)), step="first load after the publish: the older worker's page, whole", build=a["build"], integrity=a["integrity"])
+    record("upgrade", whole(a, first_build), step="first load after the publish", previous=stamp(older), expected=first_build, build=a["build"], integrity=a["integrity"])
     for _ in range(100):   # the film ends; a page whose film is still lets a waiting worker in (js/film.js)
         if v.tab.js("document.body.dataset.state") == "still":
             break
@@ -346,8 +350,9 @@ with tempfile.TemporaryDirectory() as t:
     anchor(origin, was, new, nxt)
     offline(origin, was, new, nxt)
     window(origin, was, new, nxt)
-    if ARGS.older:
-        upgrade(origin, Path(ARGS.older).resolve(), was, new, nxt)
+    if ARGS.legacy or ARGS.from_network_first:
+        older = Path(ARGS.legacy or ARGS.from_network_first).resolve()
+        upgrade(origin, older, was, new, nxt, stamp(older) if ARGS.legacy else was["build"])
     httpd.shutdown()
     if not ARGS.no_ios:
         ios(was, new, nxt, t, nxt)

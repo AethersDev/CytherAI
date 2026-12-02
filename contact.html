@@ -23,11 +23,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/contact.html">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/contact.html">
-<meta name="build-hash" content="F7A45D48DAF3D7D6">
+<meta name="build-hash" content="3C9F37D479E83C01">
 <meta name="referrer" content="no-referrer">
 <!-- form-action is deliberately absent: without a script the form posts to mailto:, and browser handling of a mailto:
      source in form-action is inconsistent enough that adding it could break that path. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Z1ncOsbf2o6zQkOKPYrs8p6Q6/hlxFjEVBcu5eip/Ok='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yAIbSGvfElbD3Po7qeKAQzgT6Nh4BWtgAtTNKCO58Vk='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self';">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <link rel="stylesheet" href="css/room.css?v=00a37ef073d4" integrity="sha384-mH11ED44Uu6Wm/R1+pnnX671TDLux3KfYLNSpGBV8gc5cMlm2szSODMzCNRH1D8Q" crossorigin="anonymous">
@@ -57,6 +57,7 @@
 <p class="note" id="status" role="status"></p>
 <p class="note">If no email app opens, copy the message and send it to <a href="mailto:contact@cytherai.com">contact@cytherai.com</a> from any account<span class="webmail" hidden>, or open the draft on the web</span>.</p>
 <div class="ways"><button class="plain" id="copy" type="button" hidden>Copy the message</button><span class="webmail" hidden><a class="plain" id="gmail" target="_blank" rel="noopener">Gmail</a><a class="plain" id="outlook-live" target="_blank" rel="noopener">Outlook.com</a><a class="plain" id="outlook" target="_blank" rel="noopener">Outlook for work or school</a></span></div>
+<label class="field" id="manual" hidden><b>Message to copy</b><textarea readonly rows="7" dir="auto"></textarea></label>
 <section aria-labelledby="also-h">
 <h2 id="also-h">Other addresses</h2>
 <ul class="also">
@@ -79,8 +80,10 @@
   var form = document.getElementById("ask"), write = document.getElementById("write"), copy = document.getElementById("copy");
   var gmail = document.getElementById("gmail"), outlook = document.getElementById("outlook"), live = document.getElementById("outlook-live"), webmail = document.querySelectorAll(".webmail");
   var status = document.getElementById("status"), error = document.getElementById("error"), first = form.elements.system, to = "contact@cytherai.com", subject = "", body = "";
+  var manual = document.getElementById("manual"), draft = manual.querySelector("textarea");
   var asked = [["system", "What system are you working on?"], ["use", "What would you want AI to do?"], ["never", "What must never happen?"]];
   function compose() {
+    manual.hidden = true; draft.value = "";
     var system = Array.from(form.elements.system.value.trim().split("\n")[0]).slice(0, 60).join("");   /* by character: half an emoji cannot be encoded */
     subject = "What must never happen" + (system ? ": " + system : "");
     body = asked.map(function (a) { return a[1] + "\n" + (form.elements[a[0]].value.trim() || "—"); }).join("\n\n");
@@ -109,15 +112,24 @@
   });
   write.addEventListener("click", function (e) { if (!empty(e)) say("", "Your email app should be opening with this draft. If it doesn’t, use one of the ways below."); });
   gmail.addEventListener("click", empty); outlook.addEventListener("click", empty); live.addEventListener("click", empty);
-  if (navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener("click", function (e) {
-      if (empty(e)) return;
-      navigator.clipboard.writeText("To: " + to + "\nSubject: " + subject + "\n\n" + body).then(
-        function () { say("", "Copied. Paste it into a new email to " + to + "."); },
-        function () { say("", "Not copied: select your answers above and copy them."); });
-    });
-  }
+  function composedMessage() { return "To: " + to + "\nSubject: " + subject + "\n\n" + body; }
+  copy.hidden = false;
+  copy.addEventListener("click", async function (e) {
+    if (empty(e)) return;
+    compose();
+    var message = composedMessage();
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(message);
+        if (message === composedMessage()) say("", "Copied. Paste it into a new email to " + to + ".");
+        return;
+      } catch (_) { /* Manual selection also works when clipboard permission is denied. */ }
+    }
+    if (message !== composedMessage()) return;
+    manual.hidden = false; draft.value = message;
+    say("", "The full draft is selected below. Copy it into your email app.");
+    draft.focus(); draft.select();
+  });
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
  * reads what is published; a file named by its bytes (?v=) from the cache. No install prompts. No app-store energy. Just offline capability.
  */
 
-var CACHE = 'cytherai-substrate-F7A45D48DAF3D7D6';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
+var CACHE = 'cytherai-substrate-3C9F37D479E83C01';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
 
 /* "/" when the worker is served from the origin root, as docs/deploy.md requires. */
 var SCOPE = new URL('./', self.location).pathname;
@@ -24,8 +24,8 @@ var ASSETS = [
   // the front door: its script, its stylesheet, the final composition it stands on when the film
   // cannot play (offline included), and the fonts it draws
   // its type with (shared with adii/)
-  'js/film.js?v=26e8b5bcb5f9',
-  'css/film.css?v=31f62ea99ef5',
+  'js/film.js?v=a7869f8038cf',
+  'css/film.css?v=843ea675fc53',
   'film/nightfall-landscape.jpg',
   'film/nightfall-portrait.jpg',
   'adii/fonts/newsreader-variable.woff2',
@@ -108,7 +108,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (names) {
       return Promise.all(
-        names.filter(function (n) { return n !== CACHE; })
+        names.filter(function (n) { return n !== CACHE && /^cytherai-substrate-[0-9A-F]{16}(-r[0-9]+)?$/.test(n); })
              .map(function (n) { return caches.delete(n); })
       );
     }).then(function () {
@@ -133,22 +133,20 @@ self.addEventListener('fetch', function (e) {
   if (e.request.headers.has('range') || e.request.destination === 'video' || e.request.destination === 'audio' ||
       /\.(mp4|pdf)$/i.test(new URL(e.request.url).pathname)) return;
 
-  // A navigation to a directory requests "<dir>/", and cache matching is exact — it
-  // never pairs with the precached "<dir>/index.html". Substituting the key is the
-  // whole fix: without it, offline navigation to "/" (or to "/ar/", the Arabic front
-  // door) fails on any cache generation that has not already served it online.
-  var path = new URL(e.request.url).pathname;
-  var key = (e.request.mode === 'navigate' && path.indexOf(SCOPE) === 0 && path.slice(-1) === '/')
-    ? path.slice(SCOPE.length) + 'index.html'
-    : e.request;
-
   // Past the HTTP cache ('no-cache' revalidates: Pages sends max-age=600, and a page would otherwise stay the last build for ten
   // minutes). 'manual': a redirect (/adii to /adii/) is the browser's to follow, as a navigation's must be.
   if (e.request.mode === 'navigate') {
     e.respondWith(
       fetch(e.request.url, { cache: 'no-cache', redirect: 'manual' }).catch(function () {
         return caches.open(CACHE).then(function (cache) {
-          return cache.match(key);
+          // All precached documents are static. A tagged link is still the same saved document.
+          var path = new URL(e.request.url).pathname;
+          var documentPath = path.slice(SCOPE.length);
+          if (path.endsWith('/')) documentPath += 'index.html';
+          if (path.startsWith(SCOPE) && documentPath.endsWith('.html') && ASSETS.includes(documentPath)) {
+            return cache.match(documentPath);
+          }
+          return cache.match(e.request);
         }).then(function (kept) {
           return kept || Response.error();
         });
@@ -159,7 +157,7 @@ self.addEventListener('fetch', function (e) {
 
   e.respondWith(
     caches.open(CACHE).then(function (cache) {
-      return cache.match(key).then(function (cached) {
+      return cache.match(e.request).then(function (cached) {
         if (cached) return cached;
         // Anything else is cached for this build, fetched past the HTTP cache as install does ('no-cache' revalidates):
         // bytes of the previous build the browser still holds fresh (Pages sends max-age=600) are never frozen here, nor

@@ -3933,6 +3933,39 @@ links only with *Press Tab to highlight each item* on; a screen reader following
 unchanged: `tools/probe-turn.py`. The ink's and the settle's observations are recorded; nothing is committed or published, and
 the origin's observation follows the publish.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_F7A45D48DAF3D7D6`), 87 of 87 served paths matching the artifact.
+
+## 5bb. Interrupted visits — 2026-12-02
+
+Build `3C9F37D479E83C01` (`#reading_ink_3C9F37D479E83C01`, `#film_settle_3C9F37D479E83C01`). Based on the working build `7F0A3BAA56CAF1CA`, including its uncommitted HIDĀ launch-results sections. §5ba and its origin observation belong to the separate navigation release.
+
+**What the visitor can interrupt.** Nightfall keeps one current playback attempt. A late acceptance or refusal from a stopped attempt cannot change its replacement's state, label or startup timeout. A delayed poster decode can release only its own attempt and orientation. Replay after a rotation chooses the current frame shape. Turning on reduced motion during real playback settles the film. If the script request fails while scripting is enabled, CSS supplies the opening frame or the reduced-motion still and the main link stays reachable.
+
+A missing or denied clipboard leaves the full bilingual contact draft selected in a read-only field for manual copy. Editing an answer clears the old selection. The contact page still makes no submission. On activation the worker retires only the site's own previous cache names. Offline, a tracking query on a known precached HTML document resolves to its saved page. The network still gets the original URL first and versioned assets keep their exact cache keys.
+
+**Reproduction.** Build each revision into a separate directory. Run `.venv/bin/python tools/probe-interruptions.py <artifact> <report.json>` on each with the same probe. The original artifact produced 38/124 passing checks. The patched artifact produced 124/124. The [interactive results](visitor-interruptions-2026-12-02.html) embed both raw reports, including the expected and observed states. All requests in the visitor fixture go to loopback.
+
+| Chrome check | Original | Patched |
+|---|---:|---:|
+| Three successive play attempts, six completion orders, eight possible outcomes, both languages | 24/96 | 96/96 |
+| Rotate after Stop while the previous poster is waiting to decode | 0/2 | 2/2 |
+| Turn on reduced motion during real playback | 0/2 | 2/2 |
+| Block the film script with scripting enabled, then check the fallback and the link | 0/2 | 2/2 |
+| Deny copying or remove the clipboard API, then compare the selected message to the draft | 0/4 | 4/4 |
+| Preserve an unrelated synthetic bookmark cache through activation | 0/1 | 1/1 |
+| Disconnect the origin, revisit contact in both languages and the brief, with and without a query | 3/6 | 6/6 |
+| Controls for startup timeout, real playback, language switch and browser Back, worker control, old-cache retirement and a missing URL | 11/11 | 11/11 |
+
+The schedule matrix uses controlled play promises in a real Chrome document. Each row checks the page after every completion and the name and focus of the control at rest. These counts are coverage of deliberately chosen schedules. They do not estimate failure frequency for visitors. The CSS fallback check inspects the computed background and hit-tests the main action. A restored English or Arabic contact form is checked against its composed email body. No real clipboard data or outgoing message was used.
+
+**Two findings for the freeze decision.** The header on all ten Arabic documents sends “ما نبنيه (EN)” to the English brief. Its Arabic link lands on the Arabic home. The language switch is labelled, but someone trying to read a product overview in Arabic loses their place. In the ADII row of the iPhone Simulator capture, the 1,920-pixel source occupies 344 points on a 440-point display. The [phone framing comparison](visitor-interruptions-2026-12-02.html#phone-reading) puts the existing frame and its sign-off detail in the same space using the original recorded pixels. It is a design study outside the served artifact.
+
+**Checks on the built artifact.** Reading ink passed across 6,080 samples in 24 Chrome profiles with a minimum of 4.99:1. Settle passed, and both observations were recorded. Arrival passed all 391 rows. Both looked flat and its separate four rotation cases passed. The iPhone 16 Pro Max Simulator passed 44 WebKit rows. A separate inspection of Chrome’s accessibility tree found the manual-copy field absent before use, named, focused and read-only with the full test answer after use, and absent again after an edit, in each language. No physical phone or screen reader was used.
+
+**Returning visitors.** The existing optional upgrade test twice reported one failure with the recent working build as its starting point. It required the historical worker’s cached page on first load even though a network-first worker had already delivered the complete new page. The probe now accepts an explicit previous-worker policy and still checks one exact expected build on every load. Starting from `7F0A3BAA56CAF1CA`, the visitor saw `3C9F37D479E83C01` on first load, and the complete run passed 34/34 with Simulator WebKit included. Starting from the historical cache-first build `37DF4B7A5EBD6205`, reconstructed from the deploy allowlist at commit `2fd83ab`, first load still showed that older build. After the film ended the visitor saw the candidate, and after the following simulated publish the next build appeared on first load. The historical run passed 26/26 in Chrome.
+
+After recording the observations, `./verify.sh` passed. The checked artifact manifest matches the working `dist.sha256` byte for byte. The validator reports VALID structure and projection. The live-origin receipt is for the earlier release, so this candidate is NOT_CERTIFIED.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
