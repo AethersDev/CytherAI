@@ -71,7 +71,7 @@ BANNED = re.compile(r"--brass|--gold|DOC-20\d\d-\d{3}|CONDUCT RECEIPT|[Aa]ppend-
 ROOMS = ("adii/index.html", "ar/adii.html", "awc-os/index.html", "ar/awc-os.html", "cythercad/index.html", "ar/cythercad.html",
          "hidaa/index.html", "ar/hidaa.html",
          "contact.html", "ar/contact.html", "pages/brief.html", "pages/privacy.html", "pages/security.html", "pages/terms.html",
-         "ar/privacy.html", "ar/terms.html", "pages/about.html", "ar/about.html", "404.html")
+         "ar/privacy.html", "ar/terms.html", "pages/about.html", "ar/about.html", "ar/brief.html", "404.html")
 # each evidence room and the front door it returns to
 EVIDENCE = (("adii/index.html", "index.html"), ("ar/adii.html", "ar/index.html"), ("awc-os/index.html", "index.html"),
             ("ar/awc-os.html", "ar/index.html"), ("cythercad/index.html", "index.html"), ("ar/cythercad.html", "ar/index.html"),
@@ -218,7 +218,7 @@ class SiteContractTests(unittest.TestCase):
         to backup/cold-paper-v1/ on 2026-10-21): its footer links the brief, the security page, and the About, contact, privacy
         and terms pages in its own language (Arabic privacy and terms since 2026-11-06), and marks the one it is."""
         site = ("pages/about.html", "pages/brief.html", "contact.html", "pages/security.html", "pages/privacy.html", "pages/terms.html")
-        arabic = {"pages/about.html": "ar/about.html", "contact.html": "ar/contact.html", "pages/privacy.html": "ar/privacy.html", "pages/terms.html": "ar/terms.html"}
+        arabic = {"pages/about.html": "ar/about.html", "pages/brief.html": "ar/brief.html", "contact.html": "ar/contact.html", "pages/privacy.html": "ar/privacy.html", "pages/terms.html": "ar/terms.html"}
         for page in HTML_FILES:
             with self.subTest(page=page):
                 footer = re.search(r"<footer[^>]*>(.*?)</footer>", (ROOT / page).read_text(encoding="utf-8"), re.S).group(1)
@@ -743,7 +743,7 @@ class SiteContractTests(unittest.TestCase):
                 other = pair.get("en" if ar else "ar") or ("index.html" if ar else "ar/index.html")
                 links = re.findall(r'<a class="(top[^"]*)" href="([^"]+)"([^>]*)>', header)
                 self.assertEqual([local_target(page, h) for _, h, _ in links],
-                                 ["pages/brief.html", "ar/about.html" if ar else "pages/about.html", "ar/contact.html" if ar else "contact.html", other])
+                                 ["ar/brief.html" if ar else "pages/brief.html", "ar/about.html" if ar else "pages/about.html", "ar/contact.html" if ar else "contact.html", other])
                 self.assertEqual(links[2][0], "top talk")
                 self.assertEqual([local_target(page, h) for _, h, rest in links if 'aria-current="page"' in rest],
                                  [page] if page in {local_target(page, h) for _, h, _ in links} else [])
@@ -887,6 +887,47 @@ class SiteContractTests(unittest.TestCase):
             self.assertEqual(len(heads), 1)
             self.assertTrue(all(named[i][0] in groups[heads[0]] for i, _ in links), heads)
         self.assertEqual(rows[-1], ([], [("clearance", "Qualified access")]))
+
+    def test_an_arabic_reader_finds_what_cytherai_builds_in_arabic(self) -> None:
+        """Until the review of 2026-12-02 every Arabic header sent «ما نبنيه (EN)» to the English brief, whose language switch led
+        to the Arabic front door: an Arabic reader had to leave the language to learn what CytherAI builds. ar/brief.html is the
+        brief in Arabic, as an overview: its contents in the English brief's groups (CytherAI's systems; the founder's public work
+        and the team projects, credited apart), then access and the full brief in English, offered by name. A system with an
+        Arabic room says what it does and its status in the Arabic front door's own words and goes where its route goes; SijilOS,
+        which has no room, has its status. No other Arabic page sends a reader to the English brief."""
+        page = lambda path: (ROOT / path).read_text(encoding="utf-8")
+        text = lambda html: " ".join(re.sub(r"<[^>]+>", "", html).split())
+        overview, door = page("ar/brief.html"), page("ar/index.html")
+        toc = re.search(r'<nav class="toc" aria-label="المحتويات"><ul>\n(.*?)\n</ul></nav>', overview, re.S)
+        self.assertIsNotNone(toc, "its contents")
+        rows = [(text("".join(re.findall(r'<span class="label">(.*?)</span>(?= )', li))), re.findall(r'<a href="([^"]+)"', li)) for li in toc.group(1).split("\n")]
+        self.assertEqual(rows, [("أنظمة CytherAI", ["#cythercad", "#sijilos", "#hidaa"]), ("أعمال المؤسس المنشورة", ["#menumind", "#barker"]),
+                                ("مشاريع الفرق", ["#adii", "#awc-os"]), ("", ["#clearance", "../pages/brief.html"])])
+        self.assertIn('<a href="../pages/brief.html" hreflang="en">الموجز الكامل بالإنجليزية ←</a>', toc.group(1))
+        sections = re.findall(r'<section id="([\w-]+)" aria-labelledby="[\w-]+">(.*?)</section>', overview, re.S)
+        self.assertEqual([i for i, _ in sections], ["cythercad", "sijilos", "hidaa", "menumind", "barker", "adii", "awc-os", "clearance"])
+        rooms = dict(re.findall(r'<section class="system" id="([\w-]+)"[^>]*>(.*?)</section>', door, re.S))
+        for system, body in sections:
+            if system in rooms:
+                said = re.search(r'</h3>\s*<div><p>(.*?)</p>', rooms[system], re.S).group(1)
+                cond = re.search(r'<p class="cond">(.*?)</p>', rooms[system]).group(1)
+                route = re.search(r'<a class="route" href="([^"]+)">([^<]+)</a>', rooms[system]).groups()
+                self.assertEqual(text(re.search(r'</h2>\n<p>(.*?)</p>', body, re.S).group(1)), text(said), f"#{system}: what it does")
+                self.assertEqual(text(re.search(r'<p class="cond">(.*?)</p>', body).group(1)), text(cond), f"#{system}: its status")
+                self.assertIn(f'<a class="plain" href="{route[0]}">{route[1]}</a>', body, f"#{system}: its room")
+        self.assertRegex(dict(sections)["sijilos"], r'<p class="cond">[^<]+</p>')
+        for other in (p for p in HTML_FILES if p.startswith("ar/") and p != "ar/brief.html"):
+            self.assertNotIn("pages/brief.html", page(other), other)
+
+    def test_adii_s_picture_reads_on_a_phone(self) -> None:
+        """On a phone the whole recording of ADII's run shrank to 344 points, and the sentence that earns the row's headline, *The
+        AI that proposes a fix can't approve it.*, could not be read (the review of 2026-12-02, the iOS Simulator). There the plate
+        shows the recording's Sign-off panel at 3.1 times, from the same frame (the owner, 2026-12-03: crop on phones); a wider
+        window keeps the whole frame, and the picture still opens the room. tools/probe-arrival.py (`plates`) reads what shows."""
+        self.assertIn("@media(max-width:620px){#adii .plate div{aspect-ratio:2.65}#adii .plate img{position:absolute;width:310%;max-width:none;"
+                      "left:-47.5%;top:-210%;box-shadow:none}}", (ROOT / "css/film.css").read_text(encoding="utf-8"))
+        for door, src in (("index.html", "adii/poster.jpg"), ("ar/index.html", "../adii/poster.jpg")):
+            self.assertIn(f'<img src="{src}" width="1920" height="1080"', (ROOT / door).read_text(encoding="utf-8"), door)
 
     def test_every_address_a_page_prints_is_a_link(self) -> None:
         """An address on a page opens a draft to it (the audit of 2026-11-05 found the front door's was plain text)."""
@@ -1278,7 +1319,8 @@ class SiteContractTests(unittest.TestCase):
                                       ("flat/index.html", "en", None), ("ar/flat.html", "ar", "rtl"),
                                       ("pages/privacy.html", "en", None), ("ar/privacy.html", "ar", "rtl"),
                                       ("pages/terms.html", "en", None), ("ar/terms.html", "ar", "rtl"),
-                                      ("pages/about.html", "en", None), ("ar/about.html", "ar", "rtl")):
+                                      ("pages/about.html", "en", None), ("ar/about.html", "ar", "rtl"),
+                                      ("pages/brief.html", "en", None), ("ar/brief.html", "ar", "rtl")):
             html = next(a for t, a in parse_page(page).tags if t == "html")
             self.assertEqual((html.get("lang"), html.get("dir")), (lang, direction), page)
 
@@ -1288,7 +1330,7 @@ class SiteContractTests(unittest.TestCase):
         for en, ar in (("index.html", "ar/index.html"), ("contact.html", "ar/contact.html"), ("adii/index.html", "ar/adii.html"),
                        ("awc-os/index.html", "ar/awc-os.html"), ("cythercad/index.html", "ar/cythercad.html"), ("hidaa/index.html", "ar/hidaa.html"),
                        ("flat/index.html", "ar/flat.html"), ("pages/privacy.html", "ar/privacy.html"), ("pages/terms.html", "ar/terms.html"),
-                       ("pages/about.html", "ar/about.html")):
+                       ("pages/about.html", "ar/about.html"), ("pages/brief.html", "ar/brief.html")):
             for page, other, lang in ((en, ar, "ar"), (ar, en, "en")):
                 tags = parse_page(page).tags
                 alternates = {a["hreflang"]: local_target(page, urlsplit(a["href"]).path)

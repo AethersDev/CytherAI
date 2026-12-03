@@ -93,6 +93,9 @@ html{scroll-padding-top:84px}@media(max-width:460px){html{scroll-padding-top:104
 .plate img{display:block;height:auto}.plate a{position:absolute;inset:0}
 .plate figcaption{margin-top:12px;color:var(--dim);text-wrap:balance}
 #adii .plate img{width:86%;box-shadow:0 20px 70px #000c}
+/* on a phone the whole recording set its sentence about 4 px tall: there the plate shows its Sign-off panel at 3.1 times, from the same
+   frame (the owner, 2026-12-03, on the review of 2026-12-02); the picture still opens the room, where the whole frame stands */
+@media(max-width:620px){#adii .plate div{aspect-ratio:2.65}#adii .plate img{position:absolute;width:310%;max-width:none;left:-47.5%;top:-210%;box-shadow:none}}
 #awc-os .plate img{width:100%;height:100%;object-fit:cover}
 #hidaa .plate div{place-items:start center}#hidaa .plate img{width:60%;margin-top:7%;box-shadow:0 20px 70px #000c}
 #hidaa .plate div::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,#07070a 82%)}

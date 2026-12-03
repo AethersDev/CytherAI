@@ -21,6 +21,9 @@ read     Read on in the film's company: the film plays while any of it is in vie
          on the film's night and each system on paper (2026-12-01; all on paper from 2026-11-25), with no scene behind any of
          them, and each system's words and route are on show and what a pointer reaches, in the page's own order.
 plates   Each system's picture is there once the visitor reaches it, and a pointer on it opens the room its row's route names.
+         And what ADII's shows: on a phone the recording's Sign-off panel, its sentence and the investigator's line in view at 13 px
+         a line or more (the owner, 2026-12-03); in a wide window the whole frame. On a phone the whole frame had set that sentence
+         at about 4 px.
 anchor   An address naming a section (#principle, #adii, #awc-os, #cythercad) opens on it, its heading shown clear of the bar, and
          so does the address changing on the open page.
 bar      At the top, at every section and at the foot, *Talk to us* is what a pointer reaches, and pressing it opens the contact page.
@@ -56,7 +59,7 @@ skip     On every page, from its first paint, the first Tab is *Skip to content*
          phone HIDĀ's next stop is its 4:5 player, which the browser brings in with its foot on the window's, a fraction of a pixel past.
 texts    On each room with a film or a recorded run, in both languages, a laptop and a phone: the link in the player's caption,
          pressed, lands on the text's first words, clear of the header, its disclosure open (Arabic ADII's on the English room).
-contents On the brief, a laptop and a phone: each group's links stand together on one line (on the first build a phone's kept the first
+contents On the brief and its Arabic overview, a laptop and a phone (the overview's last link, the full brief in English, opens it): each group's links stand together on one line (on the first build a phone's kept the first
          beside the group's name and the rest under it), and each, pressed, brings its section's heading in clear of the header.
 targets  Each link or control a pointer takes outside a sentence is at least 24 × 24 CSS px (WCAG 2.2, 2.5.8).
 swap     The header takes its rows from the first paint: at the widths round where its words wrap (380 to 415 px in the glass bar; 424
@@ -250,6 +253,10 @@ def read(tab, origin):
             record("read", going and gone and not missed, page=lang, device=name, film_half_in_view_plays=going, out_of_view_stopped=gone, not_on_show=missed)
 
 
+# the part of ADII's frame its plate shows, in the frame's own pixels, and how many CSS px one of them takes
+SEEN = """(() => { const d = document.querySelector('#adii .plate div').getBoundingClientRect(), i = document.querySelector('#adii .plate img'), r = i.getBoundingClientRect(), k = i.naturalWidth / r.width;
+  const c = v => Math.round(Math.max(0, Math.min(i.naturalWidth, v)));
+  return {x0: c((d.left - r.left) * k), x1: c((d.right - r.left) * k), y0: c((d.top - r.top) * k), y1: Math.round(Math.max(0, Math.min(i.naturalHeight, (d.bottom - r.top) * k))), css_per_px: Math.round(100 / k) / 100}; })()"""
 def plates(tab, origin):
     loaded = "(i => !i || (i.complete && i.naturalWidth > 0))(document.querySelector('#%s .plate img'))"   # CytherCAD's is its record's figure, in type
     for lang, _ in LANGS:
@@ -261,6 +268,11 @@ def plates(tab, origin):
                     tab.js(f"document.querySelector('#{system} .plate div').scrollIntoView({{block: 'center', behavior: 'instant'}})")
                     ps.until(tab, loaded % system, 5)
                 shown, want = there and tab.js(loaded % system), tab.js(f"document.querySelector('#{system} a.route').pathname")
+                if system == "adii" and shown:   # which part of the 1,920 by 1,080 frame shows, and at what scale (source pixels)
+                    seen = tab.js(SEEN)
+                    sign_off = seen["x0"] <= 330 and seen["x1"] >= 880 and seen["y0"] <= 580 and seen["y1"] >= 715   # its sentence and the investigator's line
+                    whole = seen["x0"] <= 1 and seen["x1"] >= 1919 and seen["y0"] <= 1 and seen["y1"] >= 1079
+                    record("plates", sign_off and seen["css_per_px"] * 26 >= 13 if touch else whole, page=lang, device=name, system="adii, what shows", source_region=seen)
                 hit = there and press(tab, f"#{system} .plate a", touch)
                 for _ in range(40 if hit else 0):
                     if tab.js("location.pathname") == want:
@@ -328,7 +340,7 @@ NAV_PAGES = [p for p in (HERE.parent / "deploy.paths").read_text(encoding="utf-8
 
 
 def nav(tab, origin):
-    want = lambda page: ["/pages/brief.html", "/ar/about.html" if page.startswith("ar/") else "/pages/about.html", "/ar/contact.html" if page.startswith("ar/") else "/contact.html"]
+    want = lambda page: ["/ar/brief.html" if page.startswith("ar/") else "/pages/brief.html", "/ar/about.html" if page.startswith("ar/") else "/pages/about.html", "/ar/contact.html" if page.startswith("ar/") else "/contact.html"]   # an Arabic «ما نبنيه», the Arabic overview since 2026-12-03
     for spec in (DESK, PHONE, (320, 568, 2, True)):
         for page in NAV_PAGES:
             path = "/" + (page[: -len("index.html")] if page.endswith("index.html") else page)
@@ -513,17 +525,25 @@ def texts(tab, origin):
 
 def contents(tab, origin):
     for name, spec, touch in (("desktop", DESK, False), ("phone", PHONE, True)):
-        fresh(tab, spec, origin + "/pages/brief.html"); time.sleep(0.3)
-        ids = tab.js("[...document.querySelectorAll('.toc a')].map(a => a.hash.slice(1))")
-        if not ids:
-            record("contents", False, page="/pages/brief.html", device=name, links=0); continue
-        rows = tab.js("[...document.querySelectorAll('.toc li')].map(li => [...new Set([...li.querySelectorAll('a')].map(a => Math.round(a.getBoundingClientRect().top)))].length)")
-        record("contents", all(n == 1 for n in rows), page="/pages/brief.html", device=name, lines_per_group=rows)   # a group's links stand together
-        for i in ids:
-            tab.js(f"scrollTo(0, 0); document.querySelector(\".toc a[href='#{i}']\").scrollIntoView({{block: 'nearest'}})"); time.sleep(0.2)   # as a visitor finds it
-            on = press(tab, f".toc a[href='#{i}']", touch); time.sleep(0.6)
-            seen = tab.js(LANDED.replace("(document.getElementById(%s))", "(document.getElementById(%s).querySelector('h2'))") % json.dumps(i))
-            record("contents", on and seen["hash"] == "#" + i and seen["clear"] and seen["reached"], page="/pages/brief.html", device=name, section=i, pressed=on, landed=seen)
+        for brief in ("/pages/brief.html", "/ar/brief.html"):
+            fresh(tab, spec, origin + brief); time.sleep(0.3)
+            ids = tab.js("[...document.querySelectorAll('.toc a')].filter(a => a.pathname === location.pathname && a.hash).map(a => a.hash.slice(1))")
+            if not ids:
+                record("contents", False, page=brief, device=name, links=0); continue
+            rows = tab.js("[...document.querySelectorAll('.toc li')].map(li => [...new Set([...li.querySelectorAll('a')].map(a => Math.round(a.getBoundingClientRect().top)))].length)")
+            record("contents", all(n == 1 for n in rows), page=brief, device=name, lines_per_group=rows)   # a group's links stand together
+            broken = tab.js("[...document.querySelectorAll('main p [lang=en]')].filter(e => !/\\s/.test(e.textContent.trim()) && e.getClientRects().length > 1).map(e => e.textContent)")
+            record("contents", not broken, page=brief, device=name, names_split_across_lines=broken)   # a Latin name kept whole: on the first build «AWC-OS» broke at its hyphen
+            for i in ids:
+                tab.js(f"scrollTo(0, 0); document.querySelector(\".toc a[href='#{i}']\").scrollIntoView({{block: 'nearest'}})"); time.sleep(0.2)   # as a visitor finds it
+                on = press(tab, f".toc a[href='#{i}']", touch); time.sleep(0.6)
+                seen = tab.js(LANDED.replace("(document.getElementById(%s))", "(document.getElementById(%s).querySelector('h2'))") % json.dumps(i))
+                record("contents", on and seen["hash"] == "#" + i and seen["clear"] and seen["reached"], page=brief, device=name, section=i, pressed=on, landed=seen)
+            away = tab.js("(a => a && a.pathname)([...document.querySelectorAll('.toc a')].find(a => a.pathname !== location.pathname))")
+            if away:   # the Arabic overview's last word: the full brief, in English
+                tab.js("scrollTo(0, 0)"); time.sleep(0.2)
+                on = press(tab, f".toc a[href$='{away.rsplit('/', 1)[-1]}']", touch); ps.until(tab, f"location.pathname === {json.dumps(away)}", 5)
+                record("contents", on and tab.js("location.pathname") == away, page=brief, device=name, section="the full brief", pressed=on, opened=tab.js("location.pathname"))
 
 
 def targets(tab, origin):
@@ -531,7 +551,7 @@ def targets(tab, origin):
     front = ".top, .solid, .plain, .route, .mail, #replay, body>footer a, .wordmark"
     room = ".top, .solid, .plain, .toc a, body>footer a, .wordmark"
     for spec in (DESK, PHONE):
-        for path, what in (("/#principle", front), ("/ar/#principle", front), ("/contact.html", room), ("/ar/contact.html", room), ("/pages/brief.html", room), ("/ar/privacy.html", room), ("/ar/terms.html", room), ("/pages/about.html", room), ("/ar/about.html", room), ("/adii/", room), ("/ar/adii.html", room), ("/flat/", front), ("/ar/flat.html", front)):
+        for path, what in (("/#principle", front), ("/ar/#principle", front), ("/contact.html", room), ("/ar/contact.html", room), ("/pages/brief.html", room), ("/ar/brief.html", room), ("/ar/privacy.html", room), ("/ar/terms.html", room), ("/pages/about.html", room), ("/ar/about.html", room), ("/adii/", room), ("/ar/adii.html", room), ("/flat/", front), ("/ar/flat.html", front)):
             fresh(tab, spec, origin + path)
             small = tab.js(size % json.dumps(what))
             record("targets", not small, page=path, width=spec[0], below_24=small)
