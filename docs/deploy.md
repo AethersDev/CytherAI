@@ -3966,6 +3966,8 @@ The schedule matrix uses controlled play promises in a real Chrome document. Eac
 
 After recording the observations, `./verify.sh` passed. The checked artifact manifest matches the working `dist.sha256` byte for byte. The validator reports VALID structure and projection. The live-origin receipt is for the earlier release, so this candidate is NOT_CERTIFIED.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_3C9F37D479E83C01`), 87 of 87 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
