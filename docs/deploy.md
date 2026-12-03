@@ -4031,6 +4031,8 @@ Not observed: a real phone, an Arabic reader new to the site, Safari on a Mac. N
 The ink's and the settle's observations are recorded; nothing is committed or published, and the origin's observation follows the
 publish.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_D51E73F027D28BE6`), 88 of 88 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
