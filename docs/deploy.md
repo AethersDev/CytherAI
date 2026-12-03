@@ -3968,6 +3968,69 @@ After recording the observations, `./verify.sh` passed. The checked artifact man
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_3C9F37D479E83C01`), 87 of 87 served paths matching the artifact.
 
+## 5bc. What CytherAI builds, in Arabic; ADII's sign-off on a phone — 2026-12-03
+
+Build `D51E73F027D28BE6` (`#reading_ink_D51E73F027D28BE6`, `#film_settle_D51E73F027D28BE6`). It follows the live
+`3C9F37D479E83C01`, certified at `3db3796`, merged at `e109cab`.
+
+Two reviews, pasted by the owner on 2026-12-02 and 2026-12-03 with no words of their own. The first accepted §5ba's calls and put
+an Arabic product overview next. The second, the report on §5bb, kept that decision open and proposed one visual change, a crop
+of ADII's picture on a phone. Asked, the owner chose the crop on 2026-12-03 (*Crop on phones*).
+
+**1. What CytherAI builds, in Arabic.** All ten Arabic headers sent «ما نبنيه (EN)» to the English brief, whose language switch led
+to the Arabic front door: an Arabic reader had to leave the language to learn what CytherAI builds, or piece it together room by
+room. `ar/brief.html` is the brief in Arabic, as an overview. Every Arabic header's «ما نبنيه», every Arabic footer's «الموجز» and
+the Arabic About page's «ما تبنيه CytherAI ←» now lead there, and the English brief's language switch comes there; no other Arabic
+page links the English brief.
+- Its contents are the English brief's groups: «أنظمة CytherAI» (CytherCAD, SijilOS, حِداء), «أعمال المؤسس المنشورة» (MenuMind,
+  متتاليات باركر), «مشاريع الفرق» (ADII, AWC-OS). Then access, and «الموجز الكامل بالإنجليزية ←» to the full brief.
+- CytherCAD, HIDĀ, ADII and AWC-OS each say what they do, their status and their route in the Arabic front door's own words.
+  `tools/test-site.py` holds the two equal.
+- SijilOS, which has no room, has its own entry, with its status as the English brief states it: no certification, deployment or
+  pilot claimed.
+- Drafted from the English brief for the owner to refine: the page's opening, SijilOS, MenuMind, the Barker papers (one sentence;
+  their mathematics is left to the English brief and the repository) and access.
+- The overview is 4,116 px long at 390 by 844 and 3,823 px at 1366 by 820. The worker keeps it for offline reading, as it keeps the
+  English brief.
+
+**2. ADII's sign-off on a phone.** At phone size ADII's plate set the whole 1,920-pixel recording in about 350 CSS px, so *The AI
+that proposes a fix can't approve it.* stood about 4 px tall. At 620 px and under the plate now shows the recording's Sign-off panel
+at 3.1 times, from the same frame's own pixels: source x 294 to 914, y 491 to 724, at 0.57 CSS px a source pixel, so the sentence
+stands about 15 px tall, with the investigator who proposed the change under it. Wider windows keep the whole frame, at 0.30. The
+picture still opens ADII's room, where the whole frame stands. This revises the plate rule of 2026-12-01, under which each plate
+shows its room's frame, for ADII on a phone only.
+
+**Found while checking.** In the overview's opening paragraph «AWC-OS» broke at its hyphen across two lines on a phone. The
+overview's Latin names now stay whole, and `tools/probe-arrival.py` (`contents`) checks it. The same sweep over every Arabic page
+found older breaks, not fixed here: `gpt-6-sol` and `AGPL-3.0` on Arabic ADII, `fsl-cli` and `AL-BASEERA` on Arabic AWC-OS, and
+`mailto:` on the Arabic privacy page, there at 1366 px as well.
+
+**What it costs.** On a lean link a visitor who scrolls to the foot of the front door transfers 755,637 bytes in English and 725,546
+in Arabic, against 755,511 and 725,194 on the live build. On Both looked flat, with the instrument's plates, it is 794,991 and
+785,906, against 795,313 and 785,554. Every difference is under 400 bytes, and both builds were measured here with the same probes.
+The probes' bound is 1,000,000.
+
+**Checked.** `./verify.sh` passes (60 site laws). In Chrome:
+- `tools/probe-ink.py`: 5,834 element samples over 24 profiles, worst 4.99:1, the paper's label, as on the live build. There are 246
+  fewer samples than the live build's 6,080. Profile by profile, against §5ba's run, which also totalled 6,080: the Arabic header's
+  «(EN)» was its own element in each of a profile's sample windows (17 to 24 fewer in each Arabic profile), and ADII's shorter row on
+  a phone brings 2 or 3 more into the English phone profiles.
+- `tools/probe-arrival.py`: 428 rows pass. ADII's plate is read on both front doors (`plates`). The overview's contents land on their
+  sections, stand one group to a line and keep their names whole, and its last link opens the English brief (`contents`).
+- `tools/probe-settle.py`, `tools/probe-flat.py`, `tools/probe-return.py` (31 rows) and `tools/probe-interruptions.py` (124 of 124)
+  pass. The 24 pages log no console error on a laptop or a phone (48 loads).
+
+In the iOS Simulator's WebKit, which is not a phone, `tools/probe-ios.py` passes (44 rows), and its screenshots were looked at: ADII's
+sign-off readable in both languages, the Arabic header's «ما نبنيه» without «(EN)», nothing under the status bar.
+
+Each new check was seen to fail first, on `3C9F37D479E83C01`: the overview's and the crop's laws, the restated header, footer and
+language-pair laws, and the probe's `plates` and `contents` rows. The whole-name row failed first on this pass's own first build. One probe step was restated, not loosened: `nav` held an Arabic
+«ما نبنيه» to the English brief, and failed 36 rows on this build until it named the overview.
+
+Not observed: a real phone, an Arabic reader new to the site, Safari on a Mac. Not run, its subject unchanged: `tools/probe-turn.py`.
+The ink's and the settle's observations are recorded; nothing is committed or published, and the origin's observation follows the
+publish.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
