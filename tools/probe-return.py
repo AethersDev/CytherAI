@@ -45,8 +45,8 @@ previous_worker.add_argument("--from", dest="legacy", metavar="CACHE_FIRST_DIST"
 previous_worker.add_argument("--from-network-first", metavar="DIST", help="previous worker requests published HTML first")
 ARGS = ap.parse_args()
 DIST, OUT = Path(ARGS.dist).resolve(), Path(ARGS.out); OUT.mkdir(parents=True, exist_ok=True)
-FRONT, ROOMS = ("/", "/ar/"), ("/contact.html", "/ar/contact.html", "/pages/brief.html", "/pages/about.html", "/ar/privacy.html", "/adii/", "/ar/adii.html", "/flat/")
-CHANGED = ("css/film.css", "css/room.css", "css/flat.css", "js/film.js", "js/flat.js")
+FRONT, ROOMS = ("/", "/ar/"), ("/contact.html", "/ar/contact.html", "/pages/brief.html", "/pages/about.html", "/ar/privacy.html", "/adii/", "/ar/adii.html")
+CHANGED = ("css/film.css", "css/room.css", "js/film.js")
 WHOLE = """({build: (document.querySelector('meta[name=build-hash]') || {content: null}).content, styled: getComputedStyle(document.documentElement).getPropertyValue('--ground').trim() !== '',
   scripted: !document.documentElement.classList.contains('no-js'), controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller)})"""
 rows, ok = [], True
@@ -200,8 +200,11 @@ def anchor(origin, was, new, next_dir):
     v = Visitor(origin, ["/adii/"])
     publish(next_dir)
     v.open("/#adii"); time.sleep(0.5)
-    top, edge = v.tab.js("[document.querySelector('#adii h3').getBoundingClientRect().top, document.querySelector('.bar').getBoundingClientRect().bottom]")
-    record("anchor", edge - 1 <= top < edge + 120, address="/#adii", heading_top=round(top), bar_foot=round(edge))
+    # where the page's own scroll padding puts the section, not a distance from the bar to its heading: until 2026-12-03 the heading
+    # was held under 120 px below the bar, and the row's own border, once ADII followed another row, took it 0.3 px past
+    top, put, edge = v.tab.js("""(s => [s.getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      - parseFloat(getComputedStyle(s).scrollMarginTop), document.querySelector('.bar').getBoundingClientRect().bottom])(document.querySelector('#adii'))""")
+    record("anchor", abs(top - put) <= 1.5 and top >= edge - 1, address="/#adii", section_top=round(top, 1), where_the_page_puts_it=put, bar_foot=round(edge))
     w = v.open("/adii")
     record("anchor", v.tab.js("location.pathname") == "/adii/" and whole(w, new), address="/adii", landed=v.tab.js("location.pathname"), build=w["build"])
     v.close()

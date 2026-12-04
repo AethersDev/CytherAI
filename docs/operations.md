@@ -96,11 +96,12 @@ No repository change settles these. Until each is done, the handover is complete
 13. **What the About page leaves out, by your direction** (2026-11-06): a photo, the company's stage and registration, and a
     careers section. An investor or candidate will ask for them, and only you can give them. The legal name also fills the
     first gap in item 12.
-14. **The systems' order.** The home page shows ADII, AWC-OS, then CytherCAD, while the brief leads with CytherCAD. The page says which is
-    which in words (each system's status); changing the order was a re-render until 2026-11-25; it is now three sections moved on two pages and the rooms' numbers.
-15. **Both looked flat under your own finger** (`docs/deploy.md` §5ai). Nothing here has swiped it on WebKit or a real phone: try
-    the glass, and a scroll past it, upright and on its side. A swipe that starts on the glass lifts it by design, and one beside it
-    scrolls. If that catches people in practice, the alternatives are in §5ai; each costs new words on the page.
+14. **The systems' order** is settled: since 2026-12-03 both front doors lead with CytherCAD, SijilOS and HIDĀ, as the brief
+    does, then the two team projects (§5bd).
+15. **STILL's end card** (`docs/deploy.md` §5be). The mark and the name are the identity's own files, but the name stands at about a
+    quarter of the size the stacked logo gives it, and closer to the mark; the study's `finish.py` says the mark *settles into the
+    CytherAI lockup*, and the stacked layers it renders are not used. Either the card is meant (then that sentence and the unused
+    layers go) or it becomes the lockup. And hear the film's sound on your own phone and laptop: nothing here has.
 
 ## After a publish
 

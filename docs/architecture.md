@@ -5,11 +5,12 @@ must move together when the site changes. The repository is a zero-dependency
 static site: source HTML, CSS, and JavaScript are served directly. There is no
 framework, package graph, bundle, or server application.
 
-The homepage is **the film** (since 2026-10-12; since 2026-11-23 Nightfall, 15.125 seconds, where a twelve-second film
-stood: `backup/front-door-film-v1/`), rendered offline and
-silent, with its statement as HTML over it; then, in the page's own flow (since 2026-11-25), the principle on the film's
-night, the four systems on the identity's paper, each with its words, its condition, one route into its evidence and a
-frame of that evidence, and the invitation over the film's first frame (since 2026-12-01; all on paper until then). From 2026-10-20 until then a second scene, the passage, went on under the scroll (`backup/passage-v1/`). Its
+The homepage is **the film** (since 2026-10-12; since 2026-12-03 STILL, 46 seconds with sound, the owner's film of the mark,
+where Nightfall stood from 2026-11-23, `backup/nightfall-v1/`, and a twelve-second film before it, `backup/front-door-film-v1/`),
+with its statement as HTML beside it, on the identity's paper; then, in the page's own flow (since 2026-11-25), on the same
+paper, the principle, the systems, each with its words, one route into its evidence and a frame of that evidence, and the
+invitation beside the film's instrument at rest (from 2026-12-01 to 2026-12-03 the principle and the invitation stood on
+Nightfall's night). From 2026-10-20 until then a second scene, the passage, went on under the scroll (`backup/passage-v1/`). Its
 predecessors are retired whole, each a verbatim snapshot with every verifier that established its laws and its own
 `verify.sh`: **THE UNHAPPENED** to `backup/unhappened-v1/` (commit `011ffd0`; this guide as
 it stood for it is `git show 011ffd0:docs/architecture.md`), **the drawing set** to
@@ -21,19 +22,13 @@ nothing of their design is carried into the front door.
 
 ```mermaid
 flowchart TD
-  I["index.html — the film's statement; the principle on its night, the four systems on paper, the invitation in its room"] --> CSS2["css/film.css"]
-  I --> F["js/film.js — the film, the worker"]
-  F --> MED["film/ — two films, each with its first frame and its last"]
+  I["index.html — the statement beside the film; the principle, the systems and the invitation on paper"] --> CSS2["css/film.css"]
+  I --> F["js/film.js — the film, its sound, the worker"]
+  F --> MED["film/ — the film, its first frame, its last and its instrument at rest"]
   F --> SW["sw.js registration"]
-  RF["Nightfall: the study, outside the repository"] -.-> MED
+  RF["STILL: the study, outside the repository"] -.-> MED
 
   RM["the rooms: adii/, awc-os/, cythercad/, their ar/ counterparts, the contact pages, pages/*.html, 404.html"] --> ROOM["css/room.css"]
-
-  FN["flat/index.html, ar/flat.html — Both looked flat"] --> CSS2
-  FN --> ECSS["css/flat.css"]
-  FN --> EJS["js/flat.js — the sequence under the scroll, its words, its stills"]
-  EJS --> EMED["flat/media/ — the sequence by orientation, its stills, the instrument's plates"]
-  RE["tools/render-flat.py · tools/encode-flat.py (Blender and ffmpeg, offline; every fringe computed)"] -.-> EMED
 
   M["js/manifest.js — the record (no page loads it)"] --> B["js/instrument.js — the boundary engine (no page loads it)"]
   B --> TB["tools/test-boundary.js"]
@@ -48,7 +43,7 @@ flowchart TD
 ```
 
 The front door loads one stylesheet and one deferred script, both with SRI; `js/film.js` reads no module and publishes
-nothing. It is the same whatever the device's theme, a dark film at the head of a page on paper (the identity's paper and ink: its footer since 2026-11-23, its header too until that became a bar of smoked glass on every page on 2026-12-01, the four systems under the film since 2026-11-25, between the film's night under the principle and at the invitation since 2026-12-01; the rooms are on that paper whole): light mode (`js/theme.js` and the header's switch) retired on
+nothing. It is the same whatever the device's theme, the identity's paper and ink throughout since 2026-12-03, round a film in that paper's own light (from 2026-11-23 a dark film at the head of a page on paper: its footer from that day, its header too until that became a bar of smoked glass on every page on 2026-12-01, the systems under the film since 2026-11-25, between the film's night under the principle and at the invitation from 2026-12-01; the rooms are on that paper whole): light mode (`js/theme.js` and the header's switch) retired on
 2026-10-20 to `backup/theme-switch-v1/`. No page loads the two record modules (THE EXCEPTION, the
 last that did, retired on 2026-10-16 to `backup/exception-v1/`): the projector and the verifiers
 run them under jsc, the manifest first. Their public surface is an inventory
@@ -57,7 +52,6 @@ run them under jsc, the manifest first. Their public surface is an inventory
 | Module | Public API | Loaded by | Responsibility |
 |---|---|---|---|
 | `js/film.js` | — | `index.html`, `ar/index.html` | The film (source by orientation, its first frame until it plays, `still()`, `GUARD`, `STALL`, and stopped once out of view), `sw.js` registration and `take-over`; the films and the worker resolve against the site's root, so `ar/` shares them; DOM wiring behind `typeof document` |
-| `js/flat.js` | — | `flat/index.html`, `ar/flat.html` | Both looked flat: the scroll's moment through its stretches, one seek at a time, its words' windows, stills on a lean link (`lean`, as `js/film.js`), a new viewport keeping the moment in the film and the reader's place past it, the sequence downloaded whole, the stills that stand in; the instrument (WebGL2): each pixel's ray traced through the glass to the steel, the stack's reflectance computed there (the renderer's constants and matrices, held to it under jsc), five plates blended at it, drawn only when pressed; DOM wiring behind `typeof document`, so it loads under jsc |
 | `js/manifest.js` | `CytherManifest` | no page (jsc) | The public manifest: `project` (the `data-m` facts, for the projector), `MANIFEST`, `VALIDATION`, `CANON`, `ADMISSION_NONCE`, `CHECKSUM` for the verifiers and the derived assets (`tools/canon.py`) |
 | `js/instrument.js` | `CytherInstrument` | no page (jsc) | The boundary engine: `biEngine`, `audit` and `judge`, for the verifiers. Pure, DOM-free; `tools/test-boundary.js` pins the seed-02 stream |
 
@@ -65,18 +59,17 @@ run them under jsc, the manifest first. Their public surface is an inventory
 
 | Path | Role | Public artifact? | Change rule |
 |---|---|---|---|
-| `index.html` | The film's statement; the principle on its night, ADII, AWC-OS, CytherCAD and HIDĀ on paper, each with a frame of its evidence, and the invitation over the film's first frame | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints the record's one figure and its date, projected, and no other (`tools/test-projection.py`) |
+| `index.html` | The statement beside the film; on paper, the principle, the five systems, each with its route and (but SijilOS) a frame of its evidence, and the invitation beside the film's instrument at rest | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints the record's one figure and its date, projected, and no other (`tools/test-projection.py`) |
 | `ar/index.html`, `ar/contact.html`, `ar/adii.html`, `ar/awc-os.html`, `ar/cythercad.html` | The front door, the contact page and each system's evidence, in Arabic (AWC-OS with its Arabic film and text; ADII's run and CytherCAD's record in their original English) | Yes | Every HTML byte moves the build identity; the Arabic front door keeps the English one's film, sections, routes and figures (`tools/test-site.py`) |
 | `fonts/` | IBM Plex Sans Arabic 300 and 400, with its licence | Yes | Shipped unmodified (the licence reserves the name "Plex"); precached |
 | `css/film.css`, `js/film.js` | The front door's style and its script | Yes | Hashed (SRI); a change requires `./generate-integrity.sh` and re-stamping; reading ink over the film is a browser observation (CY-SEM-003) |
-| `film/` | The two films, each with its first frame (shown until it plays) and its last (shown when it will not) | Yes | Nightfall is encoded from its study's frames, outside the repository (`docs/asset-promotion-log.md`, IMG-027); every file the page names ships and every shipped file is named (`tools/test-site.py`) |
-| `flat/`, `css/flat.css`, `js/flat.js` | Both looked flat (2026-10-25): its page, its sequence in both orientations, the stills that stand in for it and the instrument's plates; the Arabic page is `ar/flat.html` | Yes (the reviewed set) | Rendered by `tools/render-flat.py` (the scene is the script) and joined by `tools/encode-flat.py`, which reads the stills from `js/flat.js`; a new file under `flat/` ships once named in `REVIEWED_PUBLICATION`, and every media file the script names ships, and back (`tools/test-site.py`); the stylesheet and the script are hashed (SRI); `tools/probe-flat.py` is its browser check |
+| `film/` | The film (`still.mp4`, one 4:5 master for every window), its first frame (shown until it plays), its last (shown when it will not) and its instrument at rest (beside the invitation) | Yes | STILL is encoded from the owner's delivery, outside the repository (`docs/asset-promotion-log.md`, IMG-034); every file the pages and the script name ships and every shipped file is named (`tools/test-site.py`) |
 | `js/manifest.js`, `js/instrument.js` | The record and the boundary engine | No | Loaded by no page; the corpus binds their paths (`record_hash`, `kernel_hash`), so a change re-stamps |
 | `css/room.css` | The rooms (2026-10-21): the front door's type, tokens, lockup and footer for the pages a visitor reaches from it | Yes | Hashed (SRI) and precached; its tokens must stay the front door's and its inks hold (`tools/test-site.py`, the rooms law); its rule for *Skip to content*, every page's first stop since 2026-12-02, is `css/film.css`'s to the character (`tools/test-site.py`, `test_a_keyboard_can_pass_the_header`) |
 | `contact.html` | The contact room: three plain questions composed into one email draft for the visitor's own email app, the draft copied whole when no app opens or carried to Gmail or Outlook on the web by a link the visitor follows, and a way back through the history, in the page's one inline script | Yes | Preserve the explicit `mailto:`/no-backend semantics unless hosting changes; never claim a message was sent; edit the script and its CSP hash follows |
 | `pages/` | Brief and legal pages | Yes | Share navigation and CSS; the privacy policy and the terms have Arabic versions in `ar/`, held to them by `tools/test-site.py`, so a change to one is a change to both |
 | `assets/` | Promoted deterministic images and icons | Selected files | Record provenance in `docs/asset-promotion-log.md`; add to `deploy.paths`; precache only if offline-critical |
-| `tools/` | Generators, Both looked flat's Blender render scripts and zero-dependency test programs | No | Generators must reproduce committed bytes; tests must fail nonzero; a new harness file is added to `IDENTITY_COVERAGE` |
+| `tools/` | Generators and zero-dependency test programs | No | Generators must reproduce committed bytes; tests must fail nonzero; a new harness file is added to `IDENTITY_COVERAGE` |
 | `vaic/` | The VAIC-0 obligation corpus (`v3`, superseding `v2` and through it `v1` and `v0`, all kept as history), evaluator matrix, evidence ledger, release dispositions | No | Receipts append; admitted receipts are immutable across every lineage (`tools/test-vaic.py`) |
 | `docs/` | Deployment contract and release record, asset provenance, architecture, the history rewrite | No | Evidence and operational instructions, never origin content |
 | `backup/` | The record: the retired front doors whole with their verifiers, the design studies (`prototype/`, `newC3/`), the trajectory engine and its runner, the build plan of instrument-v1; indexed in `backup/README.md` | No | Historical record only; retire here, never delete, never deploy, never import from |
@@ -90,11 +83,11 @@ run them under jsc, the manifest first. Their public surface is an inventory
 `js/film.js` runs once the document is parsed.
 
 1. It removes `no-js` once it has run to its end, which is what the probes read (`tools/probe-settle.py`); no rule draws on it
-   since the passage retired, so an engine that throws keeps the stage's dark ground under the statement. The statement and its two links need no script: the markup shows them (`.landing.on`) from the first paint, over the film, the `h1` and its links exposed to everyone from the start (until 2026-11-05 they waited for the film's 10.6th second). The film's text alternative is
+   but the film's waiting frame, so an engine that throws keeps the frame the film opens on beside the statement. The statement and its two links need no script: the markup shows them (`.landing.on`) from the first paint, beside the film, the `h1` and its links exposed to everyone from the start (until 2026-11-05 they waited for the film's 10.6th second). The film's text alternative is
    a `.sr` paragraph before it. The header's mark is the CytherAI logo, one image of
    `assets/logo/cytherai.svg`, the sheet's own, light on the header's smoked glass since 2026-12-01 (`tools/render-mark.py`; `cytherai-ink.svg`, the identity's ink, was the paper header's and is the Arabic card's, in the tree, not served); `tools/test-site.py` holds every header to it and it to the computed mark.
-2. It picks the film and its poster by orientation (`film/nightfall-landscape.mp4` or
-   `film/nightfall-portrait.mp4`) and plays it muted. Reduced motion, and a request to save data or a connection the browser calls 2G or estimates under 1 Mbit/s, skip straight to the still state with *Play the film* and download no film (the latter three no worker either: never "3g" by itself, `docs/deploy.md` §5ag, §5ai); a refused play, a media error, or no
+2. It plays the film, one master for every window (`film/still.mp4`), muted; a press of *Turn sound on* turns its sound on, and
+   only that press changes it (until 2026-12-03 Nightfall, silent, by orientation). Reduced motion, and a request to save data or a connection the browser calls 2G or estimates under 1 Mbit/s, skip straight to the still state with *Play the film* and download no film (the latter three no worker either: never "3g" by itself, `docs/deploy.md` §5ag, §5ai); a refused play, a media error, or no
    start within `GUARD` (6 s) does the same. The button says *Play the film* until the film has played on the page and *Replay*
    after (2026-11-28; until then *Replay* for a film that had never played too). While the film plays, or waits to,
    the same button says *Stop the film* and a press settles it at once, the focus still on the button (2026-12-01, the
@@ -235,14 +228,12 @@ muted inline autoplay and VoiceOver.
   figure in one and not the other fails `tools/test-site.py`; a figure is the projector's (`data-m`) on both. Neither
   link-preview card carries the statement since 2026-11-24: the English is the identity kit's image and the Arabic its line in Arabic.
 - Add a token: give it a value in `:root` in `css/film.css`; the ink law reads it. The front door has one theme.
-- Change the film: Nightfall is not rendered here. Its scene, its two locked masters and their frames are the study's
-  (`~/Desktop/cyther-studies/cyther-rod/nightfall/`, outside the repository); what `film/` serves is a lighter encode of those
-  frames, made so that a first visit on a slow link reaches the ending, with the masters' last frames as posters
-  (`docs/asset-promotion-log.md`, IMG-027, gives the encoder's settings; `docs/deploy.md` §5ao, the playback it was chosen on).
-  Replace `film/nightfall-<orientation>.mp4` and its poster together, record their digests, regenerate integrity, and observe
-  reading ink again: the ground under the statement has changed. The film the front door showed until 2026-11-23 is
-  `backup/front-door-film-v1/`. Its first frame, `film/nightfall-<orientation>-open.jpg`, is the encode's own:
-  `ffmpeg -i film/nightfall-<orientation>.mp4 -frames:v 1 -q:v 3 film/nightfall-<orientation>-open.jpg`.
+- Change the film: STILL is not rendered here. Its scene, its sound and its delivery are the owner's study
+  (`~/Desktop/cyther-studies/cytherai/still/`, outside the repository); what `film/` serves is a web encode of the delivery
+  with its first and last frames and its cover frame, the instrument at rest (`docs/asset-promotion-log.md`, IMG-034, gives
+  every command). Replace `film/still.mp4` and its frames together, record their digests, regenerate integrity, and observe
+  reading ink and the settle again. The films the front door showed before are `backup/nightfall-v1/` (2026-11-23 to
+  2026-12-03) and `backup/front-door-film-v1/`.
 - Change the mark: never by hand. `python3 tools/render-mark.py` writes the logo, the icon, the favicon and the app icons
   (and stops unless the computed mark is the drawn one); record the digests in `docs/asset-promotion-log.md` (IMG-021,
   IMG-022), re-render the three cards the site renders (`tools/render-og-film.py ar`, `flat`, `flat-ar`) and run `generate-integrity.sh`.

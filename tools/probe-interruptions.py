@@ -89,18 +89,17 @@ def main():
                     browser.until(tab, "document.body.dataset.state === 'still'", 8)
                     check("unstarted attempt times out", path, "still", tab.js("document.body.dataset.state"))
 
-                    # A stop is waiting for its decoded portrait still. Rotate, restart, then deliver
-                    # the old decodes. The current video must keep the new landscape source.
+                    # The page opens still here (reduced motion). Play, Stop: the stop is waiting for its decoded still. Play
+                    # again, then deliver the old decode: the playing film keeps its source (until 2026-12-03 a phone was turned
+                    # before the second play, Nightfall having a film for each way up).
                     tab.load(origin + path)
                     tab.js("""window.framesWaiting=[];
                         HTMLImageElement.prototype.decode = () => new Promise(r=>framesWaiting.push(r));
                         const button=document.querySelector('#replay');
-                        button.click(); button.click();""")
-                    tab.emulate(844, 390, 1, True, True)
-                    browser.until(tab, "document.querySelector('video').poster.endsWith('landscape.jpg')", 2)
-                    tab.js("button.click(); framesWaiting.forEach(done=>done())")
-                    check("rotate after Stop before poster decode", path, True,
-                          tab.js("document.querySelector('video').src.endsWith('nightfall-landscape.mp4')"))
+                        button.click(); button.click(); button.click(); framesWaiting.forEach(done=>done())""")
+                    time.sleep(.25)
+                    check("play again before the stopped frame decodes", path, [True, "film"],
+                          tab.js("[document.querySelector('video').src.endsWith('/film/still.mp4'),document.body.dataset.state]"))
                     tab.emulate(390, 844, 1, True, False)
                     tab.load(origin + path)
                     browser.until(tab, "document.querySelector('video').currentTime > 0", 4)
@@ -115,7 +114,7 @@ def main():
                     tab.send("Network.setBlockedURLs", urls=["*film.js*"])
                     tab.load(origin + path)
                     check("film script unavailable", path, [True, True], tab.js("""[
-                        getComputedStyle(document.querySelector('.stage')).backgroundImage.includes('nightfall-portrait'),
+                        getComputedStyle(document.getElementById('film')).backgroundImage.includes('/film/still'),
                         document.elementFromPoint(...(()=>{let r=document.querySelector('.landing .solid').getBoundingClientRect();
                             return [r.x+r.width/2,r.y+r.height/2]})()) === document.querySelector('.landing .solid')]"""))
                     tab.send("Network.setBlockedURLs", urls=[])

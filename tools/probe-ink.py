@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """CY-SEM-003, reading ink over the film and on the paper: WCAG 2.1 contrast of each reading element's computed ink against
 every ground pixel at its glyph support, on both front doors (/ and /ar/), under a dark and a light device setting (the
-front door is the same in both), at six viewports: the statement stands over every frame, and each frame's crop differs (a laptop's, a
-short phone's and a phone on its side each put it over something bright, 2026-11-05).
+front door is the same in both), at six viewports. Since 2026-12-03 the statement stands beside the film, STILL, on paper; until
+then it stood over every frame of Nightfall, and each frame's crop differed (a laptop's, a short phone's and a phone on its
+side each put it over something bright, 2026-11-05). The declared seconds sample each of STILL's four parts.
 
 The built artifact is served as the origin root by a server that answers byte ranges (the films must seek) and opened in
 headless Chrome over the DevTools Protocol, no served file edited: play() is stubbed to resolve without playing, so
@@ -15,9 +16,10 @@ beneath it, text-shadow and darkening included) and with every fill #FF00FF: gly
 in a channel. The page's CSP is bypassed for the probe's capture style only. What the fixed header covers of an element is
 not on show, and its box starts where the header ends: until 2026-11-24 the header's own glyphs there were measured in the
 covered element's ink (against the dark header that passed; against the paper one a hidden paragraph read 1.45:1,
-tools/probe-flat.py). An element with no glyph on show is left out only where the window or the header cuts its box (the film's
-text alternative, clipped to nothing; a paragraph whose last padding alone is in view): wholly in view, it stops the run
-unmeasured, since until the audit of 2026-10-29 was acted on words that something covered left the sample unsaid
+tools/probe-flat.py). An element with no glyph on show is left out only where it is clipped to nothing (the film's text
+alternative, for a screen reader: under Nightfall its box stood above the window and was left out by that alone, until STILL put it
+in view on 2026-12-03) or where the window or the header cuts its box (a paragraph whose last padding alone is in view): wholly in
+view, it stops the run unmeasured, since until the audit of 2026-10-29 was acted on words that something covered left the sample unsaid
 (tools/test-probes.py).
 
 Bound: >= 4.5:1 at every glyph-support pixel of every fully opaque reading element, its ink alpha-composited.
@@ -41,7 +43,7 @@ SAID = {"harness_version": hashlib.sha256(Path(__file__).read_bytes()).hexdigest
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGES = (("/", ""), ("/ar/", "ar/"))
 VIEWPORTS = ((1440, 900, 1, False), (1280, 720, 1, False), (844, 390, 2, True), (390, 844, 3, True), (375, 667, 2, True), (320, 844, 2, True))
-SECONDS = (1.0, 2.0, 3.0, 4.2, 5.0, 5.8, 6.6, 8.0, 197 / 24, 205 / 24, 9.0, 9.9, 11.0, 12.0, 13.0, 15.0)
+SECONDS = (1.0, 5.0, 9.0, 13.0, 17.0, 19.0, 23.0, 27.0, 32.0, 37.0, 41.0, 45.0)   # Nightfall's, until 2026-12-03: 1.0 to 15.0, sixteen
 BOUND, SUPPORT, INF = 4.5, 64, float("inf")
 
 HOLD = ("HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };"
@@ -63,7 +65,8 @@ ELEMENTS = r"""JSON.stringify((bar => [...document.querySelectorAll('body *')].f
   if (cs.visibility !== 'visible' || op < 0.99 || r.width < 1 || r.bottom - top < 1 || r.bottom < 0 || top > innerHeight || r.right < 0 || r.left > innerWidth) return [];
   return [{ element: e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : ''),
             text: e.textContent.trim().slice(0, 40), ink: cs.color, x: r.left, y: top, w: r.width, h: r.bottom - top,
-            whole: top === r.top && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }]; }))(
+            whole: top === r.top && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth,
+            clipped: /absolute|fixed/.test(cs.position) && cs.clip === 'rect(0px, 0px, 0px, 0px)' }]; }))(
   [...document.querySelectorAll('.bar')].find(b => getComputedStyle(b).position === 'fixed')))"""
 # the footer's text wholly in the viewport (its box may overhang it by a fraction of a pixel): its reading ink is
 # measured with the page's foot
@@ -197,7 +200,7 @@ def measure(name, w, h, dpr, shots):
             vals.sort()
             out.append({"element": e["element"], "text": e["text"], "ink": ink, "glyph_px": len(vals),
                         "min": round(vals[0], 2), "p01": round(vals[max(0, int(len(vals) * 0.01) - 1)], 2)})
-        elif e["whole"]:
+        elif e["whole"] and not e["clipped"]:
             broken(f"{name}: {e['element']} {e['text']!r} is wholly in view and shows no glyph: covered, or not painted")
     return out
 
