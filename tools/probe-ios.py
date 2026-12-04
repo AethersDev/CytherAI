@@ -7,8 +7,8 @@ iOS Safari offers no CDP, so a throwaway copy of the artifact carries a script t
 worker is emptied (a reused port must not answer from an old cache). Its presses are a script's, since the simulator takes no
 scripted touch; hit-testing is reported beside them. The first load after a boot measures the boot, and is not judged.
 
-film     The statement and links shown, the film playing behind them at real time, the bar fixed and what a pointer reaches, no
-         error; then the still state.
+film     The statement and links shown, the film playing beside them at real time, the bar fixed and what a pointer reaches, no
+         error; then the still state (by 50 s: STILL runs 46; Nightfall, until 2026-12-03, 15, read at 18).
 rest     With the film over, the frame holds: the middle of two screenshots four seconds apart differs by at most HOLD levels,
          on each of TRIALS loads. No script can see this: until 2026-11-05 a clip reported itself paused at 0 and went on showing
          frames on 8 of 10 loads (the passage, retired on 2026-11-25; Both looked flat's is sought after its pause, and held below).
@@ -19,10 +19,7 @@ status   Opened on the principle, a system or a room's section, nothing of the p
          of that edge since 2026-12-01, and on the first build of it *Play the film* stood over the Wi-Fi and battery marks at the
          principle's address, and the principle's headline under the clock at a system's. Read on a phone with a notch or an
          island, whose status area is at least 5.6% of the screen's height.
-press    *The four systems ↓* brings the principle in and, out of view, the film stops; the invitation's address is a mailto: link.
-flat     Both looked flat's frame holds at rest, as the film's does.
-glass    Its instrument, upright (the Simulator cannot be turned by a script, and takes no scripted finger, so this is geometry and style): ready, on
-         touch-action none, under the fixed bar, *Talk to us* what a pointer reaches, and the reading in view with the glass at the window's foot.
+press    *Explore our work ↓* brings the principle in and, out of view, the film stops; the invitation's address is a mailto: link.
 
 Writes <out-dir>/ios.json and the screenshots; exits 0 on PASS, 1 on FAIL.
 """
@@ -54,20 +51,6 @@ DIAG = r"""(function () {
     if (q.get('press')) setTimeout(function () { document.querySelector('.landing .solid').click(); setTimeout(function () { post('pressed'); }, 800); }, 1500);
   });
 })();"""
-GLASS = r"""addEventListener('load', function () {
-  var q = new URLSearchParams(location.search), c = document.getElementById('press'), tries = 0;
-  if (!q.get('glass')) return;
-  (function wait() {
-    c.parentElement.scrollIntoView({block: 'end'});   // its figure: the canvas is not laid out until it answers
-    if (!document.body.classList.contains('pressable') && tries++ < 60) return setTimeout(wait, 500);
-    setTimeout(function () {
-      var at = function (e) { var r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && (h === e || e.contains(h)); };
-      var x = new XMLHttpRequest(); x.open('POST', '/__report', false); x.setRequestHeader('Content-Type', 'application/json');
-      x.send(JSON.stringify({tag: q.get('t'), step: 'glass', ready: document.body.classList.contains('pressable'), touch: getComputedStyle(c).touchAction, bar: getComputedStyle(document.querySelector('.bar')).position,
-        talk: at(document.querySelector('.talk')), reading: at(document.getElementById('reading')), foot: Math.round(document.getElementById('reading').getBoundingClientRect().bottom), window: innerHeight, overflow: document.documentElement.scrollWidth - innerWidth}));
-    }, 700);
-  })();
-});"""
 
 
 class Reports(ps.Files):
@@ -92,7 +75,7 @@ def visit(origin, device, path, tag, steps):
     sim("openurl", device, origin + path)
     got = {}
     for step in steps:
-        end = time.time() + 45
+        end = time.time() + 60   # a report may come 44 s after the one before it (STILL's 46 s)
         while time.time() < end and step not in got:
             got.update({r["step"]: r for r in REPORTS if r["tag"] == tag})
             time.sleep(0.2)
@@ -128,10 +111,6 @@ with tempfile.TemporaryDirectory() as t:
         assert "connect-src 'none'" in s
         s = s.replace("connect-src 'none'", "connect-src 'self'")   # the copy's, so that the diagnostic script may report
         (d / page).write_text(s.replace('<script src="', '<script src="/__diag.js"></script>\n<script src="', 1), encoding="utf-8")
-    (d / "__glass.js").write_text(GLASS, encoding="utf-8")
-    for page in ("flat/index.html", "ar/flat.html"):
-        s = (d / page).read_text(encoding="utf-8")
-        (d / page).write_text(s.replace('<script src="', '<script src="/__glass.js"></script>\n<script src="', 1), encoding="utf-8")
     (d / "sw.js").write_text("", encoding="utf-8")
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), partial(Reports, directory=str(d)))
     httpd.daemon_threads = True
@@ -142,13 +121,13 @@ with tempfile.TemporaryDirectory() as t:
     for lang, base in (("en", "/"), ("ar", "/ar/")):
         for trial in range(TRIALS):
             tag = f"{lang}-film{trial}"
-            got = visit(origin, device["udid"], f"{base}?t={tag}&at=2,6,18,22", tag, ("2", "6", "18", "22"))
-            first, mid, end = got.get("2"), got.get("6"), got.get("18")
+            got = visit(origin, device["udid"], f"{base}?t={tag}&at=2,6,50,54", tag, ("2", "6", "50", "54"))
+            first, mid, end = got.get("2"), got.get("6"), got.get("50")
             passed = first and mid and end and first["statement"] and first["bar"] == "fixed" and first["talk"] and abs(mid["film"] - 6) < 1.5 and end["state"] == "still" and not end["errors"] and end["overflow"] <= 0
-            record("film", passed, page=base, at_2s=first and {k: first[k] for k in ("state", "statement", "bar", "talk", "film")}, film_at_6s=mid and mid["film"], at_18s=end and end["state"], errors=end and end["errors"])
-            moved = drift(OUT / f"{tag}-18.png", OUT / f"{tag}-22.png") if "18" in got and "22" in got else None
+            record("film", passed, page=base, at_2s=first and {k: first[k] for k in ("state", "statement", "bar", "talk", "film")}, film_at_6s=mid and mid["film"], at_50s=end and end["state"], errors=end and end["errors"])
+            moved = drift(OUT / f"{tag}-50.png", OUT / f"{tag}-54.png") if "50" in got and "54" in got else None
             record("rest", moved is not None and moved <= HOLD, page=base, trial=trial, moved_levels=moved, bound=HOLD)
-        for frag in ("principle", "adii", "awc-os", "cythercad", "hidaa"):
+        for frag in ("principle", "cythercad", "sijilos", "hidaa", "adii", "awc-os"):
             tag = f"{lang}-{frag}"
             got = visit(origin, device["udid"], f"{base}?t={tag}&at=3,7#{frag}", tag, ("3", "7"))
             a, b = got.get("3"), got.get("7")
@@ -163,17 +142,6 @@ with tempfile.TemporaryDirectory() as t:
         sim("openurl", device["udid"], f"{origin}{path}?t={lang}-room#paper"); time.sleep(7)
         sim("io", device["udid"], "screenshot", str(OUT / f"{lang}-room.png"))
         record("status", spread(OUT / f"{lang}-room.png") <= STATUS, page=path, frag="paper", spread_levels=spread(OUT / f"{lang}-room.png"), bound=STATUS)
-    for lang, path in (("en", "/flat/"), ("ar", "/ar/flat.html")):
-        for trial in range(TRIALS):
-            sim("terminate", device["udid"], "com.apple.mobilesafari"); time.sleep(0.5)
-            sim("openurl", device["udid"], f"{origin}{path}?trial={trial}")
-            time.sleep(9)   # no clock to tie it to, and none needed: it has no film to wait out
-            a, b = OUT / f"flat-{lang}{trial}a.png", OUT / f"flat-{lang}{trial}b.png"
-            sim("io", device["udid"], "screenshot", str(a)); time.sleep(4); sim("io", device["udid"], "screenshot", str(b))
-            moved = drift(a, b)
-            record("flat", moved <= HOLD, page=path, trial=trial, moved_levels=moved, bound=HOLD)
-        a = visit(origin, device["udid"], f"{path}?t={lang}-glass&glass=1", f"{lang}-glass", ("glass",)).get("glass")
-        record("glass", a and a["ready"] and a["touch"] == "none" and a["bar"] == "fixed" and a["talk"] and a["reading"] and a["foot"] <= a["window"] and a["overflow"] <= 0, page=path, **(a or {}))
     sim("terminate", device["udid"], "com.apple.mobilesafari")
     sim("shutdown", device["udid"])
     httpd.shutdown()

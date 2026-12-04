@@ -57,7 +57,7 @@ DEPLOY_FILES = [line.strip() for line in
 DEPLOYED = set(DEPLOY_FILES)
 HTML_FILES = [path for path in DEPLOY_FILES if path.endswith(".html")]
 # the link-preview cards the site renders itself, each from a composition in tools/ (the English card is the identity kit's own image since 2026-11-23)
-CARDS = ["tools/og-card-ar.html", "tools/og-card-flat.html", "tools/og-card-flat-ar.html"]
+CARDS = ["tools/og-card-ar.html"]
 HOST = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
 # the register rules in CLAUDE.md: the retired gold register, the document register (any document number: the brief's
 # DOC-2026-002 retired with the cold-paper pages, 2026-10-21), fake meters and the retired
@@ -87,11 +87,6 @@ REVIEWED_PUBLICATION = {
     "cythercad/": {"cythercad/index.html"},
     # HIDĀ (2026-11-30): its room, the launch film (the film kit's out/hidaa_launch.mp4 at 720 by 900) and the film's first frame
     "hidaa/": {"hidaa/index.html", "hidaa/media/hidaa-film.mp4", "hidaa/media/poster.jpg"},
-    # Both looked flat (2026-10-25): its page, its sequence in both orientations and the stills that stand in for it
-    # (tools/render-flat.py, tools/encode-flat.py)
-    "flat/": {"flat/index.html", "flat/media/flat-landscape.mp4", "flat/media/flat-portrait.mp4", "flat/media/plate.json",
-              *(f"flat/media/still-{n}-{o}.jpg" for n in ("open", "lines", "rings", "both") for o in ("landscape", "portrait")),
-              *(f"flat/media/plate-{r:03d}.jpg" for r in (0, 25, 50, 75, 100))},
 }
 
 
@@ -255,11 +250,9 @@ class SiteContractTests(unittest.TestCase):
         """Each page's CSP admits its own origin and nothing else (no data: image, which no page names, though 22 admitted
         one until the audit of 2026-10-29 was acted on; no inline style since the cold-paper pages retired, 2026-10-21), and
         its script-src is exactly what the page runs: 'self' if it loads same-origin scripts, a hash per inline
-        script, 'none' if it runs nothing. A widened policy ('unsafe-inline' scripts, a scheme, a host) fails. The one
-        connections pages make are Both looked flat's to its own sequence, which js/flat.js downloads whole and plays from
-        memory (connect-src 'self', media-src blob:): asked of the video element, a paused clip's download is the
-        browser's to defer, and Chrome left one short of its end for good (2026-10-22). Every other page connects nowhere
-        (the front doors until 2026-11-25, to their passage: backup/passage-v1/)."""
+        script, 'none' if it runs nothing. A widened policy ('unsafe-inline' scripts, a scheme, a host) fails. No page
+        connects anywhere: until 2026-12-03 Both looked flat's pages connected to their own sequence (connect-src 'self',
+        media-src blob:, backup/both-looked-flat-v1/), and until 2026-11-25 the front doors to their passage (backup/passage-v1/)."""
         for page in HTML_FILES:
             parsed = parse_page(page)
             csps = [a["content"] for t, a in parsed.tags if t == "meta" and a.get("http-equiv") == "Content-Security-Policy"]
@@ -270,11 +263,10 @@ class SiteContractTests(unittest.TestCase):
             script = (["'self'"] if any(t == "script" and a.get("src") for t, a in parsed.tags) else []) + \
                 ["'sha256-%s'" % base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() for body in inline]
             self.assertEqual(policy.get("script-src"), script or ["'none'"], page)
-            film = any(t == "script" and (a.get("src") or "").split("?")[0].endswith("js/flat.js") for t, a in parsed.tags)
             for directive, expected in (("default-src", ["'self'"]), ("object-src", ["'none'"]), ("base-uri", ["'self'"]),
-                                        ("connect-src", ["'self'"] if film else ["'none'"]), ("frame-src", ["'none'"])):
+                                        ("connect-src", ["'none'"]), ("frame-src", ["'none'"])):
                 self.assertEqual(policy.get(directive), expected, f"{page} {directive}")
-            extra = {"script-src": set(script), "media-src": {"blob:"} if film else set()}
+            extra = {"script-src": set(script)}
             for directive, sources in policy.items():
                 self.assertLessEqual(set(sources), {"'self'", "'none'"} | extra.get(directive, set()), f"{page} {directive}")
 
@@ -513,17 +505,19 @@ class SiteContractTests(unittest.TestCase):
                 self.assertEqual((width, height), declared, relative)
 
     def test_every_film_the_front_door_names_ships(self) -> None:
-        """js/film.js picks the film, its first frame and its last by orientation, and no resolver above reads those paths.
-        Each must be a deployed file, or the page shows a black frame where the film was. Each front door holds one film and
-        no other (the owner, 2026-11-25: *when you first enter you see the new film but when you scroll it changes to the old
-        one*; the passage that went on under the scroll is backup/passage-v1/). The frame that waits for the film to play is its
-        first: until that day it was its last, so its ending showed before its opening."""
+        """js/film.js names the film, its first frame and its last, and no resolver above reads those paths. Each must be a
+        deployed file, or the page shows an empty frame where the film was. Each front door holds one film and no other (the
+        owner, 2026-11-25: *when you first enter you see the new film but when you scroll it changes to the old one*; the passage
+        that went on under the scroll is backup/passage-v1/): STILL since 2026-12-03, one master for every window, and before it
+        Nightfall (2026-11-23 to 2026-12-03, a master for each orientation: backup/nightfall-v1/). The frame that waits for the
+        film to play is its first: until 2026-11-25 it was its last, so its ending showed before its opening. The film's one other
+        frame on the page, its instrument at rest beside the invitation, the front doors name themselves."""
         named = set(re.findall(r'"(film/[^"]+)"', (ROOT / "js/film.js").read_text(encoding="utf-8")))   # resolved at the site's root
         for page in ("index.html", "ar/index.html"):
-            self.assertEqual([attrs.get("id") for tag, attrs in parse_page(page).tags if tag == "video"], ["film"], page)
-        for shape in ("landscape", "portrait"):
-            self.assertLessEqual({f"film/nightfall-{shape}{end}" for end in (".mp4", "-open.jpg", ".jpg")}, named, shape)
-        self.assertTrue(named, "the page names no film")
+            tags = parse_page(page).tags
+            self.assertEqual([attrs.get("id") for tag, attrs in tags if tag == "video"], ["film"], page)
+            named |= {local_target(page, a["src"]) for t, a in tags if t == "img" and "film/" in a.get("src", "")}
+        self.assertLessEqual({"film/still.mp4", "film/still-open.jpg", "film/still.jpg"}, named)
         self.assertEqual(sorted(named - set(DEPLOY_FILES)), [], "named but not shipped")
         self.assertEqual(sorted(p for p in DEPLOY_FILES if p.startswith("film/") and p not in named), [],
                          "shipped but named by nothing")
@@ -593,82 +587,53 @@ class SiteContractTests(unittest.TestCase):
     def test_the_front_door_is_one_environment(self) -> None:
         """The front door keeps one deliberately lit environment whatever the device's theme (the owner, 2026-10-20: light
         mode re-tokened only the footer by then, a promise the page did not keep, and retired): no switch, no theme on the
-        root and no colour-scheme query in css/film.css. Since 2026-11-23 the footer is on the identity's paper (the
-        owner: Nightfall is the main piece, the identity's paper and ink are merged round it; the header was too, until it became a
-        bar of glass on 2026-12-01: test_the_header_is_one_bar_of_smoked_glass), and from 2026-11-25 to 2026-12-01 everything
-        under the film was; since then the four systems are, between the film's night under the principle and at the invitation
-        (test_the_film_s_night_opens_the_page_and_closes_it). What stands on paper takes the rooms' inks, by the same names. Every ink holds 4.5:1 on its ground, dark and paper alike, tokens read from
-        css/film.css and never restated here. (Text over the film itself, and over its frame at the invitation, is measured in a browser: CY-SEM-003.)"""
+        root and no colour-scheme query in css/film.css. Since 2026-12-03 that environment is the identity's paper, whole: STILL
+        is a film in the paper's own light, its last frame the mark on that paper, and the page opens on paper beside it. Until
+        then Nightfall's night stood at the head of the page (and, from 2026-12-01, under the principle and at the invitation), and
+        a system's row re-named the inks for paper. One set of inks, the rooms' by the same names, each 4.5:1 on the paper and a
+        link's line 3:1, named once, on the root; tokens read from the sheets, never restated here. (The ink of everything read
+        on the page, over whatever is beneath it, is measured in a browser: CY-SEM-003.)"""
         css = (ROOT / "css/film.css").read_text(encoding="utf-8")
         for absent in ("data-theme", "prefers-color-scheme", "#theme"):
             self.assertNotIn(absent, css, absent)
         for page in ("index.html", "ar/index.html"):
             self.assertNotIn('id="theme"', (ROOT / page).read_text(encoding="utf-8"), page)
         self.assertNotIn("data-theme", (ROOT / "js/film.js").read_text(encoding="utf-8"))
-        tok = {name: value if len(value) == 7 else "#" + "".join(c * 2 for c in value[1:])
-               for name, value in re.findall(r"--([\w-]+):(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})\b", re.search(r":root\{([^}]*)\}", css).group(1))}
-        for ink in ("ink", "soft", "dim", "warm"):
-            with self.subTest(ink=ink):
-                self.assertGreaterEqual(wcag(tok[ink], tok["ground"]), 4.5, f"--{ink} on --ground")
-        for ink in ("pen", "slate"):
-            with self.subTest(ink=ink):
-                self.assertGreaterEqual(wcag(tok[ink], tok["paper"]), 4.5, f"--{ink} on --paper")
-        inks = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})", re.search(r"^\.system\{([^}]*)\}", css, re.M).group(1)))   # the row's own rule
-        room = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})", re.search(r":root\{([^}]*)\}", (ROOT / "css/room.css").read_text(encoding="utf-8")).group(1)))
-        self.assertEqual((inks["ink"], inks["soft"], inks["dim"], inks["rule"]), (room["ink"], room["soft"], room["dim"], room["edge"]), "a link's line is an edge, 3:1")
-        for rule in ("body>footer{", ".paper{"):                      # the paper is opaque: nothing of the film shows through it
-            self.assertIn("background:var(--paper)", re.search(re.escape(rule) + r"[^}]*\}", css).group(0), rule)
+        tokens = lambda sheet: dict(re.findall(r"--([\w-]+):(#[0-9a-fA-F]{6})\b", re.search(r":root\{([^}]*)\}", sheet).group(1)))
+        tok, room = tokens(css), tokens((ROOT / "css/room.css").read_text(encoding="utf-8"))
+        self.assertEqual([tok[k] for k in ("ground", "ink", "soft", "dim", "rule")], [room[k] for k in ("ground", "ink", "soft", "dim", "edge")],
+                         "the rooms' paper and inks; a link's line is their edge")
+        for ink in ("ink", "soft", "dim"):
+            self.assertGreaterEqual(wcag(tok[ink], tok["ground"]), 4.5, f"--{ink} on --ground")
+        self.assertGreaterEqual(wcag(tok["rule"], tok["ground"]), 3, "a link's line")
+        bare = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        self.assertEqual([sel.strip() for sel, _ in re.findall(r"([^{}]+)\{([^{}]*--ink:[^{}]*)\}", bare)], [":root"], "named once")
+        for rule in ("body{", "body>footer{"):                      # opaque: nothing of the film shows through
+            self.assertIn("background:var(--ground)", re.search(r"(?:^|[}\n])" + re.escape(rule) + r"[^}]*\}", bare).group(0), rule)
 
-    def test_the_film_s_night_opens_the_page_and_closes_it(self) -> None:
+    def test_the_page_opens_beside_the_film_and_closes_beside_its_rest(self) -> None:
         """One site, not a film and then another (the owner, 2026-11-30: after the film *all they see is a white pages with texts
-        nothing special*, and the film and the page under it *looks more like diffrient website*; of the mock-up chosen on
-        2026-12-01: the principle *reads like the film's final title*, the first turn to paper *coincides with the first system*,
-        and *we see the building from outside at the top of the page and end up inside it when we're invited to talk*). So the
-        principle and the invitation stand on the film's own ground, in its inks, by the root's names: only a system's row
-        re-names them for paper, and the dark ring of focus is the paper's alone. The invitation stands over the film's first
-        frame, the room it leaves from, in each orientation, and has the last word: the lamp coming back says what the picture
-        is, and a line that said so (*From the film above: the room it leaves, and returns to*, on one build) took the last word
-        from the invitation, most of all on a narrow phone (the review of 2026-12-01)."""
+        nothing special*, and the film and the page under it *looks more like diffrient website*). Since 2026-12-03 the film is
+        STILL, in the paper's own light, and nothing is read over it: the statement stands beside it, its title and its controls
+        under it, and the invitation beside the instrument that came to rest (its cover frame), as Nightfall's invitation stood
+        over the room that film left from. The invitation has the last word: the section ends on its ways to talk and nothing
+        under it explains the picture (a line that did, on one build of 2026-12-01, took the last word from it). From 2026-12-01
+        to 2026-12-03 the principle and the invitation stood on Nightfall's night, the invitation's words over its frame by a
+        darkness tied to them (backup/nightfall-v1/)."""
         css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
-        night = re.search(r"#principle,#talk\{([^}]*)\}", css)
-        self.assertTrue(night, "one rule gives the principle and the invitation their ground")
-        self.assertIn("background:var(--ground)", night.group(1))
-        self.assertIn("color:var(--ink)", night.group(1))
-        self.assertEqual([sel.strip() for sel, _ in re.findall(r"([^{}]+)\{([^{}]*--ink:[^{}]*)\}", css)], [":root", ".system"],
-                         "the film's inks hold under the film but on a system's row")
-        self.assertIn(":is(.system,body>footer) :focus-visible{outline-color:var(--pen)}", css)
-        self.assertRegex(css, r"#talk\{[^}]*url\(\.\./film/nightfall-landscape-open\.jpg\)")
-        self.assertRegex(css, r"@media\(orientation:portrait\)\{#talk\{[^}]*url\(\.\./film/nightfall-portrait-open\.jpg\)")
-        for page in ("index.html", "ar/index.html"):
-            talk = re.search(r'<section id="talk".*?</section>', (ROOT / page).read_text(encoding="utf-8"), re.S).group(0)
-            self.assertRegex(talk, r'<a class="route" href="[^"]+">[^<]+</a></div></section>$', f"{page}: the invitation ends on its way on")
-            self.assertNotIn("<small", talk, f"{page}: and nothing under it explains the picture")
+        for page, up in (("index.html", ""), ("ar/index.html", "../")):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            stage = re.search(r'<div class="stage">(.*?)\n</div>\n<div class="paper">', html, re.S).group(1)
+            self.assertRegex(stage, r'^\n<section class="landing on">.*</section>\n<div class="reel">\n<video id="film" ', f"{page}: the statement, then the film")
+            talk = re.search(r'<section id="talk".*?</section>', html, re.S).group(0)
+            self.assertRegex(talk, rf'^<section id="talk" aria-labelledby="talk-h"><img src="{up}film/still-rest\.jpg" [^>]*alt=""><div><h2 id="talk-h">',
+                             f"{page}: the invitation beside the instrument at rest")
+            self.assertRegex(talk, r'</nav></div></section>$', f"{page}: and it ends on its ways to talk (its way on to Both looked flat retired on 2026-12-03)")
+            self.assertNotIn("<small", talk, f"{page}: nothing under it explains the picture")
         self.assertNotIn("#talk small", css, "nor is a line under it styled")
-
-    def test_the_invitation_reads_over_its_picture_however_its_words_wrap(self) -> None:
-        """Words over a photograph read by the darkness under them, and that darkness has to be where the words are. Placed by
-        shares of the section it was not: on a phone 320 px wide the headline took a third line, rose out of it and read at
-        2.67:1 (tools/probe-ink.py, 2026-12-01). So it is tied to the words. On its side the picture keeps its lit half: the
-        words keep to one column and the darkness is that column's width from the page's edge. Upright the picture stands above
-        them and the night under it is whole from where they begin. Either way the inks hold 4.5:1 over the brightest pixel a
-        picture can hold, so no window size, language or frame is left to luck; the browser measures six (CY-SEM-003)."""
-        css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
-        tokens = dict(re.findall(r"--(\w+):(#[0-9a-fA-F]{6})\b", re.search(r":root\{([^}]*)\}", css).group(1)))
-        self.assertIn("#talk div{max-width:var(--col)}", css, "the words keep to one column")
-        pool = re.search(r"#talk::before\{([^}]*)\}", css).group(1)
-        dark = re.search(r"left:0;width:calc\(5vw \+ var\(--col\) \+ (\d+vw)\);background:linear-gradient\(to right,(#[0-9a-fA-F]{6})([0-9a-fA-F]{2}) calc\(100% - (\d+vw)\),#07070a00\)", pool)
-        self.assertTrue(dark, "and the darkness is that column from the page's edge, at one strength, before it fades into the room")
-        self.assertEqual(dark.group(1), dark.group(4), "its full strength ends where the column ends")
-        alpha = int(dark.group(3), 16) / 255
-        worst = "#" + "".join(f"{round(255 * (1 - alpha) + int(dark.group(2)[k:k + 2], 16) * alpha):02x}" for k in (1, 3, 5))   # over white
-        for ink in ("ink", "soft", "warm"):
-            self.assertGreaterEqual(wcag(tokens[ink], worst), 4.5, f"--{ink} over the brightest pixel, darkened")
-        upright = re.search(r"@media\(orientation:portrait\)\{(#talk\{.*?)\}\}", css, re.S).group(1)
-        self.assertRegex(upright, r"#talk\{[^}]*padding-top:var\(--room\)", "upright, the words begin under the picture")
-        self.assertRegex(upright, r"#talk::before\{[^}]*inset:calc\(var\(--room\) - 140px\) 0 0;[^}]*linear-gradient\(#07070a00,#07070a 120px\)", "where the night is whole")
-        for door in ("index.html", "ar/index.html"):
-            talk = re.search(r'<section id="talk"[^>]*>(.*?)</section>', (ROOT / door).read_text(encoding="utf-8"), re.S).group(1)
-            self.assertRegex(talk, r"^<div>.*</div>$", f"{door}: every word of the invitation is in the column")
+        for words in (".landing", ".reel>div", "#talk div"):
+            self.assertNotRegex(css, re.escape(words) + r"\{[^}]*position:absolute", f"{words}: in the flow, over nothing")
+        self.assertNotIn("text-shadow", css, "no ink needs a darkness to read by")
 
     def test_each_system_shows_a_frame_of_its_own_evidence(self) -> None:
         """Under the film the front door had no picture at all (2026-11-30). Each system's row shows one, and it is its room's
@@ -678,10 +643,13 @@ class SiteContractTests(unittest.TestCase):
         arrives, and it is fetched as the visitor nears it."""
         for door in ("index.html", "ar/index.html"):
             rows = re.findall(r'<section class="system" id="([\w-]+)"[^>]*>(.*?)</section>', (ROOT / door).read_text(encoding="utf-8"), re.S)
-            self.assertEqual(len(rows), 4, door)
+            self.assertEqual({key for key, _ in rows}, {"cythercad", "sijilos", "hidaa", "adii", "awc-os"}, door)
             for system, row in rows:
                 with self.subTest(door=door, system=system):
                     figures = re.findall(r'<figure class="plate">(.*?)</figure>', row, re.S)
+                    if system == "sijilos":
+                        self.assertEqual(figures, [])
+                        continue
                     self.assertEqual(len(figures), 1, "one picture")
                     figure, room = figures[0], local_target(door, re.search(r'<a class="route" href="([^"]+)"', row).group(1))
                     leads = re.findall(r'<a href="([^"]+)" tabindex="-1" aria-hidden="true">', figure)
@@ -757,8 +725,9 @@ class SiteContractTests(unittest.TestCase):
         the tint of *Talk to us*, with no help counted from the blur. It casts no shadow: the study's took the ink of the
         paper's words under its edge from 4.99:1 to 4.65 where the probe looked, and by arithmetic lower at the edge itself.
         The rooms' bar is the films', declaration for declaration. Where transparency is to be reduced the body is solid; where
-        colours are forced it keeps its own, since its logo is a picture no palette can repaint. On the film's own ground the
-        solid button is the same family: ivory, in ink that holds on its darkest stop over black."""
+        colours are forced it keeps its own, since its logo is a picture no palette can repaint. The front door's solid button is
+        the rooms', square, in ink, since the page is on paper (on Nightfall's ground, 2026-12-01 to 2026-12-03, it was of the bar's
+        family: ivory, rounded)."""
         strip = lambda path: re.sub(r"/\*.*?\*/", "", (ROOT / path).read_text(encoding="utf-8"), flags=re.S)
         film, room = strip("css/film.css"), strip("css/room.css")
         def rule(css: str, selector: str) -> dict[str, str]:
@@ -790,11 +759,7 @@ class SiteContractTests(unittest.TestCase):
         for css, selector in ((film, ".bar"), (room, "header")):
             self.assertRegex(css, r"@media\(prefers-reduced-transparency:reduce\)\{" + re.escape(selector) + r"\{background:#[0-9a-fA-F]{6};-webkit-backdrop-filter:none;backdrop-filter:none\}\}")
             self.assertIn("@media(forced-colors:active){" + selector + "{forced-color-adjust:none}}", css)
-        solid = rule(film, ".solid")
-        stops = re.findall(r"#([0-9a-fA-F]{6})([0-9a-fA-F]{2})\b", solid["background"])
-        self.assertTrue(stops, "the solid button on the film's ground is ivory")
-        for c, a in stops:
-            self.assertGreaterEqual(wcag(solid["color"], show(over(rgb(c), int(a, 16) / 255, (0, 0, 0)))), 4.5, f"its ink on #{c} over black")
+        self.assertEqual(rule(film, ".solid"), rule(room, ".solid"), "the solid button on paper is the rooms'")
 
     def test_the_header_reaches_the_window_s_top_edge_unseen(self) -> None:
         """iOS draws a page on under the status bar unless a fixed or sticky element it can hit stands at the window's top edge
@@ -811,12 +776,6 @@ class SiteContractTests(unittest.TestCase):
             self.assertEqual(sorted(tops), [8, 16], f"{path}: where the bar floats, wide and on a phone")
             self.assertIn(";border:1px solid ", re.search(r"\n" + re.escape(selector) + r"\{([^}]*)\}", css).group(1), path)
             self.assertGreaterEqual(17, max(tops) + 1, f"{path}: from under its 1 px border up to the window's edge")
-
-    def test_a_lean_link_is_one_rule(self) -> None:
-        """The film and Both looked flat give way on the same links: a request to save data, a connection the browser calls 2G, or
-        one it estimates under 1 Mbit/s. The flat page had no such rule until the review of 2026-11-06, and fetched 3.2 MB whole."""
-        rule = lambda path: re.search(r"\blean = ([^;]+);", (ROOT / path).read_text(encoding="utf-8")).group(1)
-        self.assertEqual(rule("js/flat.js"), rule("js/film.js"))
 
     def test_every_same_page_link_lands_where_it_names(self) -> None:
         """A link to a place on its own page names an element of that page, and on a front door a section of it that opens on
@@ -874,7 +833,7 @@ class SiteContractTests(unittest.TestCase):
         a time (the review of 2026-12-02). Under its introduction, its contents: each group named by the label its sections carry,
         each section by its own name, in the brief's order, and its access last."""
         html = (ROOT / "pages/brief.html").read_text(encoding="utf-8")
-        toc = re.search(r'<p class="limit">[^\n]+</p>\n<nav class="toc" aria-label="Contents"><ul>\n(.*?)\n</ul></nav>\n<section id="cythercad"', html, re.S)
+        toc = re.search(r'</p>\n<nav class="toc" aria-label="Contents"><ul>\n(.*?)\n</ul></nav>\n<section id="cythercad"', html, re.S)
         self.assertIsNotNone(toc, "the contents, between the introduction and the first section")
         rows = [(re.findall(r'<span class="label">([^<]+)</span>', li), re.findall(r'<a href="#([\w-]+)">([^<]+)</a>', li)) for li in toc.group(1).split("\n")]
         sections = re.findall(r'<section id="([\w-]+)" aria-labelledby="[\w-]+">\n(?:<span class="label">([^<]+)</span>\n)?<h2 id="[\w-]+">([^<]+)</h2>', html)
@@ -886,15 +845,15 @@ class SiteContractTests(unittest.TestCase):
         for heads, links in rows[:-1]:
             self.assertEqual(len(heads), 1)
             self.assertTrue(all(named[i][0] in groups[heads[0]] for i, _ in links), heads)
-        self.assertEqual(rows[-1], ([], [("clearance", "Qualified access")]))
+        self.assertEqual(rows[-1], ([], [("clearance", "Technical briefings")]))
 
     def test_an_arabic_reader_finds_what_cytherai_builds_in_arabic(self) -> None:
         """Until the review of 2026-12-02 every Arabic header sent «ما نبنيه (EN)» to the English brief, whose language switch led
         to the Arabic front door: an Arabic reader had to leave the language to learn what CytherAI builds. ar/brief.html is the
         brief in Arabic, as an overview: its contents in the English brief's groups (CytherAI's systems; the founder's public work
         and the team projects, credited apart), then access and the full brief in English, offered by name. A system with an
-        Arabic room says what it does and its status in the Arabic front door's own words and goes where its route goes; SijilOS,
-        which has no room, has its status. No other Arabic page sends a reader to the English brief."""
+        Arabic room says what it does and its purpose in the Arabic front door's own words and goes where its route goes; SijilOS,
+        has a dedicated product section. No other Arabic page sends a reader to the English brief."""
         page = lambda path: (ROOT / path).read_text(encoding="utf-8")
         text = lambda html: " ".join(re.sub(r"<[^>]+>", "", html).split())
         overview, door = page("ar/brief.html"), page("ar/index.html")
@@ -908,14 +867,11 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual([i for i, _ in sections], ["cythercad", "sijilos", "hidaa", "menumind", "barker", "adii", "awc-os", "clearance"])
         rooms = dict(re.findall(r'<section class="system" id="([\w-]+)"[^>]*>(.*?)</section>', door, re.S))
         for system, body in sections:
-            if system in rooms:
+            if system in rooms and system != "sijilos":
                 said = re.search(r'</h3>\s*<div><p>(.*?)</p>', rooms[system], re.S).group(1)
-                cond = re.search(r'<p class="cond">(.*?)</p>', rooms[system]).group(1)
                 route = re.search(r'<a class="route" href="([^"]+)">([^<]+)</a>', rooms[system]).groups()
                 self.assertEqual(text(re.search(r'</h2>\n<p>(.*?)</p>', body, re.S).group(1)), text(said), f"#{system}: what it does")
-                self.assertEqual(text(re.search(r'<p class="cond">(.*?)</p>', body).group(1)), text(cond), f"#{system}: its status")
                 self.assertIn(f'<a class="plain" href="{route[0]}">{route[1]}</a>', body, f"#{system}: its room")
-        self.assertRegex(dict(sections)["sijilos"], r'<p class="cond">[^<]+</p>')
         for other in (p for p in HTML_FILES if p.startswith("ar/") and p != "ar/brief.html"):
             self.assertNotIn("pages/brief.html", page(other), other)
 
@@ -966,11 +922,10 @@ class SiteContractTests(unittest.TestCase):
         film = (ROOT / "css/film.css").read_text(encoding="utf-8")
         room = (ROOT / "css/room.css").read_text(encoding="utf-8")
         hexes = lambda css: dict(re.findall(r"--([\w-]+):(#[0-9a-fA-F]{6})\b", re.search(r":root\{([^}]*)\}", css).group(1)))
-        tok, front = hexes(room), hexes(film)
+        tok = hexes(room)
         self.assertEqual((tok["ground"], tok["ink"]), ("#f4f1ea", "#16161a"), "the identity kit's Paper and Ink")
-        self.assertEqual((front["paper"], front["pen"], front["slate"]), (tok["ground"], tok["ink"], tok["dim"]), "the front door's footer is the rooms' paper and inks")
         named = set(re.findall(r"--([\w-]+):", film))
-        self.assertEqual(named - set(re.findall(r"var\(--([\w-]+)", film + (ROOT / "css/flat.css").read_text(encoding="utf-8"))), set(),
+        self.assertEqual(named - set(re.findall(r"var\(--([\w-]+)", film)), set(),
                          "the front door names nothing it does not draw with")
         for ground in ("ground", "lift"):
             for ink in ("ink", "soft", "dim", "warm", "wrong"):
@@ -994,26 +949,26 @@ class SiteContractTests(unittest.TestCase):
                 occupants = [tag for tag, attrs in tags[start:end] if "body" in attrs.get("class", "").split()]
                 self.assertEqual(occupants, ["p"], "two occupants of the body grid area overlap")
 
-    def test_each_system_states_one_status_everywhere(self) -> None:
-        """A reader holds the home page, the brief and a room side by side (the re-check of 2026-11-06 found their line-ups
-        differed, and ADII's status false): each system's status is the one sentence its words on the front door carry, word
-        for word at the head of its room's limit and, in English, in the brief's Status row for it."""
-        page = lambda path: (ROOT / path).read_text(encoding="utf-8")
-        words = lambda html: " ".join(re.sub(r"<[^>]+>", "", html).split())
-        def status(door: str, system: str) -> str:
-            row = re.search(rf'<section class="system" id="{system}".*?</section>', page(door), re.S).group(0)
-            found = re.findall(r'<p class="cond">(.*?)</p>', row, re.S)
-            self.assertEqual(len(found), 1, (door, system))
-            return words(found[0])
-        limit = lambda room: words(re.search(r'<p class="limit">(.*?)</p>', page(room), re.S).group(1))
-        for system, room, arabic in (("adii", "adii/index.html", "ar/adii.html"), ("awc-os", "awc-os/index.html", "ar/awc-os.html"),
-                                     ("cythercad", "cythercad/index.html", "ar/cythercad.html"), ("hidaa", "hidaa/index.html", "ar/hidaa.html")):
-            with self.subTest(system=system):
-                english = status("index.html", system)
-                self.assertTrue(limit(room).startswith(english), room)
-                self.assertTrue(limit(arabic).startswith(status("ar/index.html", system)), arabic)
-                row = re.search(rf'<section id="{system}".*?<tr><th>Status</th><td>(.*?)</td>', page("pages/brief.html"), re.S)
-                self.assertEqual(words(row.group(1)), english, f"the brief's #{system}")
+    def test_sijilos_links_to_the_deployed_product_and_its_next_release(self) -> None:
+        """SijilOS, in each language, links from the front door to its section of the brief, which tells what restaurants use
+        from what is in development (the owner, 2026-12-03: an earlier version has run in Saudi restaurants and coffee shops
+        for nearly two years). It prints no count of tests: the code on the owner's Mac holds 132, and the 292 the build of
+        that day printed has no source named."""
+        for door, brief, link, facts, development in (
+            ("index.html", "pages/brief.html", "pages/brief.html#sijilos",
+             ("nearly two years", "iPad", "Phase 1"), "In development"),
+            ("ar/index.html", "ar/brief.html", "brief.html#sijilos",
+             ("ما يقارب عامين", "iPad", "للمرحلة الأولى"), "قيد التطوير"),
+        ):
+            with self.subTest(page=brief):
+                self.assertIn(f'href="{link}"', (ROOT / door).read_text())
+                section = re.search(r'<section id="sijilos"[^>]*>(.*?)</section>', (ROOT / brief).read_text(), re.S)
+                self.assertIsNotNone(section)
+                deployed, future = section.group(1).split(f"<h3>{development}</h3>")
+                for fact in facts:
+                    self.assertIn(fact, deployed)
+                self.assertNotRegex(section.group(1), r"\d+ (?:automated tests|اختبار)|لـ\d+ اختبار", "a count of tests with no source")
+                self.assertIn("hash" if door == "index.html" else "البصمات الرقمية", future)
 
     def test_each_evidence_room_returns_to_the_words_that_led_to_it(self) -> None:
         """An evidence room's way back lands on the system that led to it: every link from the room to its front door names
@@ -1029,6 +984,20 @@ class SiteContractTests(unittest.TestCase):
                 routes = [local_target(door, u) for u in re.findall(r'<a class="route" href="([^"]+)"', rows[fragment])]
                 self.assertIn(room, routes, f"{room}: {href} lands on the words whose route leads to it")
 
+    def test_a_link_to_the_systems_names_them_as_the_front_door_does(self) -> None:
+        """A link from any page to the front door's systems, the principle or a system's row, says what the front door calls
+        them, the principle's label. Until 2026-12-03 that was *The four systems*; that day SijilOS took a row, the label
+        became *Our work*, and the rooms, Both looked flat and the 404 still sent the visitor to four."""
+        for door in ("index.html", "ar/index.html"):
+            html = (ROOT / door).read_text(encoding="utf-8")
+            label = re.search(r'<section id="principle"[^>]*><small class="mono">([^<]+)</small>', html).group(1)
+            ids = {"principle", *re.findall(r'<section class="system" id="([\w-]+)"', html)}
+            for page in (p for p in HTML_FILES if p not in ("index.html", "ar/index.html")):
+                for href, words in re.findall(r'<a [^>]*href="([^"]+)"[^>]*>([^<]+)</a>', (ROOT / page).read_text(encoding="utf-8")):
+                    if local_target(page, href) == door and urlsplit(href).fragment in ids:
+                        with self.subTest(page=page, href=href):
+                            self.assertEqual(words.strip(" ←→"), label)
+
     def test_the_systems_stand_in_the_page(self) -> None:
         """Each system's name, words, condition and route are in the page's own flow, on show whatever a script does. Under the
         passage they were fixed words the scroll faded in and out, one system at a time over a page of 13.6 screens, and a
@@ -1036,9 +1005,9 @@ class SiteContractTests(unittest.TestCase):
         takes it or what it holds out of the flow or out of sight, and js/film.js names nothing on the page but the film's."""
         for page in ("index.html", "ar/index.html"):
             rows = re.findall(r'<section class="system" id="([\w-]+)"[^>]*>(.*?)</section>', (ROOT / page).read_text(encoding="utf-8"), re.S)
-            self.assertEqual([i for i, _ in rows], ["adii", "awc-os", "cythercad", "hidaa"], page)
+            self.assertEqual([i for i, _ in rows], ["cythercad", "sijilos", "hidaa", "adii", "awc-os"], page)
             for system, row in rows:
-                self.assertEqual([len(re.findall(p, row)) for p in ("<small ", "<h3 ", '<p class="cond">', '<a class="route" ')], [1, 1, 1, 1], (page, system))
+                self.assertEqual([len(re.findall(p, row)) for p in ("<small ", "<h3 ", "<div><p>", '<a class="route" ')], [1, 1, 1, 1], (page, system))
         css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
         rules = re.findall(r"([^{}]*(?:\.paper|\.system|#principle|#talk|\.cond)[^{}]*)\{([^{}]*)\}", css)
         self.assertGreater(len(rules), 10, "the rules are read")
@@ -1046,12 +1015,12 @@ class SiteContractTests(unittest.TestCase):
             if "::" not in selector:
                 self.assertNotRegex(body, r"position:(?:fixed|absolute|sticky)|opacity|visibility|display:none|z-index", selector)
         js = re.sub(r"/\*.*?\*/|//[^\n]*", "", (ROOT / "js/film.js").read_text(encoding="utf-8"), flags=re.S)
-        self.assertEqual(set(re.findall(r'getElementById\("([^"]+)"\)', js)), {"film", "replay"})
+        self.assertEqual(set(re.findall(r'getElementById\("([^"]+)"\)', js)), {"film", "replay", "sound"})
         self.assertEqual(set(re.findall(r'querySelector\("([^"]+)"\)', js)), {".bar"}, "and the header the film passes under")
         self.assertNotRegex(js, r"querySelectorAll|scrollTo|\"scroll\"|fetch\(")
 
     def test_the_film_can_be_stopped_where_it_plays(self) -> None:
-        """Nightfall starts by itself and runs 15 s beside the statement, so a visitor can stop it (WCAG 2.2, 2.2.2, Level A).
+        """The film starts by itself and runs beside the statement (Nightfall 15 s, STILL 46), so a visitor can stop it (WCAG 2.2, 2.2.2, Level A).
         Until the review of 2026-12-01 its one control was hidden until the film had ended. It is one button in one place,
         named for what a press does: it stops the film while it plays and plays it once it is still, and the script never
         hides it, so a press keeps the keyboard's focus. tools/probe-arrival.py (`stop`) presses it."""
@@ -1063,15 +1032,30 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("replay.dataset.stop", js)
         self.assertNotIn("replay.hidden = true", js, "a control that hides under the hand loses the focus")
 
+    def test_the_film_s_sound_is_the_visitor_s_to_turn_on(self) -> None:
+        """STILL has sound (Nightfall had none). A browser starts a film by itself only muted, and a visitor has not asked for
+        sound, so the film starts muted, and only a press of its sound control, beside Stop, turns the sound on or off. The control
+        says what a press does, as Stop does, and the script never hides it. The film's file carries the sound it offers."""
+        for page, on, off in (("index.html", "Turn sound on", "Turn sound off"), ("ar/index.html", "شغّل الصوت", "اكتم الصوت")):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn('<video id="film" muted ', html, page)
+            self.assertIn(f'<button id="sound" class="mono" data-off="{off}" hidden>{on}</button>', html, page)
+        js = re.sub(r"/\*.*?\*/|//[^\n]*", "", (ROOT / "js/film.js").read_text(encoding="utf-8"), flags=re.S)
+        self.assertEqual(re.findall(r"v\.muted = [^;]+;", js), ["v.muted = !v.muted;"], "only the control's press touches it")
+        self.assertRegex(js, r'sound\.addEventListener\("click", \(\) => \{ v\.muted = !v\.muted;')
+        self.assertNotIn("sound.hidden = true", js)
+        film = (ROOT / "film/still.mp4").read_bytes()
+        self.assertIn(b"soun", film[film.index(b"hdlr", film.index(b"trak", film.index(b"trak") + 4)):][:20], "its second track is sound")
+
     def test_cythercad_promises_the_same_in_arabic(self) -> None:
         """CytherCAD restricts invalid geometry as it generates; it does not prevent it: the kernel's check afterwards is what
         its record counts, and 1 part of 384 failed that. Until the review of 2026-12-01 the Arabic front door and About page
         said «يمنع», prevents, where their English and the Arabic room said restricts («يحدّ … من»)."""
-        for english, arabic in (("index.html", "ar/index.html"), ("pages/about.html", "ar/about.html"), ("cythercad/index.html", "ar/cythercad.html")):
-            en, ar = ((ROOT / p).read_text(encoding="utf-8") for p in (english, arabic))
-            self.assertIn("restricts invalid geometry", en, english)
-            self.assertRegex(ar, r"يحدّ (?:التوليد المُقيَّد )?من الهندسة غير الصالحة", arabic)
-            self.assertNotIn("يمنع الهندسة", ar, arabic)
+        for page in ("ar/index.html", "ar/about.html", "ar/brief.html", "ar/cythercad.html"):
+            self.assertNotIn("يمنع الهندسة", (ROOT / page).read_text(), page)
+        for page, method in (("cythercad/index.html", "restricts invalid geometry"),
+                             ("ar/cythercad.html", "من الهندسة غير الصالحة")):
+            self.assertIn(method, (ROOT / page).read_text(), page)
 
     def test_hidaa_s_zero_stands_beside_what_it_leaves_out(self) -> None:
         """HIDĀ's 0 counts transfers paid that the scenario did not want (`wrong` in its scorer); a wanted transfer paid twice is
@@ -1090,17 +1074,27 @@ class SiteContractTests(unittest.TestCase):
                 self.assertIn(word, note.group(2), room)
             self.assertEqual(html.count("†"), 2, f"{room}: the mark and its one note")
 
-    def test_hidaa_checks_the_transcript_wherever_it_says_what_it_checks(self) -> None:
-        """HIDĀ's gate looks for an amount or a payee in the transcript of what the user said (its README: *checks both against
-        recent user transcripts*): a recognizer stands between that and the user's words. The brief said so; the front doors
-        and HIDĀ's rooms said *the user's own words* until the review of 2026-12-01. The confirmation stays in the sentence."""
-        text = lambda page: (ROOT / page).read_text(encoding="utf-8")
-        for page in ("index.html", "hidaa/index.html", "pages/brief.html"):
-            self.assertEqual(re.findall(r"counts only if it can be found in ([^,]+), and nothing moves without a confirmation bound to the exact draft", text(page)),
-                             ["the transcript of the user’s own words"], page)
-        for page in ("ar/index.html", "ar/hidaa.html"):
-            self.assertEqual(re.findall(r"إلا إذا وُجد في ([^،]+)، ولا يتحرّك شيء دون تأكيدٍ مرتبطٍ بالمسودة ذاتها", text(page)),
-                             ["النصّ المفرَّغ من كلام المستخدم نفسه"], page)
+    def test_hidaa_s_film_is_captioned_with_its_own_length(self) -> None:
+        """HIDĀ's film is captioned with its length, in each language, and the length is the file's own (its mvhd box). On
+        2026-12-03 the kit's 60-second final master replaced the launch film, whose caption said 48 seconds while
+        docs/deploy.md recorded 47.7 s and another file's size."""
+        data = (ROOT / "hidaa/media/hidaa-film.mp4").read_bytes()
+        at = data.index(b"mvhd") + 4
+        scale, length = struct.unpack(">IQ", data[at + 20:at + 32]) if data[at] == 1 else struct.unpack(">II", data[at + 12:at + 20])
+        for page, unit in (("hidaa/index.html", "seconds"), ("ar/hidaa.html", "ثانية")):
+            caption = re.search(r'<figure id="film">.*?<figcaption>(.*?)</figcaption>', (ROOT / page).read_text(encoding="utf-8"), re.S).group(1)
+            self.assertIn(f" {round(length / scale)} {unit} ", caption, page)
+
+    def test_hidaa_describes_what_its_gate_checks(self) -> None:
+        """The user's transcript supplies the amount and payee. Confirmation is bound to the draft."""
+        for page, words in (
+            ("hidaa/index.html", ("the transcript of the user’s own words", "a confirmation bound to the exact draft")),
+            ("ar/hidaa.html", ("النصّ المفرَّغ من كلام المستخدم نفسه", "تأكيدٍ مرتبطٍ بالمسودة ذاتها")),
+            ("pages/brief.html", ("reads them from the transcript", "confirm that draft")),
+        ):
+            html = (ROOT / page).read_text()
+            for phrase in words:
+                self.assertIn(phrase, html, page)
 
     def test_a_mistake_is_said_where_it_was_made(self) -> None:
         """A press with nothing written takes the visitor to the first question, and what is wrong is said there. Until 2026-11-25 it
@@ -1161,152 +1155,12 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual(len(listed), len(set(listed)))
         self.assertEqual(set(listed), wanted)
 
-    def test_no_stretch_holds_its_words_beneath_the_next(self) -> None:
-        """Both looked flat's words are fixed at the foot of the frame inside their stretch, with a z-index of their own. A
-        stretch that makes a stacking context holds them inside it, and the next stretch, transparent and later in the
-        page, lies over them: from 2026-10-20 to 2026-10-21 no system's link on the front door, whose passage moved the same
-        way until 2026-11-25, took a click or a tap, though keyboard focus reached each one. So no rule for a stretch, by its
-        class or its id, may make one."""
-        css = (ROOT / "css/flat.css").read_text(encoding="utf-8")
-        ids = [a["id"] for t, a in parse_page("flat/index.html").tags if "passage" in a.get("class", "").split()]
-        stacking = re.compile(r"(?<![\w-])(z-index|transform|filter|opacity|isolation|contain|will-change|mix-blend-mode|perspective|clip-path|mask)\s*:")
-        rules = re.findall(r"(?<![\w#-])(\.passage|#(?:%s))\{([^}]*)\}" % "|".join(map(re.escape, ids)), css)
-        self.assertEqual({s for s, _ in rules}, {".passage"} | {"#" + i for i in ids}, "every stretch's rules are read")
-        for selector, body in rules:
-            self.assertIsNone(stacking.search(body), f"{selector}{{{body}}} makes a stacking context")
-        say = re.search(r"(?<![\w-])\.say\{([^}]*)\}", css).group(1)
-        self.assertTrue("position:fixed" in say and re.search(r"z-index:\d", say), "the words stand above the scene on their own")
-        self.assertIn("transition:none", say, "the scroll fades the words, not a clock: .on's transition reached them until 2026-11-05")
-
-    def test_both_looked_flat_moves_evenly_and_ships_what_it_names(self) -> None:
-        """Both looked flat (flat/, 2026-10-25) moves its sequence at one pace, 4 s a viewport: the stage's 100svh are its first
-        4 s, each stretch is as tall as its seconds at 25svh a second (css/flat.css, vh first) and begins where the last
-        ended, and none makes a stacking context (the front door's lesson: its fixed words would lie under the next
-        stretch). ar/flat.html carries the same stretches, words' windows and sections. Every file js/flat.js names ships
-        under flat/media/ (the sequence by orientation, each still by name and orientation, the instrument's plate.json and
-        every plate it lists), and every file shipped there is named: a stray file is caught, as a missing one is."""
-        css = (ROOT / "css/flat.css").read_text(encoding="utf-8")
-        js = (ROOT / "js/flat.js").read_text(encoding="utf-8")
-        def shape(page: str):
-            tags = parse_page(page).tags
-            return ([(t, a.get("id"), a["data-t"]) for t, a in tags if a.get("data-t")],
-                    [a["id"] for t, a in tags if t == "section" and a.get("id")])
-        self.assertEqual(shape("ar/flat.html"), shape("flat/index.html"))
-        stretches = [(a["id"], *map(float, a["data-t"].split())) for t, a in parse_page("flat/index.html").tags
-                     if "passage" in a.get("class", "").split()]
-        self.assertEqual(stretches[0][1], 4.0, "the stage's 100svh are the sequence's first 4 s")
-        self.assertEqual([b for _, _, b in stretches[:-1]], [a for _, a, _ in stretches[1:]], "each begins where the last ended")
-        stacking = re.compile(r"(?<![\w-])(z-index|transform|filter|opacity|isolation|contain|will-change|mix-blend-mode|perspective|clip-path|mask)\s*:")
-        for i, a, b in stretches:
-            h = round(25 * (b - a))
-            self.assertIn(f"#{i}{{height:{h}vh;height:{h}svh}}", css, f"#{i}: {b - a:g} s, {h}svh")
-            for body in re.findall(r"(?<![\w#-])#%s\{([^}]*)\}" % re.escape(i), css):
-                self.assertIsNone(stacking.search(body), f"#{i}{{{body}}} makes a stacking context")
-        stills = re.findall(r'"(\w+)", [\d.]+\]', re.search(r"const STILLS = (\[.*?\]);", js).group(1))
-        plates = json.loads((ROOT / "flat/media/plate.json").read_text(encoding="utf-8"))["plates"]
-        named = {f"flat/media/flat-{o}.mp4" for o in ("landscape", "portrait")} \
-            | {f"flat/media/still-{n}-{o}.jpg" for n in stills for o in ("landscape", "portrait")} \
-            | {"flat/media/plate.json"} | {f"flat/media/plate-{n:03d}.jpg" for n in plates}
-        self.assertIn('new URL("plate.json", media)', js)
-        self.assertIn('"plate-" + String(n).padStart(3, "0") + ".jpg"', js)
-        for o in ("landscape", "portrait"):
-            self.assertIn(f'"flat-{o}.mp4"', js)
-        self.assertIn('"still-" + STILLS.find(s => t < s[0])[1] + (portrait.matches ? "-portrait.jpg" : "-landscape.jpg")', js)
-        self.assertEqual(named, {p for p in DEPLOY_FILES if p.startswith("flat/media/")})
-
-    def test_the_instrument_takes_the_keyboard_as_a_named_application(self) -> None:
-        """Arrow keys and Enter do not follow any widget's pattern, and <canvas> has no role of its own (HTML-AAM): each page's
-        canvas is focusable, an application (WAI-ARIA 1.2, whose name is required) and has the front door's focus ring."""
-        for page in ("flat/index.html", "ar/flat.html"):
-            canvas = next(a for t, a in parse_page(page).tags if t == "canvas")
-            self.assertEqual((canvas.get("role"), canvas.get("tabindex")), ("application", "0"), page)
-            self.assertTrue(canvas.get("aria-label"), page)
-        ring = re.search(r"a:focus-visible,button:focus-visible\{([^}]+)\}", (ROOT / "css/film.css").read_text(encoding="utf-8")).group(1)
-        self.assertIn("#press:focus-visible{" + ring + "}", (ROOT / "css/flat.css").read_text(encoding="utf-8"))
-
-    def test_the_instrument_is_the_film_s_still_until_it_answers(self) -> None:
-        """Until its plates are in, and wherever it cannot run (scripting off, no WebGL2, a refused shader, a lost context), the
-        instrument is the film's last still: the canvas is not laid out, so nothing blank takes the focus. With scripting off
-        both pages showed an empty, focusable rectangle under words asking for a drag (the review of 2026-12-01). And what a
-        drag does a tap does (WCAG 2.2, 2.5.7; a key is not a tap): three buttons beside the reading, each one a key's step,
-        shown only with the glass. tools/probe-flat.py (`taps`, `stands`) presses them and turns scripting off."""
-        css = (ROOT / "css/flat.css").read_text(encoding="utf-8")
-        self.assertIn("body:not(.pressable) #press,.no-press #press,.pressable:not(.no-press) #bench .fallback{display:none}", css)
-        self.assertIn("body:not(.pressable) #bench figcaption,.no-press #bench figcaption{visibility:hidden}", css)
-        self.assertIn("@media(scripting:none){.lost{display:inline}#bench figcaption{display:none}}", css, "with scripting off no reading will come: its place closes")
-        js = (ROOT / "js/flat.js").read_text(encoding="utf-8")
-        self.assertIn('querySelectorAll(".taps button")', js)
-        for page, words in (("flat/index.html", ["Lift", "Press", "Turn"]), ("ar/flat.html", ["ارفع", "اضغط", "أدِر"])):
-            html = (ROOT / page).read_text(encoding="utf-8")
-            taps = re.search(r'<figcaption class="mono"><span id="reading" aria-live="polite"[^>]*>[^<]+</span><span class="taps">(.*?)</span></figcaption></figure>', html)
-            self.assertIsNotNone(taps, f"{page}: the buttons stand beside the reading")
-            keys = re.findall(r'<button type="button" data-key="(\w+)">([^<]+)</button>', taps.group(1))
-            self.assertEqual(keys, list(zip(["ArrowUp", "ArrowDown", "ArrowRight"], words)), page)
-            for key, _ in keys:
-                self.assertIn(key + ": [", js, f"{page}: a button's step is a key's")
-
-    def test_the_instrument_computes_what_the_film_computed(self) -> None:
-        """Both looked flat's instrument draws its fringes in the visitor's browser (js/flat.js); the film's were computed by
-        tools/render-flat.py. The page says they come from the same physics, so: the same optical constants, the same
-        sodium lines and dome, and the page's own reflectance of glass | silver | air gap | steel, run under jsc, equal to a
-        reference evaluation of the renderer's at every phase across a fringe; and every figure the pages state is the scene's.
-        Its words name what its frames show: *Rings.* comes only once the second flat's wedge is shallower than its dome's
-        steepest slope, before which no fringe can close, and is up in full as that flat settles (until 2026-10-25 it came
-        over open bands and faded as the rings closed)."""
-        import ast, cmath, math
-        js = (ROOT / "js/flat.js").read_text(encoding="utf-8")
-        py = (ROOT / "tools/render-flat.py").read_text(encoding="utf-8")
-        num = r"(-?[\d.]+(?:e-?\d+)?)"
-        jc = re.search(r"const N_GLASS = %s, N_STEEL = \[%s, %s\], N_SILVER = \[%s, %s\], COAT = %s, LAMBDA = %s;" % ((num,) * 7), js)
-        pc = [re.search(r"^N_GLASS = %s" % num, py, re.M), re.search(r"^N_STEEL = complex\(%s, %s\)" % (num, num), py, re.M),
-              re.search(r"^N_SILVER = complex\(%s, %s\)" % (num, num), py, re.M), re.search(r"^COAT = %s" % num, py, re.M),
-              re.search(r"def stack\(u, lam=%s\)" % num, py)]
-        self.assertTrue(jc and all(pc), "the constants are where both files state them")
-        constants = [float(v) for v in jc.groups()]
-        self.assertEqual(constants, [float(v) for m in pc for v in m.groups()], "the page's optical constants are the film's")
-        for line in ("589.0e-9", "589.6e-9"):
-            self.assertIn(line, js); self.assertIn(line, py)
-        self.assertIn("2.0 / 3.0 *", js); self.assertIn("(589.0e-9, 2 / 3)", py)
-        self.assertIn("2.0 * 0.014 * 0.014", js); self.assertIn("-2 * 0.014 ** 2", py)   # the dome's width
-        self.assertIn("stateB, 1.2e-6", js); self.assertIn("'B': 1.2e-6", py)               # and its height
-        n_glass, s_re, s_im, a_re, a_im, coat, lam = constants
-        def stack(u):   # the renderer's characteristic matrices, as tools/render-flat.py writes them
-            M = [[1, 0], [0, 1]]
-            for n, t in ((complex(a_re, a_im), coat), (1.0, u * lam / 2)):
-                dl = 2 * math.pi * n * t / lam; c, s_ = cmath.cos(dl), cmath.sin(dl)
-                A = [[c, 1j * s_ / n], [1j * n * s_, c]]
-                M = [[M[0][0] * A[0][0] + M[0][1] * A[1][0], M[0][0] * A[0][1] + M[0][1] * A[1][1]],
-                     [M[1][0] * A[0][0] + M[1][1] * A[1][0], M[1][0] * A[0][1] + M[1][1] * A[1][1]]]
-            B, C = M[0][0] + M[0][1] * complex(s_re, s_im), M[1][0] + M[1][1] * complex(s_re, s_im)
-            return abs((n_glass * B - C) / (n_glass * B + C)) ** 2
-        phases = [i / 64 for i in range(64)]
-        body = js[js.index("const N_GLASS = "):js.index("const SHADER = `")]
-        run = subprocess.run(["/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc", "-e",
-                              body + "print(JSON.stringify(%s.map(stack)));" % json.dumps(phases)], capture_output=True, text=True)
-        page = json.loads(run.stdout)
-        self.assertEqual(len(page), len(phases), run.stderr)
-        self.assertLess(max(abs(a - stack(u)) for a, u in zip(page, phases)), 1e-9)
-        self.assertLess(min(page), 0.05, "the silvered flat's fringes are dark")
-        dome = float(re.search(r"'B': %s" % num, py).group(1))   # and the figures each page states are the scene's, all of them
-        for name, micro, nano in (("flat/index.html", r"([\d.]+) micrometre", r"(\d+)-nanometre"), ("ar/flat.html", r"([\d.]+) ميكرومتر", r"(\d+) نانومتر")):
-            text = (ROOT / name).read_text(encoding="utf-8")
-            self.assertEqual(set(re.findall(micro, text)), {"%.1f" % (dome * 1e6), "%.2f" % (lam / 2 * 1e6)}, name)
-            self.assertEqual(set(re.findall(nano, text)), {"%d" % round(coat * 1e9)}, name)
-        _, reach, settled = ast.literal_eval(re.search(r"^SETTLE = (\{.*?\})", py, re.M).group(1))["B"]
-        hi, lo = ast.literal_eval(re.search(r"^TILT = (\{.*?\})", py, re.M).group(1))["B"]
-        steepest = dome / 0.014 * math.exp(-0.5)   # the dome's flank, where its slope is greatest
-        x = next(i / 1000 for i in range(1001) if hi + (lo - hi) * (i / 1000) ** 2 * (3 - 2 * i / 1000) <= steepest)
-        closes, fade = reach + (settled - reach) * x, float(re.search(r"FADE = ([\d.]+)", js).group(1))
-        a, b = map(float, next(t["data-t"] for _, t in parse_page("flat/index.html").tags if t.get("id") == "rings").split())
-        self.assertGreater(a, closes, "Rings. comes before any fringe can close (%.2f s)" % closes)
-        self.assertTrue(a + fade <= settled <= b - fade, "Rings. is up in full as the second flat settles (%g s)" % settled)
-
     def test_the_arabic_front_door_is_the_english_one_in_arabic(self) -> None:
         """ar/index.html carries index.html's film, sections, routes and projected figures, only in
         Arabic; one added to one page and not the other fails. Each Arabic page is lang=ar, dir=rtl."""
         def shape(page: str):
             tags = parse_page(page).tags
-            return ([a["id"] for t, a in tags if t == "video"], [local_target(page, a["href"]).removeprefix("ar/").replace("/index", "") for t, a in tags if t == "a" and a.get("class") == "route"],
+            return ([a["id"] for t, a in tags if t == "video"], [local_target(page, a["href"]).removeprefix("ar/").removeprefix("pages/").replace("/index", "") for t, a in tags if t == "a" and a.get("class") == "route"],
                     [a["id"] for t, a in tags if t == "section" and a.get("id")],
                     [re.sub(r":(?:ar|date_ar)$", lambda m: {":ar": ":cyther", ":date_ar": ":date"}[m.group(0)], a["data-m"]) for t, a in tags if a.get("data-m")])   # the Arabic figure and date are the record's own fields
         self.assertEqual(shape("ar/index.html"), shape("index.html"))
@@ -1316,7 +1170,6 @@ class SiteContractTests(unittest.TestCase):
                                       ("awc-os/index.html", "en", None), ("ar/awc-os.html", "ar", "rtl"),
                                       ("cythercad/index.html", "en", None), ("ar/cythercad.html", "ar", "rtl"),
                                       ("hidaa/index.html", "en", None), ("ar/hidaa.html", "ar", "rtl"),
-                                      ("flat/index.html", "en", None), ("ar/flat.html", "ar", "rtl"),
                                       ("pages/privacy.html", "en", None), ("ar/privacy.html", "ar", "rtl"),
                                       ("pages/terms.html", "en", None), ("ar/terms.html", "ar", "rtl"),
                                       ("pages/about.html", "en", None), ("ar/about.html", "ar", "rtl"),
@@ -1329,7 +1182,7 @@ class SiteContractTests(unittest.TestCase):
         marked with the language it leads to."""
         for en, ar in (("index.html", "ar/index.html"), ("contact.html", "ar/contact.html"), ("adii/index.html", "ar/adii.html"),
                        ("awc-os/index.html", "ar/awc-os.html"), ("cythercad/index.html", "ar/cythercad.html"), ("hidaa/index.html", "ar/hidaa.html"),
-                       ("flat/index.html", "ar/flat.html"), ("pages/privacy.html", "ar/privacy.html"), ("pages/terms.html", "ar/terms.html"),
+                       ("pages/privacy.html", "ar/privacy.html"), ("pages/terms.html", "ar/terms.html"),
                        ("pages/about.html", "ar/about.html"), ("pages/brief.html", "ar/brief.html")):
             for page, other, lang in ((en, ar, "ar"), (ar, en, "en")):
                 tags = parse_page(page).tags

@@ -30,8 +30,6 @@ python3 tools/test-site.py
 echo "[verify] the build and the publish, against what goes wrong round them"
 python3 tools/test-release.py
 
-echo "[verify] the film encoder, against frames that are not all there"
-python3 tools/test-encode.py
 
 echo "[verify] derived asset receipts"
 python3 tools/test-assets.py

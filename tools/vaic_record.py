@@ -91,7 +91,7 @@ def browser(root, ink, settle, history):
         sampled = list(next(iter(profiles.values()))["samples"]); film_seconds = [k[1:] for k in sampled if re.fullmatch(r"t[\d.]+", k)]
         rest = ", ".join(k for k in sampled if not re.fullmatch(r"t[\d.]+", k))
         observe(ledger, ink_name, {
-            "surface": "Nightfall, its HTML statement, links, header, note and Replay, and beneath it the principle, the four systems, the invitation and the footer on paper, on the English and Arabic homepages.",
+            "surface": "STILL and, beside it on paper, the HTML statement, links and header, under it its title and its two controls, and beneath it the principle, the five featured systems, the invitation and the footer, all on paper, on the English and Arabic homepages.",
             "method": "Chrome holds playback at each requested film second and confirms the seek within 0.05 s. The probe samples the statement, the final still, each section on the paper and the page's foot. Paired transparent and magenta glyph captures identify the ground beneath the text for the WCAG contrast measurement.",
             "samples": f"film seconds {', '.join(film_seconds)}; {rest}; each in English and Arabic, under dark and light device settings, at six viewports",
             "bound": "contrast_ratio_min 4.5 at every glyph-support pixel of every measured element",

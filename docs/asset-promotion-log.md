@@ -13,21 +13,34 @@ canonical parameters must equal the current manifest's, and every served file un
 name must have an entry.
 
 An entry is the record of a promotion. Those of retired assets (OG-CARD-V1, OG-CARD-V2, OG-CARD-AR-V2, ICON-V1,
-SURFACE-TERMINAL, MOT-001/002) stand as written: the tools they name retired with them
+SURFACE-TERMINAL, MOT-001/002, NIGHTFALL) stand as written: the tools they name retired with them
 (`backup/README.md` maps every path that moved), a retired DERIVED entry stays bound to the
 state it records, and their Deployment lines describe the build identity of their day; since
 2026-09-08 it has been a projection of every served byte.
 
 ---
 
-## NIGHTFALL — the homepage film and final-frame posters
+## STILL — the homepage film, its first and last frames, and its instrument at rest
 
 | | |
 |---|---|
+| Asset ID | IMG-034 |
+| Classification | **ILLUSTRATIVE** |
+| Source | The owner's film STILL (`~/Desktop/cyther-studies/cytherai/still/`, outside the repository), its delivery `deliver/still_4x5.mp4`: 1080×1350, 24 fps, 46.0 s, stereo, sha256 `f4e7f9af2ec533013832752f50cf16d1e8c8d4a9cddffd719288d8d6313755fd`. On 2026-12-03 its drone was taken out of `sound.py` (`a += drone(3.0, T_B, 0.035)` and the function), `sim.py` and `sound.py` run again, the sound edited as `finish.py` edits it and muxed onto the delivery's own video stream, copied (its MD5 unchanged); the cut with the drone is the study's `deliver/previous/still_4x5.with-drone.mp4`. Web encode: `ffmpeg -i still_4x5.mp4 -vf scale=1080:-2:flags=lanczos -c:v libx264 -preset slow -tune film -crf 28 -profile:v high -pix_fmt yuv420p -g 48 -c:a aac -b:a 128k -movflags +faststart film/still.mp4` (ffmpeg 9.0.2; SSIM 0.9995 against the delivery at its own size). First and last frames: `ffmpeg -i film/still.mp4 -frames:v 1` and `ffmpeg -sseof -0.2 -i film/still.mp4 -update 1`, the last the mark on the film's paper, #f3f0e7. At rest: the study's cover, `deliver/still_cover.jpg` (sha256 `ea9a7e5a8056e3f7f8ea3b598ca3fbd07c3306112e78d1d8079af0c15e22e90a`), the lit instrument at rest from above, scaled to 864×1080 (lanczos). Each JPEG through `sips -s format jpeg -s formatOptions 82`, then `jpegtran -copy none -progressive -optimize`, its decoded pixels the baseline file's (`djpeg`, to the byte). |
+| Output | `film/still.mp4` · 7,029,860 bytes · `film/still-open.jpg` · 48,248 bytes · `film/still.jpg` · 36,627 bytes · `film/still-rest.jpg` · 131,487 bytes |
+| SHA-256 | still.mp4 `ac2ce57cb580425cf60969b6f34a6938cf02ecf2a8d8d3c6e091ff961e89b267` · still-open.jpg `e46c347383341ee72fd0e2edab7e9733ee50cdb92c76b0e0eb0896bb8ecae1b2` · still.jpg `f0a63fc8a112e1e066616c6e20fbc902e9357ae1c70e0ba01243a358ee817ecf` · still-rest.jpg `b811fa0efa9fd2b28ac00c3a567de3f9b148d15d27846f99a9ff0501884c5f13` |
+| Supersedes | IMG-027, Nightfall, retired to `backup/nightfall-v1/` on 2026-12-03 (below) |
+| Deployment | Listed in `deploy.paths`. |
+
+## NIGHTFALL — the homepage film and final-frame posters, retired
+
+| | |
+|---|---|
+| Retired | 2026-12-03: the homepage's film until STILL (IMG-034) replaced it; the six files moved to `backup/nightfall-v1/film/` with the two front doors, their stylesheet and their script as last published. The receipt below stands as written, its output paths moved with the bytes. |
 | Asset ID | IMG-027 |
 | Classification | **ILLUSTRATIVE** |
 | Source | The Nightfall study's corrected frames (`out/master/assembled/` and `out/portrait-master/assembled/`: 363 frames each at 24 fps, 1440×900 and 810×1440), the frames its two locked masters were encoded from. The delivered films are a lighter encode of those frames, made so that a first visit on a slow link reaches the ending (two-pass x264: `-preset veryslow -tune film -b:v 1600k -maxrate 2200k -bufsize 4400k -g 24 -keyint_min 24 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart`): 1.63 and 1.62 Mbit/s against the masters' 3.61 and 2.94. The locked masters stay in the study, unchanged (6,826,522 and 5,559,950 bytes; sha256 `e5f00551382617a4b430f82c04589ac06acd3d017c2829919dc7e6c8780b560b`, `3cf963b25fa3cb2d4269e3e8424e92cf81d8213807a5ef7f131bcd1f78434157`). The JPEGs are frame 362 of each locked master, extracted with FFmpeg at JPEG quality 2; against the delivered films' last decoded frames they stand at 35.8 dB (landscape) and 38.2 dB (portrait). |
-| Output | `film/nightfall-landscape.jpg` · 149,546 bytes · `film/nightfall-landscape.mp4` · 3,086,626 bytes · `film/nightfall-portrait.jpg` · 104,556 bytes · `film/nightfall-portrait.mp4` · 3,068,849 bytes · `film/nightfall-landscape-open.jpg` · 54,281 bytes · `film/nightfall-portrait-open.jpg` · 57,244 bytes |
+| Output | `backup/nightfall-v1/film/nightfall-landscape.jpg` · 149,546 bytes · `backup/nightfall-v1/film/nightfall-landscape.mp4` · 3,086,626 bytes · `backup/nightfall-v1/film/nightfall-portrait.jpg` · 104,556 bytes · `backup/nightfall-v1/film/nightfall-portrait.mp4` · 3,068,849 bytes · `backup/nightfall-v1/film/nightfall-landscape-open.jpg` · 54,281 bytes · `backup/nightfall-v1/film/nightfall-portrait-open.jpg` · 57,244 bytes |
 | SHA-256 | nightfall-landscape.jpg `fd5acae31a275bc046be49abc1b795b8b1f7bcd54abf9672b1d67b2598cd3cd8` · nightfall-landscape.mp4 `845ad7dab68bb19141089d8e6948232296f939249337a35b8978d0dc70542784` · nightfall-portrait.jpg `33ab33aea7691fc755bada04aa7ddb5bde81ddae2a0b1e7094b743d26ac0f4d8` · nightfall-portrait.mp4 `83144cc130f94039fa2b6764bb6cd0cd8782361488436451283ac0db419d9a78` · nightfall-landscape-open.jpg `fb899b3f4e432baba432b7073de1e7c2f401c3e443258a568862e17c417cbdd6` · nightfall-portrait-open.jpg `e0df06577b08c6e16eb2a260a70bcc9c7c9bed8748c64f80d9903fcec98da1bc` |
 | First frames | Since 2026-11-25: each encode's own (`ffmpeg -i film/nightfall-<orientation>.mp4 -frames:v 1 -q:v 3`), shown until the film plays. |
 | Progressive | Since 2026-11-28 the four JPEGs are progressive, transcoded without loss (`jpegtran -copy none -progressive -optimize`; the decoded pixels are those of the baseline files, `djpeg` to the byte): on a slow link the whole frame resolves at once where a baseline file drew from the top down behind a hard edge. The baseline files were 150,874, 104,198, 55,797 and 58,452 bytes (`git show 5d39cda:film/…`). |
@@ -214,17 +227,18 @@ state it records, and their Deployment lines describe the build identity of thei
 
 ---
 
-## OG-CARD-FLAT — Both looked flat's link-preview plate
+## OG-CARD-FLAT — Both looked flat's link-preview plate, retired
 
 | | |
 |---|---|
+| Retired | 2026-12-03: Both looked flat retired at the owner's direction (*it was made with an earlier identity*); the card moved to `backup/both-looked-flat-v1/` at the paths it had. The receipt below stands as written, its output paths moved with the bytes. |
 | Asset ID | IMG-025 |
 | Source | The sequence's last still (`flat/media/still-both-landscape.jpg`, IMG-016): both blocks under their flats, straight fringes on the first, rings on the second; the identity's lockup is now the CytherAI logo (IMG-022, `assets/logo/cytherai.svg`, 42 px high) where the Cyther Seal and the typed wordmark stood (2026-11-21) |
 | Classification | **ILLUSTRATIVE** — a frame of the rendering; the page that names it says what it shows in `og:image:alt` |
 | Command | `python3 tools/render-og-film.py flat` (headless Chrome renders `tools/og-card-flat.html` at 1200×630, device scale 1, from a local server on 127.0.0.1) |
 | Canonical inputs | None — the composition, the still and the fonts are tracked files. |
 | Method | The still covers the card; the darkening the pages set behind their words (a top band and a foot band); the identity's primary lockup (the Cyther Seal pixel-fitted at 34 px, left of the wordmark); *Both looked flat.* in Newsreader 300, 60 px, with *A demonstration in light* in Plex Mono above it, `#ece7dc` with the front door's text-shadow. |
-| Output | `assets/og/og-card-flat.png` · 1200×630 · 274,611 bytes |
+| Output | `backup/both-looked-flat-v1/assets/og/og-card-flat.png` · 1200×630 · 274,611 bytes |
 | SHA-256 | `e8882946e86c907ab2de74a5dfeedc2f703d350747ac4a87c0fcf9dab255d0af` |
 | Determinism | Rendered on Google Chrome 157.0.8103.50 ; another Chrome or machine may rasterize differently; the receipt binds these bytes, not the renderer. |
 | Acceptance checks | 1200×630 PNG; the title and the wordmark whole inside the 1.91:1 frame; the lines and the rings visible beside the title. |
@@ -234,17 +248,18 @@ state it records, and their Deployment lines describe the build identity of thei
 
 ---
 
-## OG-CARD-FLAT-AR — Both looked flat's link-preview plate, in Arabic
+## OG-CARD-FLAT-AR — Both looked flat's link-preview plate, in Arabic, retired
 
 | | |
 |---|---|
+| Retired | 2026-12-03: Both looked flat retired at the owner's direction (*it was made with an earlier identity*); the card moved to `backup/both-looked-flat-v1/` at the paths it had. The receipt below stands as written, its output paths moved with the bytes. |
 | Asset ID | IMG-026 |
 | Source | The sequence's last still (`flat/media/still-both-landscape.jpg`, IMG-016): both blocks under their flats, straight fringes on the first, rings on the second; the identity's lockup is now the CytherAI logo (IMG-022, `assets/logo/cytherai.svg`, 42 px high) where the Cyther Seal and the typed wordmark stood (2026-11-21) |
 | Classification | **ILLUSTRATIVE** — a frame of the rendering; the page that names it says what it shows in `og:image:alt` |
 | Command | `python3 tools/render-og-film.py flat-ar` (headless Chrome renders `tools/og-card-flat-ar.html` at 1200×630, device scale 1, from a local server on 127.0.0.1) |
 | Canonical inputs | None — the composition, the still and the fonts are tracked files. |
 | Method | The still covers the card; the darkening the pages set behind their words (a top band and a foot band); the identity's primary lockup (the Cyther Seal pixel-fitted at 34 px, left of the wordmark); *كلتاهما بدت مستوية.* in IBM Plex Sans Arabic 300, 58 px, line height 1.4, with *عرضٌ بالضوء* in IBM Plex Sans Arabic 300, 22 px, above it (the lockup stays left to right, as the identity draws it), `#ece7dc` with the front door's text-shadow. |
-| Output | `assets/og/og-card-flat-ar.png` · 1200×630 · 274,961 bytes |
+| Output | `backup/both-looked-flat-v1/assets/og/og-card-flat-ar.png` · 1200×630 · 274,961 bytes |
 | SHA-256 | `9551876f70b1e19bb3bd527e2e656c97dd30aaf07b1be39a0c472e2cefce0b44` |
 | Determinism | Rendered on Google Chrome 157.0.8103.50 ; another Chrome or machine may rasterize differently; the receipt binds these bytes, not the renderer. |
 | Acceptance checks | 1200×630 PNG; the title and the wordmark whole inside the 1.91:1 frame; the lines and the rings visible beside the title. |
@@ -392,16 +407,17 @@ state it records, and their Deployment lines describe the build identity of thei
 | Retired | 2026-11-25: whole to `backup/passage-v1/`, its bytes, its scripts and its probe at the paths they had; the film it opened from had given way to Nightfall on 2026-11-23, and the page dissolved from the one into the other (`docs/deploy.md` §5at). |
 | Owner sign-off | PENDING |
 ---
-## FLAT — Both looked flat: the sequence, its stills and the instrument's plates
+## FLAT — Both looked flat: the sequence, its stills and the instrument's plates, retired
 
 | | |
 |---|---|
+| Retired | 2026-12-03: Both looked flat retired at the owner's direction (*it was made with an earlier identity*); the sequence, its stills and plates moved to `backup/both-looked-flat-v1/` at the paths they had. The receipt below stands as written, its output paths moved with the bytes. |
 | Asset ID | IMG-016 |
 | Source | `tools/render-flat.py` (Blender 5.1.2, Cycles on the Apple GPU): the scene is the script, nothing imported |
 | Classification | **ILLUSTRATIVE** — a rendering, and the page says so beside it (*A rendering. Every fringe in it is computed, not drawn.*); its fringes are computed from published optical constants (the stack glass, 15 nm silver, air gap, steel, by characteristic matrices, for the sodium D lines), while the blocks, the dome and the wedges are the scene's, which the page's notes state |
 | Command | `blender -b --factory-startup --python-exit-code 1 -P tools/render-flat.py -- l <dir> 40 12 1-384` and `-- p <dir> 40 12 1-384` (the portrait composed on its own: one block beyond the other); `-- plates <dir> 64` for the instrument's five plates and `plate.json`; then `python3 tools/encode-flat.py <l-dir> <p-dir> 12 <plates-dir>` (H.264, CRF 23, a keyframe each second, faststart; each still the frame at its second in `js/flat.js`; the plates as JPEG at q 2) |
 | Canonical inputs | None from the repository — the scene is the script. The optical constants are cited in it: fused silica (Malitson 1965), iron (Johnson and Christy 1974), silver (Johnson and Christy 1972), from the refractiveindex.info database (CC0). |
-| Outputs | `flat/media/flat-landscape.mp4` · 1440×810 · 3,220,863 bytes · `flat/media/flat-portrait.mp4` · 810×1440 · 3,359,645 bytes · `flat/media/still-open-landscape.jpg` · 1440×810 · 30,662 bytes · `flat/media/still-open-portrait.jpg` · 810×1440 · 27,701 bytes · `flat/media/still-lines-landscape.jpg` · 1440×810 · 78,288 bytes · `flat/media/still-lines-portrait.jpg` · 810×1440 · 76,895 bytes · `flat/media/still-rings-landscape.jpg` · 1440×810 · 78,963 bytes · `flat/media/still-rings-portrait.jpg` · 810×1440 · 76,984 bytes · `flat/media/still-both-landscape.jpg` · 1440×810 · 69,678 bytes · `flat/media/still-both-portrait.jpg` · 810×1440 · 64,995 bytes · `flat/media/plate-000.jpg` · 1440×810 · 69,296 bytes · `flat/media/plate-025.jpg` · 1440×810 · 92,280 bytes · `flat/media/plate-050.jpg` · 1440×810 · 92,886 bytes · `flat/media/plate-075.jpg` · 1440×810 · 93,077 bytes · `flat/media/plate-100.jpg` · 1440×810 · 93,638 bytes; `flat/media/plate.json` (the plates' camera and planes) |
+| Outputs | `backup/both-looked-flat-v1/flat/media/flat-landscape.mp4` · 1440×810 · 3,220,863 bytes · `backup/both-looked-flat-v1/flat/media/flat-portrait.mp4` · 810×1440 · 3,359,645 bytes · `backup/both-looked-flat-v1/flat/media/still-open-landscape.jpg` · 1440×810 · 30,662 bytes · `backup/both-looked-flat-v1/flat/media/still-open-portrait.jpg` · 810×1440 · 27,701 bytes · `backup/both-looked-flat-v1/flat/media/still-lines-landscape.jpg` · 1440×810 · 78,288 bytes · `backup/both-looked-flat-v1/flat/media/still-lines-portrait.jpg` · 810×1440 · 76,895 bytes · `backup/both-looked-flat-v1/flat/media/still-rings-landscape.jpg` · 1440×810 · 78,963 bytes · `backup/both-looked-flat-v1/flat/media/still-rings-portrait.jpg` · 810×1440 · 76,984 bytes · `backup/both-looked-flat-v1/flat/media/still-both-landscape.jpg` · 1440×810 · 69,678 bytes · `backup/both-looked-flat-v1/flat/media/still-both-portrait.jpg` · 810×1440 · 64,995 bytes · `backup/both-looked-flat-v1/flat/media/plate-000.jpg` · 1440×810 · 69,296 bytes · `backup/both-looked-flat-v1/flat/media/plate-025.jpg` · 1440×810 · 92,280 bytes · `backup/both-looked-flat-v1/flat/media/plate-050.jpg` · 1440×810 · 92,886 bytes · `backup/both-looked-flat-v1/flat/media/plate-075.jpg` · 1440×810 · 93,077 bytes · `backup/both-looked-flat-v1/flat/media/plate-100.jpg` · 1440×810 · 93,638 bytes; `backup/both-looked-flat-v1/flat/media/plate.json` (the plates' camera and planes) |
 | SHA-256 | flat-landscape.mp4 `ce39d38394a20a32ad06164bf4e77e06e73ac866828e9cf990ac2b9293e7f1dd` · flat-portrait.mp4 `44d508abcd2b1cea1bd4b06faf94da32d6d1a70fe061d6fbc2ce3d6ddbd18065` · still-open-landscape.jpg `251f7f31134e274047f0feae64331df405123d026bb625f55534b77f3641bcdf` · still-open-portrait.jpg `f0ef8b26d5b0ecf4090791edc13b5c86043eceed24f1742a304a2682b57dc682` · still-lines-landscape.jpg `c6136b7c20a384db3c5f232fd67cad87cebb71855c936830fa45b4b494f82a27` · still-lines-portrait.jpg `e82e539f3ace5a3e8996d59a264a1762961f594aa6d0431571143aeec3a0816a` · still-rings-landscape.jpg `c5d9bb5dba25b0c1051f22d39755f479ccd965b140195697af0ee58e84ef502f` · still-rings-portrait.jpg `1fe3fece42e2cd8618cb2610d64b673148d83dd8c4178443dcd8b8fb9c04c3fd` · still-both-landscape.jpg `8241d98aa6a283e70f00b764e76befc7822bedd20f6566ef2007c6407f365a5a` · still-both-portrait.jpg `e7bfc2ce291489125948dc47828f57a3daa98f6a8b6b337fc35ac2f96c8d5989` · plate-000.jpg `813b6d588a83537017e991d6bc54b0d47d81fba063bd5c2132356514bb0578f9` · plate-025.jpg `84221a33bce19863cdd2c1f7f33d600f8f2a1a47ec2796f4dfdd450bce59511c` · plate-050.jpg `aa01a3702669266e69553646bc0de065e4e055c850c095f40408fa6fb6a9e260` · plate-075.jpg `ce0a828318f3285968bd794bf54ed78c9d85bab329d1a4c56343b213a158da37` · plate-100.jpg `e2a20d3448baedf185bc6ca6f415a41e5b59aad40cca7ed875861f4050f14278` |
 | Determinism | **Not reproducible byte for byte**: Cycles sampling and its denoiser on one machine; the receipt binds these bytes, not the renderer. The physics is: `tools/test-site.py` holds the page's constants to the renderer's and runs the page's own reflectance against the renderer's under jsc (1e-9). |
 | Acceptance checks | Faststart; 384 frames an orientation at 12 a second (32 s); each still the frame its second names. The fringes stop at the flat's footprint (the bare steel beyond it is the steel's own reflectance); the silver film is a semi-mirror until a flat is within 0.2 mm of its block (R 0.575, T 0.395, from the same matrices). The stack's phase average (0.6918) equals the semi-mirror over bare steel (0.6917), so nothing jumps where the stack takes over. Under the flat at rest the second block shows about four rings, as its dome predicts: 1.06 µm of rise inside the flat, 2 × 1.06 / 0.589 = 3.6 fringes from centre to edge. Browser: `tools/probe-flat.py` (the frame each scroll names, reading ink). |

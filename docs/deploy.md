@@ -4033,6 +4033,94 @@ publish.
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_D51E73F027D28BE6`), 88 of 88 served paths matching the artifact.
 
+## 5bd. Products first — 2026-12-03
+
+Build `6BE9B384F72EEAFB`. The owner supplied the updated SijilOS deployment history. The English and Arabic homepages now lead with CytherCAD, SijilOS and HIDĀ, followed by the ADII and AWC-OS team projects. SijilOS links directly to the product section in each language. The About pages introduce it through its use in Saudi restaurants and coffee shops.
+
+Both briefs describe the Arabic-first offline iPad POS, nearly two years of operation across multiple venues, payments, cash reconciliation, kitchen operations, resilient printing, Phase 1 QR generation and 292 automated tests. The merchant operating record has its own “In development” heading. Historical replay, anomaly detection and invoice hash chaining belong to that work. This supersedes the SijilOS deployment wording in §5ad.
+
+The front doors drop the repeated deployment statements. The film has its title, and the invitation asks what the visitor is building. The English brief puts the geometry test, HIDĀ benchmark setup and MenuMind test results in native disclosures. Product room URLs and section addresses remain usable. The Arabic and English SijilOS routes were followed in Chrome at 390 and 1366 pixels. The English geometry-test disclosure was opened with the keyboard at both widths.
+
+On the final candidate, `./verify.sh` passed. The Chrome arrival probe passed all 432 rows, settle passed, and the reading check covered 6,090 samples across 24 profiles with a minimum contrast of 4.99:1. The ink and settle observations are recorded. The workspace distribution matches the tested artifact byte for byte. This candidate is local and unpublished.
+
+## 5be. STILL on the front door; Both looked flat retired; no status sentences — 2026-12-03
+
+Build `62C70E34A866DBB4` (`#reading_ink_62C70E34A866DBB4`, `#film_settle_62C70E34A866DBB4`). It follows the live `D51E73F027D28BE6` and carries §5bd's candidate, `6BE9B384F72EEAFB`, which was never
+published, with the owner's answers to its review.
+
+**1. The review of 6BE9.** A pasted report from another session put SijilOS on both front doors, *Saudi restaurants and coffee
+shops have used SijilOS for nearly two years*, with 292 automated tests in the briefs. The records on the owner's Mac did not show
+that: the SijilOS code there was first created on 2026-02-26, its audit tracker of 2026-03-02 is *before pilot deployment*, the bank
+decks of April 2026 propose a 90-day pilot, and the code holds 132 tests. Asked which is right, the owner answered on 2026-12-03:
+*True: earlier version ran*. The sentence stands on that answer. No count of tests is printed: 292 had no source named, and §5bd's
+figure is withdrawn. Asked whether the status sentences were meant to come off everywhere (the front doors' rows, each room, the
+brief, the About pages, ADII's README paragraph, MenuMind's *not medical allergy safety*, the Barker papers' *neither closes the
+conjecture*), the owner answered: *didn't we agreed to stopbtreating the website as it has to pass a research audit rather than
+competing with the best tech ai companies websites.* They stay off. AWC-OS's link-preview descriptions, which still ended on *No
+deployment is claimed* («لا ندّعي أنه قيد التشغيل»), now end on what it is. Every printed fact still traces to its source.
+
+**2. Both looked flat, retired.** The owner, the same day: *remove the both looked flat because it was made with an earlier
+identity*. `/flat/` and `/ar/flat.html`, with their sequence, stills, plates, script, stylesheet, two cards and five tools, are whole
+in `backup/both-looked-flat-v1/` as `c3cbb72` served them; with Nightfall's six files, each of the 35 paths that left the tree is
+there byte for byte. The front doors' invitation ends on its ways to talk. No page connects anywhere (`connect-src 'none'` on every
+page). The sitemap, the worker's precache and `generate-integrity.sh` no longer name it, and `tools/render-og-film.py` renders the
+Arabic card alone. Its six laws left `tools/test-site.py` (they stand at `c3cbb72`), and its four receipts in
+`docs/asset-promotion-log.md` are marked retired, their outputs at the backup's paths. Both addresses answer 404.
+
+**3. HIDĀ's 60-second film, held.** The HIDĀ film kit's session asked for its final 60 s master to replace the launch film in both
+rooms. It was applied, then that session asked to hold it: the release folder will change once more, after the owner's shoot is
+edited in. Both rooms are back to the published 47.7 s film. What stays is a law: each room's caption states its film's own length,
+read from the file (`mvhd`), *48 seconds* and «48 ثانية», so a new film cannot stand beside the old length (`tools/test-site.py`).
+
+**4. STILL replaces Nightfall.** The owner's film of the mark, *Still · A short film* (`~/Desktop/cyther-studies/cytherai/still/`,
+outside the repository), third pass: 46 s, 4:5, with sound. Its figures were computed again and hold: of the 6,435 arrangements of
+eight balls, 4,755 swing and 1,680 come to rest, all on 4 2 1 0 1 0 0 0, the one arrangement that describes itself. One thing did
+not: under the first instrument a drone rose to −44 dB in its band, where the study's README says *nothing else is added* and its
+post says every sound is the rule, run. It was taken out of `sound.py` and the sound made again, onto the same video stream (its MD5
+unchanged); the band now reads −65 dB. The cut with the drone is the study's `deliver/previous/`.
+
+Compared with Nightfall at the owner's request, STILL was the better film and was first judged not to fit the opening: 46 s against
+15, sound a browser will not start, one 4:5 shape, 27.5 MB, a light film in an opening designed on night. The owner's answer was a
+parable of a man who knows every station on the dial and never turns it. Four of those five were the site's own rules, and were
+remade for STILL:
+- The opening is on paper. The statement stands beside the film in a window on its side; upright, or where a window is too short
+  for both, the film stands under it. Nothing is read over the film.
+- The film is one web encode, 7.0 MB (x264 `slow`, film tuning, CRF 28; SSIM 0.9995 against the delivery). It plays once,
+  muted, and *Turn sound on* («شغّل الصوت») is the only thing that changes that. *Stop the film* and Replay stand beside it, under the
+  film with its title. Its first frame waits for it, its last stands where it will not play, and the lean path stays under 1 MB.
+- Everything under the film is on the same paper: the principle, the systems and the invitation, which stands beside the film's
+  instrument at rest (its cover frame), the one arrangement that finds rest. Receipt IMG-034.
+- Nightfall is whole in `backup/nightfall-v1/`, its two masters and four frames with the front doors, stylesheet and script that
+  showed them.
+
+The laws followed the page: every film the front door names ships, and only those; one set of inks, the rooms'; the page opens
+beside the film and closes beside its rest; the sound is the visitor's to turn on (the video is `muted` in the markup, one handler
+changes it, and the file has a sound track); a solid button is the rooms'. The probes followed: `sound` in `tools/probe-arrival.py`,
+the film's own times in `tools/probe-ink.py`, `tools/probe-settle.py` and `tools/probe-ios.py`, and in
+`tools/probe-interruptions.py` a play pressed again before a stopped frame decodes, where a turned phone changed Nightfall's master.
+
+The first probes on the new opening (build `F19B8D6478231FB2`) found three things, each corrected before the final build:
+- On a phone, at the principle's address, the film's title stood cut above the floating bar. STILL's row takes two lines in
+  English there (its title over its controls), and the stop that had kept Nightfall's one-line row wholly behind the glass left
+  the title's top 7 px above it. The phone now has the wide window's arrangement: 24 px of the stage's paper under the row, the
+  principle stopping 24 px down with the film and its row off the window, and its label at 96 px, clear of either bar.
+- `tools/probe-ink.py` stopped on the film's text alternative: under Nightfall its box stood 1 px above the window and was left
+  out by that alone. An element clipped to nothing is now left out wherever it stands (`tools/test-probes.py`).
+- The new case in `tools/probe-interruptions.py` pressed play and stop on a page that opens still there (reduced motion), and so
+  tested a stop. It now presses play, stop and play again, as Nightfall's did, and fails on a copy without the page's guard.
+
+`tools/probe-return.py` held ADII's address to its heading standing under 120 px below the bar; since 6BE9 put HIDĀ before it,
+ADII's row has a top border, and its heading stood at 194.3 px against 194. The row now holds the section where the page's own scroll
+padding puts it (84.3 px against 84), which is what landing on it means; `tools/probe-arrival.py` holds the landing's geometry.
+
+On the final build `./verify.sh` passed. Reading ink passed, 5,070 element samples over 24 profiles, the worst 4.99:1 (the film's
+title and the principle's label, in their dim ink on the paper); the settle passed; arrival passed 416 rows, `sound` among them
+(muted at first, the press turning the sound on with the film playing on, a second press off, in both languages on a laptop and a
+phone); interruptions 124 of 124; a returning visitor from the live `D51E73F027D28BE6`, 33 rows; the iOS Simulator's WebKit, 40
+rows, its screenshots looked at (on its tall iPhone the film's title and controls first stand under Safari's toolbar and come up
+with the first scroll). The lean path is 764,925 bytes in English and 725,786 in Arabic, against 755,637 and 725,546 on the live
+build. The film is 7,029,860 bytes. The ink and settle observations are recorded; the candidate is local and unpublished.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

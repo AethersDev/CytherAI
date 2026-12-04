@@ -80,12 +80,12 @@ class SettleTests(unittest.TestCase):
 
 
 class InkTests(unittest.TestCase):
-    def measure(self, glyphs: list, whole: bool):
+    def measure(self, glyphs: list, whole: bool, clipped: bool = False):
         """One paragraph in black on a white window of 4 by 2 pixels; `glyphs` are the pixels its words cover (the second capture
-        shows them in the probe's fill), `whole` whether all of its box is on show."""
+        shows them in the probe's fill), `whole` whether all of its box is on show, `clipped` whether it is clipped to nothing."""
         ground = b"\xff\xff\xff" * 8
         filled = b"".join(b"\xff\x00\xff" if [x, y] in glyphs else b"\xff\xff\xff" for y in range(2) for x in range(4))
-        words = {"element": "p", "text": "words", "ink": "rgb(0, 0, 0)", "x": 0, "y": 0, "w": 4, "h": 2, "whole": whole}
+        words = {"element": "p", "text": "words", "ink": "rgb(0, 0, 0)", "x": 0, "y": 0, "w": 4, "h": 2, "whole": whole, "clipped": clipped}
         captures = {"transparent": (4, 2, ground), "#FF00FF": (4, 2, filled)}
         with mock.patch.object(INK, "js", lambda expr: json.dumps([words]) if expr == INK.ELEMENTS else None), \
              mock.patch.object(INK, "capture", lambda color, _shot: captures[color]):
@@ -95,8 +95,13 @@ class InkTests(unittest.TestCase):
         self.assertEqual([(row["element"], row["glyph_px"], row["min"]) for row in self.measure([[1, 0], [2, 1]], whole=True)], [("p", 2, 21.0)])
 
     def test_words_cut_by_the_window_with_no_glyph_on_show_are_left_out(self) -> None:
-        """As the film's text alternative is, clipped to nothing above the window, and a paragraph whose last padding alone is in view."""
+        """As a paragraph whose last padding alone is in view is."""
         self.assertEqual(self.measure([], whole=False), [])
+
+    def test_words_clipped_to_nothing_are_left_out_wherever_they_stand(self) -> None:
+        """The film's text alternative, for a screen reader: under Nightfall its box stood 1 px above the window, and the rule
+        above left it out by that accident; beside STILL it stands in view (2026-12-03)."""
+        self.assertEqual(self.measure([], whole=True, clipped=True), [])
 
     def test_words_wholly_on_show_with_no_glyph_stop_the_run_unmeasured(self) -> None:
         said = io.StringIO()

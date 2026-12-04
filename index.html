@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="A rendering of CytherAI’s mark designed as a precision reference part, STANDARD No. 001 (a design, not a manufactured object), beside the line Every claim carries its check.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4f1ea">
-<meta name="build-hash" content="D51E73F027D28BE6">
+<meta name="build-hash" content="62C70E34A866DBB4">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/">
@@ -32,50 +32,49 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <!-- the film's first frame, which waits for it to play: asked for here, not when the script runs (on a slow phone link 2.3 s, not 3.0) -->
-<link rel="preload" href="film/nightfall-landscape-open.jpg" as="image" media="(orientation: landscape) and (prefers-reduced-motion: no-preference)">
-<link rel="preload" href="film/nightfall-portrait-open.jpg" as="image" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
+<link rel="preload" href="film/still-open.jpg" as="image" media="(prefers-reduced-motion: no-preference)">
 <link rel="preload" href="adii/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="adii/fonts/public-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CytherAI","url":"https://cytherai.com/","logo":"https://cytherai.com/assets/icons/icon-512.png","email":"contact@cytherai.com","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-<!-- Nightfall plays once, behind the statement. Under it the page is on paper: the principle, the four systems, the invitation. -->
-<link rel="stylesheet" href="css/film.css?v=b85c199b357c" integrity="sha384-ZeuUIKuxvyDIhHxrBs1JpbdVpZdwYEto6GgUOkrHi/YhkZr0TCFIjIRuTcNSfI2F" crossorigin="anonymous">
-<script src="js/film.js?v=a7869f8038cf" defer integrity="sha384-CcpV3S6wao++QxgAH/ogYlKD+1f2NPTZzzRa9bAnYeVpwcEcuB+CnAC18aDVhBPf" crossorigin="anonymous"></script>
+<!-- STILL plays once beside the statement, its sound off until asked. The page is on paper throughout: the principle, the systems, the invitation. -->
+<link rel="stylesheet" href="css/film.css?v=ff30a9412209" integrity="sha384-rGZLh5vHL014X5GzKOxU9SPG7jBbuGQ4pRcJihyQr9VpCX046hIXr26Ct0BcvMyt" crossorigin="anonymous">
+<script src="js/film.js?v=31412ceb2398" defer integrity="sha384-tH1Kc7VM5xKZNlcuwP7+mzPpINrS1ZBYo1cPl3XAGTdM/udPO9J7MGpBvXAWv6ps" crossorigin="anonymous"></script>
 </head>
 <body data-state="film">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="wordmark" href="./" aria-label="CytherAI home" dir="ltr"><img class="logo" src="assets/logo/cytherai.svg?v=b6d98fce2e04" width="131" height="34" alt=""></a><nav class="side" aria-label="Site"><a class="top" href="pages/brief.html">What we build</a><a class="top" href="pages/about.html">About</a><a class="top talk" href="contact.html">Talk to us</a><a class="top" href="ar/" hreflang="ar" lang="ar">العربية</a></nav></header>
 <main id="main" tabindex="-1">
 <div class="stage">
+<section class="landing on"><h1>Let AI change things.<br>Keep control of what&nbsp;changes.</h1><nav aria-label="Start here"><a class="solid" href="#principle">Explore our work ↓</a><a class="plain" href="contact.html">Talk to us →</a></nav></section>
+<div class="reel">
 <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
-<p class="sr">Nightfall, a silent film. The camera passes a hanging lamp and leaves through an open window. It follows a wet street to a mast. Lightning strikes its tip. The camera returns to the rooftop room, where the lamp is still lit.</p>
-<section class="landing on"><h1>Let AI change things.<br>Keep control of what&nbsp;changes.</h1><nav aria-label="Start here"><a class="solid" href="#principle">The four systems ↓</a><a class="plain" href="contact.html">Talk to us →</a></nav></section>
-<button id="replay" class="mono" data-play="Play the film" data-stop="Stop the film" hidden>Replay</button>
-<p class="note mono">A conceptual visualization. It measures no product.</p>
+<p class="sr">Still, a short film with sound. A white disc has eight numbered positions round it, each with a line of seats, and eight black balls in the seats. Every so often it rearranges itself by one rule: each position takes as many balls as there are positions holding its number. The first disc never settles: it swings between two arrangements, faster and faster. The second moves twice and comes to rest, lit from inside. Then every way to place the eight balls, side by side: most swing for ever, and the rest settle on that one arrangement. The balls of one at rest become CytherAI’s mark.</p>
+<div><p class="note mono">Still · A short film</p><span><button id="sound" class="mono" data-off="Turn sound off" hidden>Turn sound on</button><button id="replay" class="mono" data-play="Play the film" data-stop="Stop the film" hidden>Replay</button></span></div>
+</div>
 </div>
 <div class="paper">
-<section id="principle" aria-labelledby="principle-h"><small class="mono">One principle. Four systems.</small><h2 id="principle-h">The model proposes.<br>The system decides.</h2></section>
-<section class="system" id="adii" aria-labelledby="adii-h"><small class="mono">01 · ADII</small><h3 id="adii-h">A number looks wrong.<br>Changing it is a separate&nbsp;decision.</h3>
-<div><p>ADII investigates the number and answers: fix it, leave it, or escalate it. The AI that proposes a fix can’t approve it. Two programs outside the model decide whether the change is allowed and whether it holds.</p>
-<p class="cond">Team research: a paper and a complete reference implementation that runs locally, not deployed in production.</p>
-<a class="route" href="adii/">See what this is based on →</a></div>
-<figure class="plate"><div><img src="adii/poster.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><a href="adii/" tabindex="-1" aria-hidden="true"></a></div><figcaption class="mono">From the recorded run</figcaption></figure></section>
-<section class="system" id="awc-os" aria-labelledby="awc-os-h"><small class="mono">02 · AWC-OS</small><h3 id="awc-os-h">Not every answer is allowed.</h3>
-<div><p>The AI proposes a financial program; a separate engine runs it, refuses it with an allowed alternative, or blocks it.</p>
-<p class="cond">Team demonstration: the MVP runs on an evaluation machine, not on deployed hosting.</p>
-<a class="route" href="awc-os/">See the demonstration →</a></div>
-<figure class="plate"><div><img src="awc-os/media/poster-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""><a href="awc-os/" tabindex="-1" aria-hidden="true"></a></div><figcaption class="mono">From the demonstration film</figcaption></figure></section>
-<section class="system" id="cythercad" aria-labelledby="cythercad-h"><small class="mono">03 · CytherCAD</small><h3 id="cythercad-h">Language in.<br>Valid geometry out.</h3>
-<div><p>Describe a part. CytherCAD turns that description into instructions that build it, restricts invalid geometry during generation, and checks the result afterwards. It runs on-prem, private and air-gapped.</p>
-<p class="cond">CytherAI’s product: validated by CytherAI’s own test, with no deployment claimed.</p>
-<a class="route" href="cythercad/">Read the validation record →</a></div>
+<section id="principle" aria-labelledby="principle-h"><small class="mono">Our work</small><h2 id="principle-h">The model proposes.<br>The system decides.</h2></section>
+<section class="system" id="cythercad" aria-labelledby="cythercad-h"><small class="mono">CytherCAD · Lead product</small><h3 id="cythercad-h">Describe the part.<br>Build the geometry.</h3>
+<div><p>Describe a part. CytherCAD writes the instructions to build it, constrains the geometry as it goes and checks the finished part with a CAD kernel. It runs on your own hardware.</p>
+<a class="route" href="cythercad/">Explore CytherCAD →</a></div>
 <figure class="plate"><div><span class="fig" data-m="validation:T2C192-INV-1-384:cyther">1 of 384</span><a href="cythercad/" tabindex="-1" aria-hidden="true"></a></div><figcaption class="mono">From the validation record · invalid parts, CytherAI’s own test, <span data-m="validation:T2C192-INV-1-384:date">April 2026</span></figcaption></figure></section>
-<section class="system" id="hidaa" aria-labelledby="hidaa-h"><small class="mono">04 · HIDĀ</small><h3 id="hidaa-h">Hear the intent.<br>Verify the&nbsp;action.</h3>
-<div><p>HIDĀ takes a spoken request in Arabic. A model proposes the transfer and HIDĀ decides what is admissible: an amount or a payee counts only if it can be found in the transcript of the user’s own words, and nothing moves without a confirmation bound to the exact draft. It runs entirely on your own Mac.</p>
-<p class="cond">CytherAI’s product: a local research application with a simulated bank, with no deployment claimed.</p>
-<a class="route" href="hidaa/">See the benchmark →</a></div>
+<section class="system" id="sijilos" aria-labelledby="sijilos-h"><small class="mono">SijilOS · Point of sale</small><h3 id="sijilos-h">An offline iPad POS for the restaurant floor.</h3>
+<div><p>Saudi restaurants and coffee shops have used SijilOS for nearly two years. Built for Arabic from the start, it runs on iPad and works offline.</p>
+<a class="route" href="pages/brief.html#sijilos">From the counter to the kitchen →</a></div></section>
+<section class="system" id="hidaa" aria-labelledby="hidaa-h"><small class="mono">HIDĀ · Arabic speech</small><h3 id="hidaa-h">Hear the intent.<br>Verify the&nbsp;action.</h3>
+<div><p>Say who to pay and how much, in Arabic. HIDĀ uses your words to draft the transfer on your Mac. You review the exact amount and recipient before confirming it in a simulated bank.</p>
+<a class="route" href="hidaa/">Inside HIDĀ →</a></div>
 <figure class="plate"><div><img src="hidaa/media/poster.jpg" width="720" height="900" loading="lazy" decoding="async" alt=""><a href="hidaa/" tabindex="-1" aria-hidden="true"></a></div><figcaption class="mono">From the launch film</figcaption></figure></section>
-<section id="talk" aria-labelledby="talk-h"><div><h2 id="talk-h">Tell us what must<br>never happen.</h2><nav aria-label="Talk to us"><a class="solid" href="contact.html">Talk to us →</a><a class="mail" href="mailto:contact@cytherai.com">contact@cytherai.com</a></nav><a class="route" href="flat/">Looking right is not a test: a demonstration in light →</a></div></section>
+<section class="system" id="adii" aria-labelledby="adii-h"><small class="mono">ADII · Team research</small><h3 id="adii-h">A number looks wrong.<br>Changing it is a separate&nbsp;decision.</h3>
+<div><p>When a number looks wrong, ADII investigates the data and proposes a fix, leaves it alone or asks for review. An independent authorizer checks the change and a validator rebuilds the result.</p>
+<a class="route" href="adii/">Watch ADII investigate →</a></div>
+<figure class="plate"><div><img src="adii/poster.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><a href="adii/" tabindex="-1" aria-hidden="true"></a></div><figcaption class="mono">From the recorded run</figcaption></figure></section>
+<section class="system" id="awc-os" aria-labelledby="awc-os-h"><small class="mono">AWC-OS · Team project</small><h3 id="awc-os-h">Not every answer is allowed.</h3>
+<div><p>Ask a financial question. A model writes a program and a separate engine decides whether to run it, offer an alternative or block it.</p>
+<a class="route" href="awc-os/">Watch the demo →</a></div>
+<figure class="plate"><div><img src="awc-os/media/poster-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""><a href="awc-os/" tabindex="-1" aria-hidden="true"></a></div><figcaption class="mono">From the demonstration film</figcaption></figure></section>
+<section id="talk" aria-labelledby="talk-h"><img src="film/still-rest.jpg" width="864" height="1080" loading="lazy" decoding="async" alt=""><div><h2 id="talk-h">What are you<br>building?</h2><nav aria-label="Talk to us"><a class="solid" href="contact.html">Talk to us →</a><a class="mail" href="mailto:contact@cytherai.com">contact@cytherai.com</a></nav></div></section>
 </div>
 </main>
 <footer class="mono"><span>© 2026 CytherAI · Riyadh</span><span><a href="pages/about.html">About</a> · <a href="pages/brief.html">Brief</a> · <a href="contact.html">Contact</a> · <a href="pages/security.html">Security</a> · <a href="pages/privacy.html">Privacy</a> · <a href="pages/terms.html">Terms</a></span></footer>

@@ -11,10 +11,10 @@
 set -euo pipefail
 
 # Files to hash (paths relative to project root)
-# the front door's script and stylesheet (the film) + the rooms' stylesheet + Both looked flat's (flat/): every resource a served page requests
+# the front door's script and stylesheet (the film) + the rooms' stylesheet: every resource a served page requests (Both looked flat's, until 2026-12-03)
 # with an integrity attribute. (The build identity below is a different projection: it covers every deploy.paths
 # byte, requested or not.)
-RESOURCES="css/film.css css/room.css js/film.js css/flat.css js/flat.js"
+RESOURCES="css/film.css css/room.css js/film.js"
 # what a served page requests with no integrity attribute but by a URL that names its bytes all the same (?v=), in the pages
 # and in the worker's precache: the logo in every header (an <img> cannot carry an integrity attribute)
 NAMED="assets/logo/cytherai.svg"

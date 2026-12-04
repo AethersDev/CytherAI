@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""render-og-film.py — the link-preview cards the site renders itself: the Arabic card and Both looked flat's two.
+"""render-og-film.py — the link-preview card the site renders itself: the Arabic card (and until 2026-12-03 Both looked flat's two, backup/both-looked-flat-v1/).
 
 Classification: ILLUSTRATIVE. `render-og-film.py ar` renders tools/og-card-ar.html: since 2026-11-24 the identity kit's English
 card with its line in Arabic (the kit's rendering of the mark as STANDARD No. 001 with nothing drawn on it,
@@ -7,9 +7,7 @@ tools/og-plate-standard-001.jpg; the name; the line in the site's Arabic type), 
 door's statement (backup/nightfall-card-v1/). Headless Chrome renders it at 1200×630, device scale 1, served from the repository
 root by a local server on 127.0.0.1 (the font, the logo and the plate are same-origin there), and writes assets/og/og-card-ar.jpg,
 through sips: link previews are commonly reported to drop an image over about 300 KB (the audit of 2026-11-05), and as a PNG the
-film's frame was 612 KB. The pages' og:image:alt states what it shows and that it is a design, not a manufactured object. `flat` and `flat-ar` render
-Both looked flat's (tools/og-card-flat.html, tools/og-card-flat-ar.html), a still of its sequence with its title, to
-assets/og/og-card-flat.png and assets/og/og-card-flat-ar.png, which stay PNGs: they are dark, and under that size.
+film's frame was 612 KB. The pages' og:image:alt states what it shows and that it is a design, not a manufactured object.
 
 The English card, assets/og/og-card.jpg, is not rendered here since 2026-11-23: it is the identity kit's Open Graph image, copied
 byte for byte (docs/asset-promotion-log.md, IMG-031); the composition that rendered it until then is
@@ -25,11 +23,11 @@ import hashlib, http.server, os, re, struct, subprocess, sys, tempfile, threadin
 from functools import partial
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CARDS = {"ar": "og-card-ar", "flat": "og-card-flat", "flat-ar": "og-card-flat-ar"}
+CARDS = {"ar": "og-card-ar"}
 if len(sys.argv) != 2 or sys.argv[1] not in CARDS:   # no default: the English card is the identity kit's, and is not rendered here
-    sys.exit("usage: render-og-film.py ar|flat|flat-ar")
+    sys.exit("usage: render-og-film.py ar")
 CARD = CARDS["".join(sys.argv[1:])]
-OUT = os.path.join(ROOT, "assets/og/%s.%s" % (CARD, "png" if "flat" in CARD else "jpg"))
+OUT = os.path.join(ROOT, "assets/og/%s.jpg" % CARD)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE = "tools/%s.html" % CARD
 # what the composition draws with: every file its stylesheet and its markup name

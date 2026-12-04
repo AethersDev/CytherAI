@@ -23,12 +23,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/adii/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/adii.html">
-<meta name="build-hash" content="D51E73F027D28BE6">
+<meta name="build-hash" content="62C70E34A866DBB4">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- ADII's evidence, a room of the front door (css/room.css): its arrival says what the recorded run is, what decision it
      shows and what it is, beside the run itself. The paper follows in the owner's words of 2026-11-06, each figure checked
-     against the paper, and what ADII is in its repository's own (AethersDev/adii_team, README, read 2026-11-06). The run as
+     against the paper, and what ADII is, from its repository's README (AethersDev/adii_team; in its own words until 2026-12-03). The run as
      text and the team follow, verbatim from the page as first published (backup/project-pages/adii/). Every URL that
      publication served is kept but the team's CVs, which the owner withdrew on 2026-10-30; the reviewed set is pinned in
      tools/test-site.py. -->
@@ -47,10 +47,10 @@
 <p class="by">Built by Group 05: Malek Alhazmi, Joorie Alsakran, Ibrahem Altowalah and Nasser Alzaid. <a class="plain" href="#paper">The paper ↓</a> <a class="plain" href="#team">Their roles ↓</a></p>
 </div>
 <p class="body">Daily revenue for 18 August had fallen by about half. ADII traced the drop to a staging filter that left out two distributors’ orders, and proposed removing it. Its answer, <em>Fix it</em>, came only after the authorizer allowed the change and the validator accepted it, having rebuilt the data from a frozen copy with the change applied. The AI that proposed it didn’t approve it.</p>
-<p class="limit">Team research: a paper and a complete reference implementation that runs locally, not deployed in production. This is one recorded run.</p>
+<p class="limit">Watch a recorded investigation from the team’s local reference implementation.</p>
 <figure id="run"><video controls playsinline muted preload="metadata" poster="poster.jpg"><source src="replay.mp4" type="video/mp4"></video><figcaption>ADII’s interface · 68 seconds · without sound <a class="plain" href="#text">Read the run ↓</a></figcaption></figure>
 </div>
-<nav class="next" aria-label="From here"><a class="solid" href="../contact.html">Tell us what must never happen →</a><a class="plain" href="../#adii">← The four systems</a></nav>
+<nav class="next" aria-label="From here"><a class="solid" href="../contact.html">Tell us what must never happen →</a><a class="plain" href="../#adii">← Our work</a></nav>
 <section id="paper" aria-labelledby="paper-h">
 <span class="label">The paper · In the team’s words</span>
 <h2 id="paper-h">Guardrails don’t only protect you from a bad agent. They can hide it.</h2>
@@ -69,7 +69,7 @@
 </section>
 <section id="system" aria-labelledby="system-h">
 <h2 id="system-h">What ADII is</h2>
-<p>A complete, locally running reference implementation. We engineered and qualified the authority boundaries as if they mattered in production; we have not deployed it into a production customer environment. It claims no high availability, single sign-on, managed secrets, enterprise connectors, operations or data-residency story.</p>
+<p>The reference implementation runs locally. Each proposed change passes through the authorizer and the validator before ADII applies it.</p>
 <table class="words">
 <tr><th>Investigator</th><td>Reaches the data only through a read-only tool layer, never imports the validator or the evaluation, and submits a decision: fix it, leave it, or escalate it.</td></tr>
 <tr><th>Authorizer</th><td>Decides whether the change is permitted here.</td></tr>
