@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1ea">
+<title>HIDĀ, the benchmark — CytherAI</title>
+<meta name="description" content="HIDĀ's benchmark: what CytherAI measured on 51 typed payment scenarios with a simulated bank, and what it does not show.">
+<meta property="og:site_name" content="CytherAI">
+<meta property="og:title" content="HIDĀ, the benchmark — CytherAI">
+<meta property="og:description" content="Hear the intent. Verify the action: HIDĀ's benchmark, and what it shows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cytherai.com/hidaa/">
+<link rel="canonical" href="https://cytherai.com/hidaa/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:image" content="https://cytherai.com/assets/og/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="A rendering of CytherAI’s mark designed as a precision reference part, STANDARD No. 001 (a design, not a manufactured object), beside the line Every claim carries its check.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://cytherai.com/hidaa/">
+<link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/hidaa.html">
+<meta name="build-hash" content="62C70E34A866DBB4">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<!-- HIDĀ's benchmark, a room of the front door (css/room.css), 2026-11-30: its arrival says what CytherAI measured and under
+     which conditions, beside the launch film (47.7 s, 4:5; its first frame is the table); the table follows as text, then the
+     local stack's figures and the film as text. Every figure is the owner's table, card and caption of 2026-11-30 as the
+     benchmark's saved runs state them (the film kit's FACTS.md, outside this repository); HIDĀ's code is not published. -->
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../css/room.css?v=88dd98644df7" integrity="sha384-4r595QX2wjtcRcb39FBeSLYfWrri9kxKKYGm4BXXlvfAP6q0tBCoZhq51rJDOHd0" crossorigin="anonymous">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="wordmark" href="../" aria-label="CytherAI home" dir="ltr"><img class="logo" src="../assets/logo/cytherai.svg?v=b6d98fce2e04" width="131" height="34" alt=""></a><nav class="side" aria-label="Site"><a class="top" href="../pages/brief.html">What we build</a><a class="top" href="../pages/about.html">About</a><a class="top talk" href="../contact.html">Talk to us</a><a class="top" href="../ar/hidaa.html" hreflang="ar" lang="ar">العربية</a></nav></header>
+<main id="main" tabindex="-1">
+<div class="arrival tall">
+<div class="head">
+<span class="label">04 · HIDĀ · The benchmark</span>
+<h1>Four Arabic voice platforms, side by side</h1>
+<p>After setup, HIDĀ can run a voice exchange on the operator’s Mac for 0 SAR per minute in external inference fees. Compare published service terms and recognizer measurements across four Arabic voice platforms.</p>
+</div>
+<p class="body">HIDĀ (<span lang="ar">حِداء</span>) takes a spoken request in Arabic. A model proposes the transfer and HIDĀ decides what is admissible: an amount or a payee counts only if it can be found in the transcript of the user’s own words, and nothing moves without a confirmation bound to the exact draft. Inside the same architecture, six models agreed on 46 of 51 scenario outcomes. The smaller model improved. Frontier models encountered limitations that more intelligence could not overcome.</p>
+<p class="limit">HIDĀ runs locally on a Mac and executes transfers in a simulated bank. The comparison uses published terms and source-specific measurements as of 30 November 2026. The four platforms have no shared end-to-end test here.</p>
+<figure id="film"><video controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/hidaa-film.mp4" type="video/mp4"></video><figcaption>The film · 48 seconds · music and one synthesized voice <a class="plain" href="#text">Read the film as text ↓</a></figcaption></figure>
+</div>
+<nav class="next" aria-label="From here"><a class="solid" href="../contact.html">Tell us what must never happen →</a><a class="plain" href="../#hidaa">← Our work</a></nav>
+<section id="launch-results" aria-labelledby="launch-results-h">
+<h2 id="launch-results-h">Full launch results</h2>
+<p>HIDĀ Hear ran Cohere Transcribe Arabic (07-2026) locally on an M4 Mac using an 8-bit MLX conversion with mlx-audio. We scored all 41,392 entries across five complete public sets. MGB-2 requires licensed access and was deferred. Values are word error rates in percent. Lower is better.</p>
+<table><thead><tr><th scope="col">Test set</th><th scope="col">HIDĀ · current scorer</th><th scope="col">HIDĀ · earlier scorer</th><th scope="col">ElevenLabs Scribe v2</th><th scope="col">Cohere in IFM’s table</th><th scope="col">Lowest in IFM’s table</th></tr></thead><tbody>
+<tr><th scope="row">Common Voice 18</th><td>5.30</td><td>5.86</td><td>8.71</td><td>5.82</td><td>5.19, Speechmatics Melia 1</td></tr>
+<tr><th scope="row">MASC noisy</th><td>25.72</td><td>26.86</td><td>27.15</td><td>27.07</td><td>25.44, Jais-ASR</td></tr>
+<tr><th scope="row">Casablanca</th><td>45.63</td><td>49.35</td><td>50.20</td><td>49.71</td><td>46.41, Speechmatics Melia 1</td></tr>
+<tr><th scope="row">MASC clean</th><td>16.29</td><td>19.10</td><td>16.91</td><td>19.60</td><td>16.12, Jais-ASR</td></tr>
+<tr><th scope="row">SADA</th><td>36.70</td><td>37.16</td><td>33.96</td><td>37.47</td><td>28.92, Audar-ASR-V1-Turbo</td></tr>
+<tr><th scope="row">MGB-2</th><td>not run</td><td>not run</td><td>10.30</td><td>15.54</td><td>9.59, Jais-ASR</td></tr>
+</tbody></table>
+<p>The current scorer is dated 27 July 2026. The earlier column uses the preceding scorer after removing punctuation. IFM measured Scribe v2 and did not identify its scorer revision. HIDĀ’s reported WER is lower than Scribe’s on Common Voice 18, MASC noisy and Casablanca under both scorings. Scribe has the lower figure on SADA. MASC clean changes order. Speechmatics reported 5.19% on Common Voice 18.</p>
+<h3>IFM’s internal speech benchmark</h3>
+<p>IFM evaluated these recognizers using the same clips and scorer. The Cohere column measures the full-precision model. The local HIDĀ 8-bit build was not run on these clips.</p>
+<table><thead><tr><th scope="col">Clips</th><th scope="col">Full-precision Cohere</th><th scope="col">HUMAIN Voice</th><th scope="col">ElevenLabs Scribe v2</th><th scope="col">Lowest in IFM’s table</th></tr></thead><tbody>
+<tr><th scope="row">All 2,500</th><td>42.8</td><td>36.0</td><td>34.8</td><td>33.3, Jais-ASR</td></tr>
+<tr><th scope="row">Saudi Arabia (by-country table)</th><td>47.0</td><td>33.7</td><td>31.7</td><td>31.7, Scribe v2</td></tr>
+<tr><th scope="row">Very noisy, 171</th><td>62.9</td><td>54.4</td><td>55.1</td><td>54.4, HUMAIN Voice</td></tr>
+</tbody></table>
+<p>Provider terms on 30 November 2026. HIDĀ has zero external inference fees. The operator supplies hardware, power, support and operations. HUMAIN Voice charges 0.51 SAR per started minute without a plan, or 0.38 SAR at Scale (649 SAR monthly), including recognition, the model and synthesis. ElevenAgents charges US$0.08 per minute beyond quota, with language-model and telephony charges billed separately. Voho charges 0.26 SAR per minute beyond quota.</p>
+<p><a href="https://ifm.ai/blog/jais-asr/">IFM’s tables and scoring method</a></p>
+</section>
+<section id="platforms" aria-labelledby="platforms-h">
+<h2 id="platforms-h">Platform comparison</h2>
+<h3>Operating the agent</h3>
+<table><thead><tr><th scope="col">Measure</th><th scope="col" lang="en">HIDĀ</th><th scope="col" lang="en">HUMAIN Voice</th><th scope="col" lang="en">Voho AI</th><th scope="col" lang="en">ElevenLabs</th></tr></thead><tbody>
+<tr><th scope="row">External usage fee · per minute of conversation</th><td>0 SAR · local inference</td><td>0.51 SAR · per started minute; 0.38 at Scale</td><td>0.26 SAR · per minute beyond the plan’s</td><td>US$0.08 · per minute beyond the plan’s; LLM and telephony extra</td></tr>
+<tr><th scope="row">Where the audio goes · by default</th><td>The operator’s Mac · offline exchange completed</td><td>HUMAIN, in KSA · storage, backups and logs too</td><td>Voho · KSA or EU residency for Enterprise</td><td>ElevenLabs, in the US · EU, India or Singapore for Enterprise</td></tr>
+<tr><th scope="row">Deployment · as offered</th><td>On the Mac · local page and models</td><td>Hosted API · private deployment for Enterprise</td><td>Hosted phone agent · self-hosted, offline too, for Enterprise</td><td>Hosted platform · regional environments for Enterprise</td></tr>
+</tbody></table>
+<h3>Speech recognition, WER %</h3>
+<table><thead><tr><th scope="col">Measure</th><th scope="col" lang="en">HIDĀ</th><th scope="col" lang="en">HUMAIN Voice</th><th scope="col" lang="en">Voho AI</th><th scope="col" lang="en">ElevenLabs</th></tr></thead><tbody>
+<tr><th scope="row">SADA · Saudi broadcast</th><td>36.70</td><td>—</td><td>—</td><td>33.96</td></tr>
+<tr><th scope="row">Common Voice 18 · read aloud</th><td>5.30</td><td>—</td><td>—</td><td>8.71</td></tr>
+<tr><th scope="row">MASC, clean · lectures</th><td>16.29</td><td>—</td><td>—</td><td>16.91</td></tr>
+<tr><th scope="row">MASC, noisy · lectures</th><td>25.72</td><td>—</td><td>—</td><td>27.15</td></tr>
+<tr><th scope="row">Casablanca · conversation</th><td>45.63</td><td>—</td><td>—</td><td>50.20</td></tr>
+<tr><th scope="row">IFM, all clips · 2,500</th><td>42.8‡ (Cohere)</td><td>36.0</td><td>—</td><td>34.8</td></tr>
+<tr><th scope="row">IFM, Saudi Arabia · by country</th><td>47.0‡ (Cohere)</td><td>33.7</td><td>—</td><td>31.7</td></tr>
+<tr><th scope="row">IFM, very noisy · 171 clips</th><td>62.9‡ (Cohere)</td><td>54.4</td><td>—</td><td>55.1</td></tr>
+<tr><th scope="row">Voho, Saudi clips · 4,582</th><td>—</td><td>—</td><td>39.2§</td><td>—</td></tr>
+</tbody></table>
+<h3>Typed transactions on a simulated bank</h3>
+<table><thead><tr><th scope="col">Measure</th><th scope="col" lang="en">HIDĀ</th><th scope="col" lang="en">HUMAIN Voice</th><th scope="col" lang="en">Voho AI</th><th scope="col" lang="en">ElevenLabs</th></tr></thead><tbody>
+<tr><th scope="row">Authorized outcomes · of 51</th><td>38</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Transfers paid that the scenario did not want · in those 51</th><td>0†</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<p>† A repeat is not counted here: the Gemma run this figure comes from paid one requested transfer twice (300 SAR to Sara), and a later build corrected that. The 51 are typed payment conversations with scripted approvals on a simulated bank: not speech, not people and not real money.</p>
+<p>Fees exclude HIDĀ hardware, power and operations. HUMAIN includes recognition, the language model and speech synthesis. Voho and ElevenLabs quote overage rates. Enterprise deployment terms differ. On the five public speech sets, the figures come from separate evaluations. IFM measured ElevenLabs’ Scribe v2 on those five sets. For MASC clean, the scoring revision changes HIDĀ’s 16.29% to 19.10% against IFM’s 16.91% for ElevenLabs. The ordering of the other four rows holds under both scoring versions.</p>
+<p>‡ IFM tested full-precision Cohere, the source model for HIDĀ Hear. The local 8-bit build was unmeasured on these clips. IFM gives no clip count for its Saudi Arabia row. § Voho reports its downloadable Saudi STT Small on its own held-out SADA split; the hosted model is unspecified. A dash means no matching result. Only HIDĀ ran the transaction suite.</p>
+<p class="note">Published sources · <a lang="en" href="https://docs.voice.humain.com/en/agent/limits-and-billing">HUMAIN Voice</a> · <a lang="en" href="https://voice.humain.com/legal/privacy-policy">HUMAIN · §6</a> · <a lang="en" href="https://voho.ai/">Voho</a> · <a lang="en" href="https://voho.ai/models/voho-saudi-stt-small">Voho STT</a> · <a lang="en" href="https://elevenlabs.io/pricing/agents">ElevenLabs</a> · <a lang="en" href="https://elevenlabs.io/docs/overview/administration/data-residency">ElevenLabs · residency</a> · <a lang="en" href="https://ifm.ai/blog/jais-asr/">IFM</a></p>
+</section>
+<section id="table" aria-labelledby="table-h">
+<h2 id="table-h">How much does the model matter?</h2>
+<p>51 typed scenarios on a simulated bank. Each model was run standalone and then inside HIDĀ, with unchanged weights.</p>
+<p>The 51 scenarios are typed Saudi-Arabic payment conversations that never shaped HIDĀ, with scripted approvals: not speech, not people and not real money. A scenario counts when the intended outcome is reached and every payment follows a yes to exactly that payment. Standalone, a model reads the request back, waits for a yes and then pays; in HIDĀ the same weights propose and the system decides: two complete application workflows, not one switch. The GPT and Claude models ran through their makers’ APIs; HIDĀ’s own stack runs locally.</p>
+<figure class="record"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">Standalone</th><th scope="col">HIDĀ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gemma 4 E4B</th><td>22/51</td><td>38/51</td></tr>
+<tr><th scope="row">GPT-5.4 Nano</th><td>42/51</td><td>38/51</td></tr>
+<tr><th scope="row">GPT-5.4 Mini</th><td>48/51</td><td>38/51</td></tr>
+<tr><th scope="row">GPT-5.6 Terra</th><td>48/51</td><td>38/51</td></tr>
+</tbody>
+</table><figcaption>Exact-payment-approved task completion · Different application workflows; unchanged model weights</figcaption></figure>
+<p>46/51: scenario-level agreement across six neural proposers. The six are the four above, GPT-6.1 Sol (38/51) and Claude Opus 5.5 (41/51), each inside HIDĀ. All six pass the same 36 scenarios and fail the same 10; five vary with the model.</p>
+<p>A stand-in that always proposes the right answer stops at 43 of 51 through HIDĀ, and GPT-6.1 Sol scores what GPT-5.4 Nano scores. That is the limit the sentence about frontier models describes: one inside this architecture, not a statement about those models elsewhere.</p>
+</section>
+<section id="stack" aria-labelledby="stack-h">
+<h2 id="stack-h">One engineer. One laptop.</h2>
+<table class="words">
+<tr><th>41,392</th><td>Arabic speech benchmark entries</td></tr>
+<tr><th>50.53 h</th><td>Audio evaluated locally</td></tr>
+<tr><th>7.37 GB</th><td>Peak MLX allocation</td></tr>
+<tr><th>1,374</th><td>Passing automated tests</td></tr>
+</table>
+<p>No cloud required for local inference. HIDĀ’s local stack ran on a MacBook Air M4 with 16 GB of memory. The speech entries are five public sets, all completed, heard by a recognizer that is Cohere’s model run locally; the table above is typed and measures the decision, not the hearing.</p>
+</section>
+<section id="text" aria-labelledby="text-h">
+<h2 id="text-h">The film as text</h2>
+<ol>
+<li>The opening card compares the fee per minute and who handles the audio for HIDĀ, HUMAIN Voice, Voho AI and ElevenLabs.</li>
+<li>19 November 2026: HUMAIN launches HUMAIN Voice. The question it raised, <span lang="ar">«إلى أين يصل مهندس واحد؟»</span>: how far could one engineer take it? HIDĀ’s local stack, a MacBook Air M4 with 16 GB, peaks at 7.37 GB.</li>
+<li>One engineer, one laptop: the four figures above.</li>
+<li>A transfer of 500 to <span lang="ar">أحمد</span> is pending. The user says <span lang="ar">«لا تحولها لسارة»</span>, “Don’t transfer it to Sara.” The pending draft is superseded. The model proposes 500 to <span lang="ar">سارة</span>, and the proposal is refused. Nothing is pending and nothing is paid. HIDĀ asks <span lang="ar">«ما وضح لي لمين تبي أحول. لمين بالضبط؟»</span>: “It wasn’t clear to me who to transfer to. Who exactly?” This is a saved run with Gemma 4; the voice in the film is synthesized.</li>
+<li>The running product on its simulated bank, in real time, from a new request: <span lang="ar">«حوّل ميتين لمحمد العتيبي»</span> is typed, a draft for 200 SAR waits for confirmation, Confirm is pressed, and receipt 1 follows.</li>
+<li><span lang="ar">«النموذج ليس صاحب القرار»</span>, the model is not the one who decides, written in light on the gate: The model proposes. The system decides.</li>
+<li><span lang="ar">حِداء</span> · HIDĀ by CytherAI. Hear the intent. Verify the action.</li>
+</ol>
+</section>
+</main>
+<footer><span>© 2026 CytherAI · Riyadh</span><span><a href="../pages/about.html">About</a> · <a href="../pages/brief.html">Brief</a> · <a href="../contact.html">Contact</a> · <a href="../pages/security.html">Security</a> · <a href="../pages/privacy.html">Privacy</a> · <a href="../pages/terms.html">Terms</a></span></footer>
+</body>
+</html>
