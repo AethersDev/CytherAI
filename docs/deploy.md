@@ -4151,6 +4151,8 @@ worst 4.99:1; the settle, PASS; arrival, 416 of 416; interruptions, 124 of 124; 
 33; the iOS Simulator's WebKit, 40 of 40, its screenshots looked at (both front doors' HIDĀ row shows the sheet). The lean path is
 718,561 bytes in English and 679,422 in Arabic, 46,364 less than on the live build: the poster's difference.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_0846617CE7689A82`), 64 of 64 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

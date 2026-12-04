@@ -14416,6 +14416,35 @@
               "vaic/evidence/current-browser-observations.v0.json#origin_closure_62C70E34A866DBB4"
             ],
             "observed_at": "2026-12-04"
+          },
+          {
+            "evaluator": "ORIGIN_HARNESS",
+            "coverage": "EXHAUSTIVE",
+            "artifact_build": "0846617CE7689A82",
+            "artifact_manifest_hash": "a60c7ae68c1a585cd0b362086b2c8d09aab4523353fec58f1d98a81ccd6ebcd6",
+            "record_hash": "a31fe5651b58190d27c2d5ad6ffc2cc2013bad8ffa624786c770fb4420af25ef",
+            "grammar_hash": "47cfc551a6c524bfd15243e783ea97aa0e318422eb86cbb13fd55c5b6823ff8a",
+            "policy_hash": "23770bc176ecc06aa75a10d59944b501053bbf38cb73ead5f07c031a44dfafa5",
+            "verification_identity": "EXTERNAL",
+            "environment": {
+              "capability_profile": "production_origin",
+              "device": "local_host",
+              "viewport": null,
+              "runtime": "curl 8.7.1 (system trust store), against https://cytherai.com/",
+              "accessibility_mode": null
+            },
+            "harness_identity": "tools/probe-origin.py",
+            "harness_version": "a5a9f8d7cda5",
+            "method": {
+              "measurement": "every served path of the artifact over http (301 to the same https path) and https (sha256 against deploy.sh's build, cache-busted); the declared hidden paths; MIME, a byte range of every MP4 shipped, worker generation, TLS, the www host; headers against the contract as amended in §7",
+              "threshold": "64 of 64 redirect and match; every hidden path 404 with the styled body; every MP4 answers a byte range with the artifact's bytes; no header beyond the accepted limits missing",
+              "units": "paths"
+            },
+            "result": "PASS",
+            "evidence": [
+              "vaic/evidence/current-browser-observations.v0.json#origin_closure_0846617CE7689A82"
+            ],
+            "observed_at": "2026-12-04"
           }
         ]
       },
