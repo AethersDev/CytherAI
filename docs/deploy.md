@@ -4121,6 +4121,8 @@ rows, its screenshots looked at (on its tall iPhone the film's title and control
 with the first scroll). The lean path is 764,925 bytes in English and 725,786 in Arabic, against 755,637 and 725,546 on the live
 build. The film is 7,029,860 bytes. The ink and settle observations are recorded; the candidate is local and unpublished.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_62C70E34A866DBB4`), 64 of 64 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
