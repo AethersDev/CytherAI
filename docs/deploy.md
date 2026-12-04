@@ -4123,6 +4123,34 @@ build. The film is 7,029,860 bytes. The ink and settle observations are recorded
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_62C70E34A866DBB4`), 64 of 64 served paths matching the artifact.
 
+## 5bf. HIDĀ's 60-second film — 2026-12-04
+
+Build `0846617CE7689A82` (`#reading_ink_0846617CE7689A82`, `#film_settle_0846617CE7689A82`). It follows the live
+`62C70E34A866DBB4` and changes HIDĀ's film, its poster and the rooms' words for them, nothing else.
+
+The film kit's session (`~/Desktop/project/HIDAA-film-kit`, outside the repository) delivered its final master once the owner's
+shoot was edited in, in `out/release/site/`, checked here against `out/release/SHA256SUMS` (all OK). `hidaa/media/hidaa-film.mp4`
+is the kit's `out/hidaa_receipt.final.mp4` at 720 × 900, H.264 at 30 frames a second and AAC, the index first, 60.000 s,
+4,532,805 bytes (sha256 `e264e27ddcc0…`). `poster.jpg` is its first frame, the printed sheet *HIDĀ Bench Notes* (720 × 900,
+94,363 bytes, `60e8dfef5ff4…`), which is also the picture in HIDĀ's row on both front doors. The 47.7 s launch cut and its poster,
+as published from `40ef626`, are whole in `backup/hidaa-launch-film-v1/`; §5av keeps its record of 30 November as written.
+
+The captions (*The film · 60 seconds · two synthesized voices, the caller’s and HIDĀ’s*; «الفيلم · 60 ثانية · صوتان مولَّدان
+آليًا: المتصل وحِداء») and the film as text, eight scenes in each room where there were seven, are the kit's `FILM_AS_TEXT.md`
+verbatim (sha256 `263a06c26e5a…`; its first delivery left out the sheet's second foot line, *Public Arabic test sets · published
+rates*, and the kit's session added it). Every figure in them was checked: those the rooms already printed (5.30, 8.71, 25.72,
+27.15, 45.63, 50.20, 0.51 SAR, US$0.08, 22 and 38) against the rooms, and the new ones against the kit's `FACTS.md` and
+`out/release/PUBLIC_EVIDENCE.md`: the on-screen confirmation above the simulated bank's voice limit of 1,000 SAR; *18 only with
+HIDĀ, 2 only without it* (20 both ways, 11 neither); each provider's default data storage, *Saudi Arabia* and *US by default*
+(its terms read 3 December 2026); one take of the running product, 1 December 2026, in real time with nothing cut, beside a press
+that is a rendered reconstruction, as the text says. The kit's `docs/` is unpublished and was not read for this.
+
+The caption law (`tools/test-site.py`) holds each caption to the file's own length, 60 seconds; it failed on the new film under
+the old caption before the text was applied. `./verify.sh` passes. On the build: reading ink, 5,070 samples over 24 profiles,
+worst 4.99:1; the settle, PASS; arrival, 416 of 416; interruptions, 124 of 124; a returning visitor from `62C70E34A866DBB4`, 33 of
+33; the iOS Simulator's WebKit, 40 of 40, its screenshots looked at (both front doors' HIDĀ row shows the sheet). The lean path is
+718,561 bytes in English and 679,422 in Arabic, 46,364 less than on the live build: the poster's difference.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

@@ -23,11 +23,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/hidaa/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/hidaa.html">
-<meta name="build-hash" content="62C70E34A866DBB4">
+<meta name="build-hash" content="0846617CE7689A82">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- HIDĀ's benchmark, a room of the front door (css/room.css), 2026-11-30: its arrival says what CytherAI measured and under
-     which conditions, beside the launch film (47.7 s, 4:5; its first frame is the table); the table follows as text, then the
+     which conditions, beside the launch film (60 s, 4:5; its first frame is the table); the table follows as text, then the
      local stack's figures and the film as text. Every figure is the owner's table, card and caption of 2026-11-30 as the
      benchmark's saved runs state them (the film kit's FACTS.md, outside this repository); HIDĀ's code is not published. -->
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -46,7 +46,7 @@
 </div>
 <p class="body">HIDĀ (<span lang="ar">حِداء</span>) takes a spoken request in Arabic. A model proposes the transfer and HIDĀ decides what is admissible: an amount or a payee counts only if it can be found in the transcript of the user’s own words, and nothing moves without a confirmation bound to the exact draft. Inside the same architecture, six models agreed on 46 of 51 scenario outcomes. The smaller model improved. Frontier models encountered limitations that more intelligence could not overcome.</p>
 <p class="limit">HIDĀ runs locally on a Mac and executes transfers in a simulated bank. The comparison uses published terms and source-specific measurements as of 30 November 2026. The four platforms have no shared end-to-end test here.</p>
-<figure id="film"><video controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/hidaa-film.mp4" type="video/mp4"></video><figcaption>The film · 48 seconds · music and one synthesized voice <a class="plain" href="#text">Read the film as text ↓</a></figcaption></figure>
+<figure id="film"><video controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/hidaa-film.mp4" type="video/mp4"></video><figcaption>The film · 60 seconds · two synthesized voices, the caller’s and HIDĀ’s <a class="plain" href="#text">Read the film as text ↓</a></figcaption></figure>
 </div>
 <nav class="next" aria-label="From here"><a class="solid" href="../contact.html">Tell us what must never happen →</a><a class="plain" href="../#hidaa">← Our work</a></nav>
 <section id="launch-results" aria-labelledby="launch-results-h">
@@ -130,13 +130,14 @@
 <section id="text" aria-labelledby="text-h">
 <h2 id="text-h">The film as text</h2>
 <ol>
-<li>The opening card compares the fee per minute and who handles the audio for HIDĀ, HUMAIN Voice, Voho AI and ElevenLabs.</li>
-<li>19 November 2026: HUMAIN launches HUMAIN Voice. The question it raised, <span lang="ar">«إلى أين يصل مهندس واحد؟»</span>: how far could one engineer take it? HIDĀ’s local stack, a MacBook Air M4 with 16 GB, peaks at 7.37 GB.</li>
-<li>One engineer, one laptop: the four figures above.</li>
-<li>A transfer of 500 to <span lang="ar">أحمد</span> is pending. The user says <span lang="ar">«لا تحولها لسارة»</span>, “Don’t transfer it to Sara.” The pending draft is superseded. The model proposes 500 to <span lang="ar">سارة</span>, and the proposal is refused. Nothing is pending and nothing is paid. HIDĀ asks <span lang="ar">«ما وضح لي لمين تبي أحول. لمين بالضبط؟»</span>: “It wasn’t clear to me who to transfer to. Who exactly?” This is a saved run with Gemma 4; the voice in the film is synthesized.</li>
-<li>The running product on its simulated bank, in real time, from a new request: <span lang="ar">«حوّل ميتين لمحمد العتيبي»</span> is typed, a draft for 200 SAR waits for confirmation, Confirm is pressed, and receipt 1 follows.</li>
-<li><span lang="ar">«النموذج ليس صاحب القرار»</span>, the model is not the one who decides, written in light on the gate: The model proposes. The system decides.</li>
-<li><span lang="ar">حِداء</span> · HIDĀ by CytherAI. Hear the intent. Verify the action.</li>
+<li>The opening: HIDĀ Bench Notes, CytherAI’s printed sheet, Riyadh, December 2026. Arabic speech recognition, word error on Common Voice 18, lower is better: HIDĀ 5.30%, ElevenLabs 8.71%. MASC noisy: 25.72% against 27.15%. Casablanca: 45.63% against 50.20%. No published figure exists for HUMAIN Voice on these sets. Inference: on-device for HIDĀ’s local stack, cloud for the standard hosted offerings of HUMAIN Voice and ElevenLabs. Data storage: your device, Saudi Arabia, US by default. External fee per minute: 0 SAR, 0.51 SAR, US$0.08. Engineered in Riyadh. Runs on one Mac. Separate evaluations: ElevenLabs as measured by IFM. Public Arabic test sets and published rates.</li>
+<li>Which amount will the caller approve? The running product on a simulated bank with no real money: one take, in real time, with nothing cut. A synthesized caller says <span lang="ar">«حول خمسة آلاف لأحمد»</span>, “Transfer five thousand to Ahmed.” HIDĀ shows what it heard, drafts 5,000 SAR to <span lang="ar">أحمد</span> and reads it back: <span lang="ar">«تحويل 5000 ريال إلى أحمد. أكّد من الشاشة.»</span>, “Transfer 5,000 riyals to Ahmed. Confirm on the screen.” Above the simulated bank’s voice limit of 1,000 SAR, only the on-screen button can confirm.</li>
+<li>The caller corrects it: <span lang="ar">«لا قصدي خمسمئة»</span>, “No, I meant five hundred.” On a press beside the Mac, a rendered reconstruction, the last zero of 5,000 drops out of the type and the name stays: the 5,000 draft is closed and a 500 draft is held.</li>
+<li>HIDĀ reads the new draft back: <span lang="ar">«تحويل 500 ريال إلى أحمد. للتأكيد، قل نعم.»</span>, “Transfer 500 riyals to Ahmed. To confirm, say yes.” The caller: <span lang="ar">«نعم، أكد.»</span>, “Yes, confirm.”</li>
+<li>The draft turns from waiting to executed: 500 SAR to <span lang="ar">أحمد</span>, receipt 1. HIDĀ: <span lang="ar">«تم تحويل 500 ريال إلى أحمد. رقم العملية 1.»</span>, “500 riyals transferred to Ahmed. Transaction number 1.”</li>
+<li>The bench: the Mac, the press and the receipt it printed. Voice processed on this Mac. External inference fee: 0 SAR.</li>
+<li>Authorized outcomes of 51 typed transfer scenarios, the same local model: 22 without HIDĀ, 38 with HIDĀ. 18 only with HIDĀ, 2 only without it.</li>
+<li><span lang="ar">حِداء</span> · HIDĀ, with its sound mark. <span lang="ar">«ما يتحرّك إلا بكلماتك.»</span>: it moves only on your words. cytherai.com/hidaa. Engineered in Riyadh, Saudi Arabia.</li>
 </ol>
 </section>
 </main>
