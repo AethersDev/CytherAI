@@ -14,6 +14,7 @@ import socket
 import tempfile
 import threading
 import time
+import urllib.request
 from functools import partial
 from pathlib import Path
 
@@ -49,7 +50,7 @@ def main():
 
     try:
         with tempfile.TemporaryDirectory() as profile:
-            proc, _, ws = browser.chrome(profile)
+            proc, port, ws = browser.chrome(profile)
             try:
                 tab = browser.Tab(ws)
                 version = tab.send("Browser.getVersion")["product"]
@@ -57,6 +58,8 @@ def main():
                 tab.js("""Promise.all([caches.open('independent-reader').then(c=>c.put('bookmark',new Response('saved'))),
                     caches.open('cytherai-substrate-0000000000000000')])""")
                 for path in ("/", "/ar/"):
+                    scene = f"/film/scene-{'ar' if path == '/ar/' else 'en'}-phone"   # the upright composition, in the page's language
+                    wide = scene.replace("phone", "desktop")                            # and the one for a window on its side
                     tab.emulate(390, 844, 1, True, True)
                     # Three starts, with Stop between them. Settle the three play promises in all six
                     # orders with all eight success/failure combinations, using the real page controls.
@@ -99,24 +102,50 @@ def main():
                         button.click(); button.click(); button.click(); framesWaiting.forEach(done=>done())""")
                     time.sleep(.25)
                     check("play again before the stopped frame decodes", path, [True, "film"],
-                          tab.js("[document.querySelector('video').src.endsWith('/film/still.mp4'),document.body.dataset.state]"))
+                          tab.js(f"[document.querySelector('video').src.endsWith('{scene}.mp4'),document.body.dataset.state]"))
+                    # The same, the phone turned before the second play: the scene composed for the window as it now is plays,
+                    # not the one it was stopped in (until 2026-12-06 the upright scene played on in a window on its side).
+                    tab.load(origin + path)
+                    tab.js("""window.framesWaiting=[];
+                        HTMLImageElement.prototype.decode = () => new Promise(r=>framesWaiting.push(r));
+                        const button=document.querySelector('#replay'); button.click(); button.click()""")
+                    tab.emulate(844, 390, 1, True, True)
+                    time.sleep(.25)
+                    tab.js("button.click(); framesWaiting.forEach(done=>done())")
+                    time.sleep(.25)
+                    check("turned, then played before the stopped frame decodes", path, [True, "film"],
+                          tab.js(f"[document.querySelector('video').src.endsWith('{wide}.mp4'),document.body.dataset.state]"))
                     tab.emulate(390, 844, 1, True, False)
                     tab.load(origin + path)
                     browser.until(tab, "document.querySelector('video').currentTime > 0", 4)
                     check("real playback started", path, True, tab.js("document.querySelector('video').currentTime > 0"))
+                    tab.emulate(844, 390, 1, True, False)
+                    browser.until(tab, "!document.querySelector('video').hasAttribute('src')", 4)
+                    check("turned during playback", path, ["still", True, False], tab.js(f"""[document.body.dataset.state,
+                        document.querySelector('video').poster.endsWith('{wide}.jpg'),document.querySelector('video').hasAttribute('src')]"""))
+                    tab.emulate(390, 844, 1, True, False)
+                    tab.load(origin + path)
+                    browser.until(tab, "document.querySelector('video').currentTime > 0", 4)
                     tab.send("Emulation.setEmulatedMedia", features=[dict(name="prefers-reduced-motion", value="reduce")])
                     time.sleep(.25)
                     check("motion preference changed during playback", path, ["still", True],
                           tab.js("[document.body.dataset.state,document.querySelector('video').paused]"))
 
+                    tab.emulate(390, 844, 1, True, False)   # motion allowed again: reduced, the page is still whatever is blocked
                     tab.send("Network.setBypassServiceWorker", bypass=True)
                     tab.send("Network.setCacheDisabled", cacheDisabled=True)
+                    tab.send("Network.setBlockedURLs", urls=["*scene-*.mp4"])
+                    tab.load(origin + path)
+                    browser.until(tab, "!document.querySelector('video').hasAttribute('src')", 4)
+                    check("film unavailable", path, ["still", True, False, True], tab.js(f"""[document.body.dataset.state,
+                        document.querySelector('video').poster.endsWith('{scene}.jpg'),document.querySelector('video').hasAttribute('src'),
+                        document.querySelector('#replay').textContent === document.querySelector('#replay').dataset.play]"""))
                     tab.send("Network.setBlockedURLs", urls=["*film.js*"])
                     tab.load(origin + path)
-                    check("film script unavailable", path, [True, True], tab.js("""[
-                        getComputedStyle(document.getElementById('film')).backgroundImage.includes('/film/still'),
-                        document.elementFromPoint(...(()=>{let r=document.querySelector('.landing .solid').getBoundingClientRect();
-                            return [r.x+r.width/2,r.y+r.height/2]})()) === document.querySelector('.landing .solid')]"""))
+                    check("film script unavailable", path, [True, True], tab.js(f"""[
+                        getComputedStyle(document.getElementById('film')).backgroundImage.includes('{scene}-open.jpg'),
+                        document.elementFromPoint(...(()=>{{let r=document.querySelector('.landing .solid').getBoundingClientRect();
+                            return [r.x+r.width/2,r.y+r.height/2]}})()) === document.querySelector('.landing .solid')]"""))
                     tab.send("Network.setBlockedURLs", urls=[])
                     tab.send("Network.setCacheDisabled", cacheDisabled=False)
                     tab.send("Network.setBypassServiceWorker", bypass=False)
@@ -152,6 +181,23 @@ def main():
                         headers = ("To", "Subject") if path == "/contact.html" else ("إلى", "الموضوع")
                         expected = f"{headers[0]}: {address}\n{headers[1]}: {subject}\n\n{body}"
                         check(f"{mode} clipboard leaves complete draft selected", path, expected, draft)
+
+                # A link opened in a tab that is not showing: the scene waits for its visitor and plays when the tab is first shown.
+                # Chrome starts no film without sound in a hidden tab, which until 2026-12-06 left the page still, on Play scene,
+                # before anyone had seen it.
+                tab.emulate(1280, 800, 1, False, False)
+                devtools = f"http://127.0.0.1:{port}/json/"
+                front = json.load(urllib.request.urlopen(urllib.request.Request(devtools + "new?about:blank", method="PUT")))
+                mine = next(t["id"] for t in json.load(urllib.request.urlopen(devtools + "list")) if t["type"] == "page" and t["id"] != front["id"])
+                tab.load(origin + "/")
+                time.sleep(1.5)   # Chrome's refusal came within a second of the load
+                waiting = tab.js("""[document.visibilityState,document.body.dataset.state,document.querySelector('video').hasAttribute('src'),
+                    document.querySelector('video').poster.endsWith('/film/scene-en-desktop-open.jpg')]""")
+                urllib.request.urlopen(devtools + "activate/" + mine).read()
+                browser.until(tab, "document.querySelector('video').currentTime > 0", 4)
+                check("opened in a tab that is not showing", "/", [["hidden", "film", False, True], "visible", "film", True],
+                      [waiting] + tab.js("[document.visibilityState,document.body.dataset.state,document.querySelector('video').currentTime > 0]"))
+                urllib.request.urlopen(devtools + "close/" + front["id"]).read()
 
                 tab.emulate(390, 844, 1, True, True)
                 tab.load(origin + "/")

@@ -16,25 +16,28 @@ body{margin:0;background:var(--ground);color:var(--ink);font-family:Public,sans-
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .mono{font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-/* the opening: the statement beside the film, in a window as tall as the screen less --peek, the strip of the page it leaves under
-   it, so a first view never looks like the whole page (104 px in a wide window, 92 on a phone). --h is what the film may take of its
-   height: less the bar's clearance above, the row of its title and controls under it and the margin that keeps that row out of the
-   window when the principle is brought to its top. 100vh first, for an engine without svh */
-[data-state]{--peek:104px}
-.stage{--h:calc(100vh - var(--peek) - 186px);display:flex;align-items:center;justify-content:space-between;gap:clamp(32px,5vw,96px);height:calc(100vh - var(--peek));padding:98px 5vw 24px}
-@supports(height:1svh){.stage{--h:calc(100svh - var(--peek) - 186px);height:calc(100svh - var(--peek))}}
+/* the opening: the statement on the page's paper, and behind it, on the same paper, STILL's second instrument: it moves twice, comes
+   to rest and its light comes up, then holds (the scene, 11 s, film/scene-*). Each frame is the instrument and its shadows laid on the
+   page's own paper, so there is no frame to see. In a wide window the scene stands to the statement's trailing side, the height of
+   the window less --peek, the strip of the page it leaves under it, so a first view never looks like the whole page (104 px in a wide
+   window, 92 on a phone); upright, or too short for both, its disc stands whole at the lower trailing edge under the statement, every ball in view. Each language
+   has its own composition, the instrument opposite its words. The words stand in the flow on the scene's open paper, where its shadow
+   has faded (tools/probe-ink.py reads them over every second of it). 100vh first, for an engine without svh */
+[data-state]{--peek:104px;--open:url(../film/scene-en-desktop-open.jpg);--rest:url(../film/scene-en-desktop.jpg)}
+:lang(ar)[data-state]{--open:url(../film/scene-ar-desktop-open.jpg);--rest:url(../film/scene-ar-desktop.jpg)}
+.stage{position:relative;isolation:isolate;overflow:clip;display:flex;align-items:center;justify-content:space-between;gap:clamp(32px,5vw,96px);height:calc(100vh - var(--peek));padding:98px 5vw 24px}
+@supports(height:1svh){.stage{height:calc(100svh - var(--peek))}}
 .landing{flex:1 1 0;max-width:860px;margin:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 .on{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
-.reel{flex:none;width:min(calc(var(--h) * .8),46vw)}
-#film{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e9e4da}
-/* before the script runs the frame the film will open on stands in it, and where it will not play, or scripting is off, its last */
-.no-js #film{background:#e9e4da url(../film/still-open.jpg) center/cover}
-@media(prefers-reduced-motion:reduce),(scripting:none){.no-js #film{background-image:url(../film/still.jpg)}}
-/* under the film its title, then the controls, each saying what a press does: Stop, Replay or Play, and the sound, off until asked */
+#film{position:absolute;z-index:-1;bottom:0;inset-inline-end:0;height:100%;width:auto;aspect-ratio:1920/1000;object-fit:cover;pointer-events:none}
+/* before the script runs the frame the scene will open on stands in its place, and where it will not play, or scripting is off, its last */
+.no-js #film{background:var(--open) center/cover}
+@media(prefers-reduced-motion:reduce),(scripting:none){.no-js #film{background-image:var(--rest)}}
+/* at the stage's foot, on the trailing side, its controls, each saying what a press does: Stop, Replay or Play, and the whole film */
+.reel{flex:none;align-self:flex-end}
 .reel>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;min-height:56px;padding-top:4px}
-.note{margin:0;color:var(--dim)}.reel>div>span{display:flex;gap:18px;margin-inline-start:auto}   /* the controls wrap together, at the row's end */
-#sound,#replay{position:relative;color:var(--soft);border-bottom:1px solid var(--rule);padding-block:10px 6px}#sound:hover,#replay:hover{color:var(--ink);border-color:var(--ink)}
-:is(#sound,#replay)::after{content:"";position:absolute;inset:-6px -9px}   /* a finger's target, 44 px tall */
+.reel>div>*{position:relative;color:var(--soft);border-bottom:1px solid var(--rule);padding-block:10px 6px}.reel>div>:hover{color:var(--ink);border-color:var(--ink)}
+.reel>div>::after{content:"";position:absolute;inset:-6px -9px}   /* a finger's target, 44 px tall */
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* the first Tab on every page: past the header to what the page is for (the review of 2026-12-02 counted five stops before it), off the
    window until it has the focus, then over everything, in the header's colours; the main it gives the focus to is no control, and draws no ring */
@@ -73,8 +76,12 @@ html{scroll-padding-top:84px}@media(max-width:460px){html{scroll-padding-top:104
 /* its label stands in the strip under the film. Brought to the top, the principle stops 14 px down, the stage's margin above it and its
    label under the bar; on a phone 24 px down, the stage's margin above it, so the film and its row are off the window, and its label
    clear of the bar's two rows (until 2026-12-03 52 px down, Nightfall's note wholly behind the bar: STILL's row takes two lines there
-   in English, and its title stood cut above the bar) */
-#principle{padding-block:70px 124px;scroll-margin-top:-70px}#principle h2{margin-top:72px;font-size:clamp(34px,5.4vw,84px)}@media(max-width:460px){[data-state]{--peek:92px}#principle{padding-top:72px;scroll-margin-top:-80px}}@media(max-height:480px){#principle{scroll-margin-top:0}}
+   in English, and its title stood cut above the bar). Beside it the scene's last frame stands again, as the stage holds it, the same
+   composition at the same scale (the section is the stage's height, the frame reaching the window's trailing edge): the instrument at
+   rest on the trailing side and the line on its open paper, so *Explore our work* lands on one whole composition, and a reader who
+   watched the scene sees where it came to rest (the review the owner approved, 2026-12-05) */
+#principle{max-width:none;min-height:calc(100vh - var(--peek));margin-inline:-5vw;padding:70px 5vw 124px;scroll-margin-top:-70px;background:var(--rest) no-repeat right bottom/auto 100%}
+@supports(height:1svh){#principle{min-height:calc(100svh - var(--peek))}}:lang(ar) #principle{background-position:left bottom}#principle h2{margin-top:72px;font-size:clamp(34px,5.4vw,84px)}@media(max-width:460px){[data-state]{--peek:92px}#principle{padding-top:72px;scroll-margin-top:-80px}}@media(max-height:480px){#principle{scroll-margin-top:0}}
 .system{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;column-gap:72px;align-items:start;padding-block:72px 84px;border-top:1px solid var(--hairline)}
 .system>:is(small,h3,div){grid-column:1}.system>div{margin-top:26px}
 /* a system's picture: a frame of its own evidence on the film's ground, or, where its room has no picture, its record's figure. A
@@ -102,13 +109,19 @@ html{scroll-padding-top:84px}@media(max-width:460px){html{scroll-padding-top:104
 body>footer{background:var(--ground);border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:40px 5vw 40px;color:var(--dim)}body>footer a{display:inline-block;padding:6px 3px}body>footer a:hover{color:var(--ink)}
 @media(max-width:900px){.system{grid-template-columns:1fr;grid-template-rows:none}.system>h3{margin-top:10px}.plate{grid-column:1;grid-row:3;margin-top:22px}.system>div{grid-row:4;margin-top:22px}}
 @media(max-width:760px){.stage{padding-inline:20px}.landing h1,.paper h2{font-size:30px}.landing nav,#talk nav{gap:18px;margin-top:18px}.solid{font-size:14px;padding:13px 16px;min-height:46px}.plain{font-size:14px}
- .paper{padding:0 20px}#principle{padding-bottom:72px}#principle h2{margin-top:40px}.system{padding-block:40px 64px}.system p{font-size:16px}
+ .paper{padding:0 20px}#principle{margin-inline:-20px;padding-inline:20px;padding-bottom:72px}#principle h2{margin-top:40px}.system{padding-block:40px 64px}.system p{font-size:16px}
  #talk{grid-template-columns:none;row-gap:40px;padding-bottom:72px}#talk :is(img,div){grid-column:1;grid-row:auto}#talk img{width:min(100%,420px)}body>footer{padding:32px 20px 32px}}
-/* upright, or too short for both side by side (400% zoom), the statement stands over the film, and the stage grows to them, its
-   margin under them as in a wide window: no line of the row stands on the stage's foot */
-@media(orientation:portrait),(max-height:300px){.stage{display:block;height:auto;padding-block:116px 24px}.landing{max-width:none}.reel{width:min(100%,560px);margin-top:40px}}
-/* a phone on its side: the bar scrolls away, and the film takes the window's height, its row under it */
-@media(max-height:480px){[data-state]{--peek:0px}.bar{position:absolute}.stage{--h:calc(100vh - 106px);height:auto;padding-block:90px 16px}}
+/* upright, or too short for both side by side (400% zoom), the statement stands over the scene, its disc at the lower trailing
+   edge, and the stage is at least the window less --peek; the scene's row stands at its foot, on the trailing side */
+@media(orientation:portrait),(max-height:300px){[data-state]{--open:url(../film/scene-en-phone-open.jpg);--rest:url(../film/scene-en-phone.jpg)}
+ :lang(ar)[data-state]{--open:url(../film/scene-ar-phone-open.jpg);--rest:url(../film/scene-ar-phone.jpg)}
+ .stage{flex-direction:column;align-items:stretch;height:auto;min-height:calc(100vh - var(--peek));min-height:calc(100svh - var(--peek));padding-block:116px 24px}
+ #principle{background-size:cover}
+ .landing{flex:none;max-width:none}.reel{align-self:stretch;margin-top:auto;padding-top:40px}.reel>div{justify-content:flex-end}
+ #film{inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:right bottom}:lang(ar) #film{object-position:left bottom}
+ .no-js #film{background-position:right bottom}:lang(ar) .no-js #film{background-position:left bottom}}
+/* a phone on its side: the bar scrolls away, and the scene's row follows the statement, clear of the instrument */
+@media(max-height:480px){[data-state]{--peek:0px}.bar{position:absolute}.stage{display:block;height:auto;padding-block:90px 16px}.reel{margin-top:14px;padding-top:0}.reel>div{justify-content:flex-start}}
 /* Arabic (ar/): the Arabic type, never letter-spaced (it breaks the joins), taller lines for its marks; Latin names keep their own */
 :lang(ar) body{font-family:Arabic,Public,sans-serif}
 :lang(ar) .mono{font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}
@@ -117,3 +130,7 @@ body>footer{background:var(--ground);border-top:1px solid var(--hairline);displa
 :lang(ar) .paper p{line-height:1.85}
 :lang(ar) [lang=en]{unicode-bidi:isolate;white-space:nowrap}   /* a Latin name in Arabic text stays whole, in its own order */
 @media(prefers-reduced-motion:reduce){.landing,.on{transition:none}}
+/* on paper (a browser's print, its Save as PDF): the words and the pictures, in the page's order. The bar and Skip to content, fixed,
+   printed on every sheet over the words until 2026-12-06; the scene and its controls do nothing there; a button is its outline; a
+   picture keeps the dark ground it was made on (tools/probe-arrival.py, print) */
+@media print{.bar,.skip,.reel,#film{display:none}.stage{display:block;height:auto;min-height:0;padding-block:0 32px}#principle{min-height:0;padding-block:40px;background:none}#principle h2{margin-top:24px}.solid{background:none;color:var(--ink);border:1px solid var(--ink)}.plate div{-webkit-print-color-adjust:exact;print-color-adjust:exact}.plate,#talk{break-inside:avoid}}

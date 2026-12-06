@@ -5,10 +5,12 @@ must move together when the site changes. The repository is a zero-dependency
 static site: source HTML, CSS, and JavaScript are served directly. There is no
 framework, package graph, bundle, or server application.
 
-The homepage is **the film** (since 2026-10-12; since 2026-12-03 STILL, 46 seconds with sound, the owner's film of the mark,
-where Nightfall stood from 2026-11-23, `backup/nightfall-v1/`, and a twelve-second film before it, `backup/front-door-film-v1/`),
-with its statement as HTML beside it, on the identity's paper; then, in the page's own flow (since 2026-11-25), on the same
-paper, the principle, the systems, each with its words, one route into its evidence and a frame of that evidence, and the
+The homepage is **the film** (since 2026-10-12; since 2026-12-06 STILL's scene, 11 seconds of its second instrument coming to
+rest, rendered for the page on its paper in a composition for each language and for wide and upright windows; from 2026-12-03 STILL
+whole, 46 seconds with sound, the owner's film of the mark, `backup/still-reel-v1/`, now its room's, `pages/still.html`; Nightfall
+from 2026-11-23, `backup/nightfall-v1/`, and a twelve-second film before it, `backup/front-door-film-v1/`), with its statement as
+HTML over it, on the identity's paper; then, in the page's own flow (since 2026-11-25), on the same paper, the principle beside the
+scene's last frame, the systems, each with its words, one route into its evidence and a frame of that evidence, and the
 invitation beside the film's instrument at rest (from 2026-12-01 to 2026-12-03 the principle and the invitation stood on
 Nightfall's night). From 2026-10-20 until then a second scene, the passage, went on under the scroll (`backup/passage-v1/`). Its
 predecessors are retired whole, each a verbatim snapshot with every verifier that established its laws and its own
@@ -22,9 +24,9 @@ nothing of their design is carried into the front door.
 
 ```mermaid
 flowchart TD
-  I["index.html — the statement beside the film; the principle, the systems and the invitation on paper"] --> CSS2["css/film.css"]
-  I --> F["js/film.js — the film, its sound, the worker"]
-  F --> MED["film/ — the film, its first frame, its last and its instrument at rest"]
+  I["index.html — the statement over STILL's scene; the principle, the systems and the invitation on paper"] --> CSS2["css/film.css"]
+  I --> F["js/film.js — the scene for the window and the language, the worker"]
+  F --> MED["film/ — the scene's four compositions with their first and last frames, STILL whole and its instrument at rest"]
   F --> SW["sw.js registration"]
   RF["STILL: the study, outside the repository"] -.-> MED
 
@@ -51,7 +53,7 @@ run them under jsc, the manifest first. Their public surface is an inventory
 
 | Module | Public API | Loaded by | Responsibility |
 |---|---|---|---|
-| `js/film.js` | — | `index.html`, `ar/index.html` | The film (source by orientation, its first frame until it plays, `still()`, `GUARD`, `STALL`, and stopped once out of view), `sw.js` registration and `take-over`; the films and the worker resolve against the site's root, so `ar/` shares them; DOM wiring behind `typeof document` |
+| `js/film.js` | — | `index.html`, `ar/index.html` | The scene (source by language and window, its first frame until it plays, `still()`, `GUARD`, `STALL`, and stopped once out of view), `sw.js` registration and `take-over`; the films and the worker resolve against the site's root, so `ar/` shares them; DOM wiring behind `typeof document` |
 | `js/manifest.js` | `CytherManifest` | no page (jsc) | The public manifest: `project` (the `data-m` facts, for the projector), `MANIFEST`, `VALIDATION`, `CANON`, `ADMISSION_NONCE`, `CHECKSUM` for the verifiers and the derived assets (`tools/canon.py`) |
 | `js/instrument.js` | `CytherInstrument` | no page (jsc) | The boundary engine: `biEngine`, `audit` and `judge`, for the verifiers. Pure, DOM-free; `tools/test-boundary.js` pins the seed-02 stream |
 
@@ -59,15 +61,15 @@ run them under jsc, the manifest first. Their public surface is an inventory
 
 | Path | Role | Public artifact? | Change rule |
 |---|---|---|---|
-| `index.html` | The statement beside the film; on paper, the principle, the five systems, each with its route and (but SijilOS) a frame of its evidence, and the invitation beside the film's instrument at rest | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints the record's one figure and its date, projected, and no other (`tools/test-projection.py`) |
+| `index.html` | The statement over STILL's scene and the scene's two controls; on paper, the principle beside the scene's last frame, the five systems, each with its route and (but SijilOS) a frame of its evidence, and the invitation beside the film's instrument at rest | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints the record's one figure and its date, projected, and no other (`tools/test-projection.py`) |
 | `ar/index.html`, `ar/contact.html`, `ar/adii.html`, `ar/awc-os.html`, `ar/cythercad.html` | The front door, the contact page and each system's evidence, in Arabic (AWC-OS with its Arabic film and text; ADII's run and CytherCAD's record in their original English) | Yes | Every HTML byte moves the build identity; the Arabic front door keeps the English one's film, sections, routes and figures (`tools/test-site.py`) |
 | `fonts/` | IBM Plex Sans Arabic 300 and 400, with its licence | Yes | Shipped unmodified (the licence reserves the name "Plex"); precached |
 | `css/film.css`, `js/film.js` | The front door's style and its script | Yes | Hashed (SRI); a change requires `./generate-integrity.sh` and re-stamping; reading ink over the film is a browser observation (CY-SEM-003) |
-| `film/` | The film (`still.mp4`, one 4:5 master for every window), its first frame (shown until it plays), its last (shown when it will not) and its instrument at rest (beside the invitation) | Yes | STILL is encoded from the owner's delivery, outside the repository (`docs/asset-promotion-log.md`, IMG-034); every file the pages and the script name ships and every shipped file is named (`tools/test-site.py`) |
+| `film/` | The scene in four compositions (`scene-<en|ar>-<desktop|phone>.mp4`), each with its first frame (shown until it plays) and its last (shown when it will not, and beside the principle); STILL whole (`still.mp4`, 4:5, with sound) and its first frame, for its room; its instrument at rest (beside the invitation) | Yes | The scene is rendered and composed in the owner's study (IMG-035) and STILL encoded from the owner's delivery (IMG-034), both outside the repository (`docs/asset-promotion-log.md`); every file the pages and the script name ships and every shipped file is named (`tools/test-site.py`) |
 | `js/manifest.js`, `js/instrument.js` | The record and the boundary engine | No | Loaded by no page; the corpus binds their paths (`record_hash`, `kernel_hash`), so a change re-stamps |
 | `css/room.css` | The rooms (2026-10-21): the front door's type, tokens, lockup and footer for the pages a visitor reaches from it | Yes | Hashed (SRI) and precached; its tokens must stay the front door's and its inks hold (`tools/test-site.py`, the rooms law); its rule for *Skip to content*, every page's first stop since 2026-12-02, is `css/film.css`'s to the character (`tools/test-site.py`, `test_a_keyboard_can_pass_the_header`) |
 | `contact.html` | The contact room: three plain questions composed into one email draft for the visitor's own email app, the draft copied whole when no app opens or carried to Gmail or Outlook on the web by a link the visitor follows, and a way back through the history, in the page's one inline script | Yes | Preserve the explicit `mailto:`/no-backend semantics unless hosting changes; never claim a message was sent; edit the script and its CSP hash follows |
-| `pages/` | Brief and legal pages | Yes | Share navigation and CSS; the privacy policy and the terms have Arabic versions in `ar/`, held to them by `tools/test-site.py`, so a change to one is a change to both |
+| `pages/` | Brief, About, STILL's room and legal pages | Yes | Share navigation and CSS; the privacy policy and the terms have Arabic versions in `ar/`, held to them by `tools/test-site.py`, so a change to one is a change to both |
 | `assets/` | Promoted deterministic images and icons | Selected files | Record provenance in `docs/asset-promotion-log.md`; add to `deploy.paths`; precache only if offline-critical |
 | `tools/` | Generators and zero-dependency test programs | No | Generators must reproduce committed bytes; tests must fail nonzero; a new harness file is added to `IDENTITY_COVERAGE` |
 | `vaic/` | The VAIC-0 obligation corpus (`v3`, superseding `v2` and through it `v1` and `v0`, all kept as history), evaluator matrix, evidence ledger, release dispositions | No | Receipts append; admitted receipts are immutable across every lineage (`tools/test-vaic.py`) |
@@ -83,14 +85,15 @@ run them under jsc, the manifest first. Their public surface is an inventory
 `js/film.js` runs once the document is parsed.
 
 1. It removes `no-js` once it has run to its end, which is what the probes read (`tools/probe-settle.py`); no rule draws on it
-   but the film's waiting frame, so an engine that throws keeps the frame the film opens on beside the statement. The statement and its two links need no script: the markup shows them (`.landing.on`) from the first paint, beside the film, the `h1` and its links exposed to everyone from the start (until 2026-11-05 they waited for the film's 10.6th second). The film's text alternative is
-   a `.sr` paragraph before it. The header's mark is the CytherAI logo, one image of
+   but the scene's waiting frame, so an engine that throws keeps the frame the scene opens on behind the statement. The statement and its two links need no script: the markup shows them (`.landing.on`) from the first paint, beside the film, the `h1` and its links exposed to everyone from the start (until 2026-11-05 they waited for the film's 10.6th second). The film's text alternative is
+   a `.sr` paragraph after the statement. The header's mark is the CytherAI logo, one image of
    `assets/logo/cytherai.svg`, the sheet's own, light on the header's smoked glass since 2026-12-01 (`tools/render-mark.py`; `cytherai-ink.svg`, the identity's ink, was the paper header's and is the Arabic card's, in the tree, not served); `tools/test-site.py` holds every header to it and it to the computed mark.
-2. It plays the film, one master for every window (`film/still.mp4`), muted; a press of *Turn sound on* turns its sound on, and
-   only that press changes it (until 2026-12-03 Nightfall, silent, by orientation). Reduced motion, and a request to save data or a connection the browser calls 2G or estimates under 1 Mbit/s, skip straight to the still state with *Play the film* and download no film (the latter three no worker either: never "3g" by itself, `docs/deploy.md` §5ag, §5ai); a refused play, a media error, or no
-   start within `GUARD` (6 s) does the same. The button says *Play the film* until the film has played on the page and *Replay*
-   after (2026-11-28; until then *Replay* for a film that had never played too). While the film plays, or waits to,
-   the same button says *Stop the film* and a press settles it at once, the focus still on the button (2026-12-01, the
+2. It plays the scene, muted, in the composition the page's language and the window take (`film/scene-<en|ar>-<desktop|phone>.mp4`,
+   `(orientation: portrait), (max-height: 300px)` choosing the upright one, as `css/film.css` does; from 2026-12-03 to 2026-12-06
+   STILL whole, one master for every window, with *Turn sound on*; until 2026-12-03 Nightfall, by orientation). Reduced motion, and a request to save data or a connection the browser calls 2G or estimates under 1 Mbit/s, skip straight to the still state with *Play scene* and download no film (the latter three no worker either: never "3g" by itself, `docs/deploy.md` §5ag, §5ai); a refused play, a media error, or no
+   start within `GUARD` (6 s) does the same. The button says *Play scene* until the scene has played on the page and *Replay*
+   after (2026-11-28; until then *Replay* for a film that had never played too; *Play the film* until 2026-12-06). While it plays, or waits to,
+   the same button says *Stop scene* and a press settles it at once, the focus still on the button (2026-12-01, the
    pre-freeze review: WCAG 2.2, 2.2.2; until then the button was hidden until the film had ended; `docs/deploy.md` §5az).
 3. While the film plays, an 80 ms interval adds up how far it has fallen behind real time since it started, while the page is
    visible (a hidden page's time does not count), so short pauses count together; past `STALL` (2 s) the film gives way to the
@@ -98,27 +101,28 @@ run them under jsc, the manifest first. Their public surface is an inventory
    download cannot restart it. Until then the film's own frame holds: dropped at once, the poster it had, its first frame, stood
    between them on a slow link (2026-11-28).
    Until it plays, the poster is its first frame (until 2026-11-25 its last, so its ending showed before its opening).
-4. At the end (`ended`) `still()` stops the interval, holds the last frame if it is this orientation's film (a phone turned
-   while it played ended on the other's, cropped, until 2026-11-28) and shows Replay. The film never restarts on its own.
+4. At the end (`ended`) `still()` stops the interval, holds the last frame and shows Replay. The scene never restarts on its own.
+   A window that turns to the other composition stops a playing scene, and a still one stands on its last frame in the new one.
    It plays on while any of it shows under the header; once none does (`IntersectionObserver`) it is done. A page that opens past
    it (an anchor, a restored scroll) never plays it.
 5. Once the film is still, the service worker registers from the root and is asked to take
    over; its cache name carries the build hash. Its install fetches the precache past the HTTP
-   cache (0.7 MB), which on a first visit would take the link from the film as it starts.
+   cache (0.89 MB: 31 files, 888,377 bytes; 0.64 MB until 2026-12-06, when the scene's four last frames took the place of
+   the mark's one), which on a first visit would take the link from the film as it starts.
 
 Nothing under the film is moved by a script: the principle, the systems and the invitation are in the page's flow, whole without one.
-Where scripting is off the film's last frame is the stylesheet's (`@media(scripting:none)`). At steady state nothing runs: no frame is
-requested, no media plays and no timer fires (CY-TEMP-001, `docs/deploy.md` §5i). Replay, or a turn of the device (the poster follows
-the orientation while still), starts again.
+Where scripting is off the scene's last frame is the stylesheet's (`@media(scripting:none)`), for the window and the language, and the
+principle stands beside the same frame whatever runs. At steady state nothing runs: no frame is
+requested, no media plays and no timer fires (CY-TEMP-001, `docs/deploy.md` §5i). Replay starts it again; a turn of the device only
+changes the still frame to the other composition.
 
 ## State and evidence boundaries
 
 - Canonical facts come from `CytherManifest`: the validation figures of the brief and CytherCAD's rooms are
   projections, written into the pages by the projector; the record states what its run's own files show (corrected
   2026-10-21, `docs/deploy.md` §5ad), and the front doors print its one figure and its date, in CytherCAD's row, and no other.
-- The film is a pre-rendered illustration. The page says so under the
-  film (*A conceptual visualization. It measures no product.*); no motion on the front door
-  claims to correspond to a system event, and nothing on it is computed in the browser.
+- The scene is a pre-rendered illustration, rendered from STILL's own score; no motion on the front door claims to correspond to a
+  system event, and nothing on it is computed in the browser.
 - Each system's sentences are ones its shipped page states, with its condition beside them
   and a route to the evidence; the film's sentences are positioning.
 - The page discloses no obligation, receipt or verdict; the VAIC corpus under `vaic/` is the
@@ -129,7 +133,8 @@ the orientation while still), starts again.
 | Route | Runtime |
 |---|---|
 | `/` or `/index.html` | The film: `css/film.css` and `js/film.js`, both SRI'd; media from `film/` |
-| `/ar/` | The film in Arabic: the same stylesheet, script and media |
+| `/ar/` | The film in Arabic: the same stylesheet and script, the scene composed round the Arabic statement |
+| `/pages/still.html`, `/ar/still.html` | STILL whole, with its sound, under the browser's own controls, and the film as text (since 2026-12-06); `css/room.css`, no script |
 | `/ar/contact.html` | The contact room in Arabic: `css/room.css` plus its one inline script, in Arabic |
 | `/contact.html` | The contact room: `css/room.css` plus one inline script that composes the draft, copies it and goes back |
 | `/adii/`, `/ar/adii.html` | ADII's evidence as a room, and its Arabic introduction: its recorded run, its paper and what it is; `css/room.css`, no script; their way back is `#adii-evidence` on the front door, the words that lead to them |
@@ -228,12 +233,14 @@ muted inline autoplay and VoiceOver.
   figure in one and not the other fails `tools/test-site.py`; a figure is the projector's (`data-m`) on both. Neither
   link-preview card carries the statement since 2026-11-24: the English is the identity kit's image and the Arabic its line in Arabic.
 - Add a token: give it a value in `:root` in `css/film.css`; the ink law reads it. The front door has one theme.
-- Change the film: STILL is not rendered here. Its scene, its sound and its delivery are the owner's study
-  (`~/Desktop/cyther-studies/cytherai/still/`, outside the repository); what `film/` serves is a web encode of the delivery
-  with its first and last frames and its cover frame, the instrument at rest (`docs/asset-promotion-log.md`, IMG-034, gives
-  every command). Replace `film/still.mp4` and its frames together, record their digests, regenerate integrity, and observe
-  reading ink and the settle again. The films the front door showed before are `backup/nightfall-v1/` (2026-11-23 to
-  2026-12-03) and `backup/front-door-film-v1/`.
+- Change the film: neither STILL nor its scene is rendered here. STILL, its sound and its delivery are the owner's study
+  (`~/Desktop/cyther-studies/cytherai/still/`, outside the repository), and the scene is rendered from the film's own score
+  in its `home/` (`home.py --cut`, then `compose.sh`, which lays each frame on the page's paper); `docs/asset-promotion-log.md`
+  gives every command (IMG-034, IMG-035). Replace a composition's film and its two frames together, record their digests,
+  regenerate integrity, and observe reading ink and the settle again; a composition that moves the instrument towards the words
+  needs the ink read over its darkest frame (the study's `darkest.py`). The films the front door showed before are
+  `backup/still-reel-v1/` (STILL whole, 2026-12-03 to 2026-12-06), `backup/nightfall-v1/` (2026-11-23 to 2026-12-03) and
+  `backup/front-door-film-v1/`.
 - Change the mark: never by hand. `python3 tools/render-mark.py` writes the logo, the icon, the favicon and the app icons
   (and stops unless the computed mark is the drawn one); record the digests in `docs/asset-promotion-log.md` (IMG-021,
   IMG-022), re-render the three cards the site renders (`tools/render-og-film.py ar`, `flat`, `flat-ar`) and run `generate-integrity.sh`.

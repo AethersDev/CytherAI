@@ -8,6 +8,7 @@ ar/hidaa.html
 ar/privacy.html
 ar/terms.html
 ar/about.html
+ar/still.html
 ar/brief.html
 CNAME
 .nojekyll
@@ -20,6 +21,7 @@ pages/privacy.html
 pages/security.html
 pages/terms.html
 pages/about.html
+pages/still.html
 js/film.js
 css/film.css
 css/room.css
@@ -60,5 +62,16 @@ hidaa/media/hidaa-film.mp4
 hidaa/media/poster.jpg
 film/still.mp4
 film/still-open.jpg
-film/still.jpg
+film/scene-en-desktop.mp4
+film/scene-en-desktop-open.jpg
+film/scene-en-desktop.jpg
+film/scene-en-phone.mp4
+film/scene-en-phone-open.jpg
+film/scene-en-phone.jpg
+film/scene-ar-desktop.mp4
+film/scene-ar-desktop-open.jpg
+film/scene-ar-desktop.jpg
+film/scene-ar-phone.mp4
+film/scene-ar-phone-open.jpg
+film/scene-ar-phone.jpg
 film/still-rest.jpg

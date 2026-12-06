@@ -135,7 +135,7 @@ styled_404 = all(styled)
 expected_mime = {"film/still.mp4": "video/mp4", "js/film.js": "javascript",
                  "css/film.css": "text/css", "manifest.webmanifest": "manifest+json"}
 mime = {}
-for p in ("index.html", "manifest.webmanifest", "js/film.js", "css/film.css", "film/still.mp4", "film/still.jpg", "sw.js"):
+for p in ("index.html", "manifest.webmanifest", "js/film.js", "css/film.css", "film/still.mp4", "film/scene-en-desktop.jpg", "sw.js"):
     response = get(f"https://{HOST}/{p}?{BUST}")
     mime[p] = response.content_type
     response.check(response.status == "200" and expected_mime.get(p, "") in response.content_type,

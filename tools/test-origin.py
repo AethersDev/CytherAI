@@ -22,7 +22,7 @@ PAGE = f'<!doctype html><meta name="build-hash" content="{BUILD}"><meta name="re
 MISSING, WORKER, FILM = PAGE + b"nothing is published here\n", f"var CACHE = 'cytherai-substrate-{BUILD}';\n".encode(), bytes(range(256)) * 4
 LOGO = "assets/logo/cytherai-ink.svg"
 SITE = {"index.html": PAGE, "404.html": MISSING, "sw.js": WORKER, ".nojekyll": b"", LOGO: b"<svg/>\n", "manifest.webmanifest": b"{}\n",
-        "js/film.js": b"// the film\n", "css/film.css": b"/* the film */\n", "film/still.jpg": b"\xff\xd8\xff",
+        "js/film.js": b"// the film\n", "css/film.css": b"/* the film */\n", "film/scene-en-desktop.jpg": b"\xff\xd8\xff",
         "film/still.mp4": FILM, "adii/replay.mp4": FILM, "awc-os/film.mp4": FILM}
 MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json", ".mp4": "video/mp4"}
 # bytes that end a header block, look like one, and are no text: what a body must survive to be kept as it came
@@ -219,7 +219,7 @@ exec '{curl}' -q "$@" --noproxy '*' -H "X-Fixture-URL: $url" http://127.0.0.1:{s
                  (HTTPS + ".nojekyll", False): (Answer(503), 1),                       # the right (empty) body, the wrong status
                  (HTTPS + "css/film.css", False): (Answer(502, BINARY), 2),            # a file's bytes; the status of a type
                  (HTTPS + "js/film.js", False): (Answer(200, SITE["js/film.js"], sent=3), 2),       # cut off: its bytes, its type
-                 (HTTPS + "film/still.jpg", False): (Answer(None), 2),    # no answer: its bytes, its type
+                 (HTTPS + "film/scene-en-desktop.jpg", False): (Answer(None), 2),    # no answer: its bytes, its type
                  (HTTPS, False): (Answer(500, PAGE), 3),                               # the right page: the root, TLS's and the headers' request
                  (HTTPS + "index.html", False): (Answer(500, PAGE), 3),                # the right page: a file, a type, the referrer
                  (HTTPS + "definitely-missing", False): (Answer(410, MISSING), 1),     # the right page, the wrong status (one check, with its body's, since the audit of 2026-10-29)

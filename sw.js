@@ -3,7 +3,7 @@
  * reads what is published; a file named by its bytes (?v=) from the cache. No install prompts. No app-store energy. Just offline capability.
  */
 
-var CACHE = 'cytherai-substrate-0846617CE7689A82';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
+var CACHE = 'cytherai-substrate-363DAC68B321831F';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
 
 /* "/" when the worker is served from the origin root, as docs/deploy.md requires. */
 var SCOPE = new URL('./', self.location).pathname;
@@ -22,12 +22,14 @@ var ASSETS = [
   'pages/terms.html',
   'ar/privacy.html',
   'ar/terms.html',
-  // the front door: its script, its stylesheet, the final composition it stands on when the film
-  // cannot play (offline included), and the fonts it draws
-  // its type with (shared with adii/)
-  'js/film.js?v=31412ceb2398',
-  'css/film.css?v=ff30a9412209',
-  'film/still.jpg',
+  // the front door: its script, its stylesheet, the last frame of the scene in each composition, which it stands on when
+  // the scene cannot play (offline included), and the fonts it draws its type with (shared with adii/)
+  'js/film.js?v=9a0a7065897b',
+  'css/film.css?v=2f4f7eabdd7a',
+  'film/scene-en-desktop.jpg',
+  'film/scene-en-phone.jpg',
+  'film/scene-ar-desktop.jpg',
+  'film/scene-ar-phone.jpg',
   'adii/fonts/newsreader-variable.woff2',
   'adii/fonts/public-sans-variable.woff2',
   'adii/fonts/ibm-plex-mono-400.woff2',
@@ -37,7 +39,7 @@ var ASSETS = [
   'fonts/ibm-plex-sans-arabic-300.woff2',
   'fonts/ibm-plex-sans-arabic-400.woff2',
   // the stylesheet of the rooms: the contact pages, the About pages, the brief and the legal pages above draw with it
-  'css/room.css?v=88dd98644df7',
+  'css/room.css?v=9224a9514900',
   'manifest.webmanifest',
   // the logo in every header (tools/render-mark.py), named by its bytes like the stylesheets
   'assets/logo/cytherai.svg?v=b6d98fce2e04',

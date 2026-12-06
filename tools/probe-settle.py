@@ -7,7 +7,8 @@ Serves <dist-dir> as the origin root (byte ranges answered, so the films seek) a
 DevTools Protocol, a fresh profile per page. Before any page script, requestAnimationFrame calls are counted and
 setTimeout/setInterval callbacks are counted when they fire; a video counts as playing if it played at any moment of
 the window. Autoplay is allowed. In each profile: wait for the film's still state (body[data-state=still]), which must come
-by itself within 70 s, STILL's 46 s and its load (30 s for Nightfall's 15, until 2026-12-03; the read that follows settles
+by itself within 30 s, STILL's scene of 11 s and its load (70 s for STILL whole, 46 s, from 2026-12-03 to 2026-12-06; 30 s for
+Nightfall's 15 before it; the read that follows settles
 any film: until the audit of 2026-10-29 was acted on, a film that never ended passed by it); scroll
 through the page, section by section, to its foot, reset the counts and wait 3 s; then press Replay at the top (the
 stimulus: a visitor may ask for the film again, under reduced motion too) and, a second later, read on to the foot: the
@@ -205,7 +206,7 @@ def observe(tab, origin, page, width, height, dpr, mobile, reduced):
     time.sleep(max(0.0, t0 + 1 - time.monotonic()))
     row = {"state_at_1s": tab.js("document.body.dataset.state"),
            "no_js_class_removed": tab.js("!document.documentElement.classList.contains('no-js')")}
-    until(tab, STILL, 70)
+    until(tab, STILL, 30)
     still = tab.js("__settle.still")
     row["film_settled_after_s"] = None if still is None else round(still / 1000, 2)
     for i in range(tab.js("document.querySelectorAll('.paper > section').length")):

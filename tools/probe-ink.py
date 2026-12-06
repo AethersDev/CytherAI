@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """CY-SEM-003, reading ink over the film and on the paper: WCAG 2.1 contrast of each reading element's computed ink against
 every ground pixel at its glyph support, on both front doors (/ and /ar/), under a dark and a light device setting (the
-front door is the same in both), at six viewports. Since 2026-12-03 the statement stands beside the film, STILL, on paper; until
-then it stood over every frame of Nightfall, and each frame's crop differed (a laptop's, a short phone's and a phone on its
-side each put it over something bright, 2026-11-05). The declared seconds sample each of STILL's four parts.
+front door is the same in both), at six viewports. Since 2026-12-06 the statement stands on STILL's scene, the instrument and its
+shadows laid on the page's paper behind it, and the principle beside the scene's last frame; from 2026-12-03 it stood beside STILL
+whole, on paper; until then over every frame of Nightfall, and each frame's crop differed (a laptop's, a short phone's and a phone
+on its side each put it over something bright, 2026-11-05). The declared seconds sample the scene's opening arrangement, its two
+moves and its light coming up densely (2.5 to 6.5 s, where its shadows move), and its hold.
 
 The built artifact is served as the origin root by a server that answers byte ranges (the films must seek) and opened in
 headless Chrome over the DevTools Protocol, no served file edited: play() is stubbed to resolve without playing, so
-js/film.js counts the film started (GUARD is cleared) and it holds where it is seeked, and the page reports itself
+js/film.js counts the film started (GUARD is cleared) and it holds where it is seeked, and the page, once its script has run, reports itself
 hidden, whose time the stall rule (STALL) does not count. For each declared second the film is seeked (the seek must
 land within 0.05 s), then 1.0 s; the page must still be in its film state, the film at that second, the statement shown.
 Then the film is ended (the still state) and the page is read: each section on the paper brought to the top of the window,
@@ -43,11 +45,12 @@ SAID = {"harness_version": hashlib.sha256(Path(__file__).read_bytes()).hexdigest
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGES = (("/", ""), ("/ar/", "ar/"))
 VIEWPORTS = ((1440, 900, 1, False), (1280, 720, 1, False), (844, 390, 2, True), (390, 844, 3, True), (375, 667, 2, True), (320, 844, 2, True))
-SECONDS = (1.0, 5.0, 9.0, 13.0, 17.0, 19.0, 23.0, 27.0, 32.0, 37.0, 41.0, 45.0)   # Nightfall's, until 2026-12-03: 1.0 to 15.0, sixteen
+SECONDS = (1.0, 2.6, 3.0, 3.4, 3.8, 4.2, 4.6, 5.0, 5.5, 6.0, 6.5, 9.0, 10.8)   # STILL whole's, 2026-12-03 to 2026-12-06: 1.0 to 45.0, twelve; Nightfall's: 1.0 to 15.0, sixteen
 BOUND, SUPPORT, INF = 4.5, 64, float("inf")
 
 HOLD = ("HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };"
-        "Object.defineProperty(Document.prototype, 'hidden', { get: () => true });")
+        # hidden once the page's script has run: a page hidden as it opens waits for its visitor and loads no film (2026-12-06)
+        "document.addEventListener('DOMContentLoaded', () => Object.defineProperty(Document.prototype, 'hidden', { get: () => true }));")
 SEEK = """new Promise(done => { const v = document.getElementById('film');
   setTimeout(() => done(null), 10000);
   const go = () => { v.addEventListener('seeked', () => done(v.currentTime), { once: true }); v.currentTime = %s; };

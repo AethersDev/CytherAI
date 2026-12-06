@@ -4153,6 +4153,52 @@ worst 4.99:1; the settle, PASS; arrival, 416 of 416; interruptions, 124 of 124; 
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_0846617CE7689A82`), 64 of 64 served paths matching the artifact.
 
+## 5bg. STILL's scene behind the statement; HIDĀ's room in five parts; an engineering pass — 2026-12-06
+
+Build `363DAC68B321831F` (`#reading_ink_363DAC68B321831F`, `#film_settle_363DAC68B321831F`). It follows the live
+`0846617CE7689A82`. One release with three parts, the owner's choice on 6 December (*One release with both*).
+
+**The scene.** On a design review the owner approved on 5 December, the front doors open on STILL's second instrument behind the
+statement, on the page's own paper: 11 s, silent, four compositions (English and Arabic, a window on its side and upright),
+`film/scene-*`, each with its first frame and its last. On a phone the lens is shifted so that all eight balls stay in view (the
+owner, 5 December: *Reframe both*). The control says *Stop scene*, *Play scene* or *Replay*; *Watch Still · 46 s* leads to STILL
+whole, with its sound, in a room of its own (`pages/still.html`, `ar/still.html`). The scene's last frame is the reduced-motion
+opening and stands beside the principle. The mark's frame it replaces is `backup/still-reel-v1/`. The media record is IMG-035
+(`docs/asset-promotion-log.md`). The paper under the scene is the page's: drawn in RGB, the stills encoded by `cjpeg`, the films
+tagged sRGB (`tools/test-site.py` holds the tag). Measured in Chrome 158 and the iOS Simulator's WebKit: the eight stills 0.0
+levels from the page, the four films 1.0.
+
+**HIDĀ's room.** The page as HIDĀ's own session delivered it on 6 December, at the owner's direction of that day
+(`~/Desktop/project/HIDAA-film-kit/out/site-measured/`): a product title and description, and five parts (what was measured,
+computational independence, competitive performance, independent execution authority with the gate under 86,989 operations,
+original research). Its figures and its Arabic are that session's and the owner's and were not re-checked here (the owner,
+6 December: engineering before wording). Two rules were added on the site's probes: a figure's link to its evidence is
+underlined (`lines`: nothing told those links from the captions beside them), and an Arabic figure is not letter-spaced
+(`arabic`: «0 ريال»).
+
+**The engineering pass.** Each defect was found by a measurement and has a check that failed before its fix:
+
+- A page opened in a tab that is not showing never played the scene: Chrome starts no film without sound there, so the page
+  stood still on *Play scene* before anyone had seen it. It now waits on its opening frame, fetches no film, and plays when
+  first shown (`tools/probe-interruptions.py`).
+- A phone turned between a stop and the next play played the composition made for the other way up (the same probe, both
+  languages; it also holds a scene that cannot be fetched, and a turn during playback).
+- On paper (a browser's print, its Save as PDF) the bar and *Skip to content* printed over the words on every sheet, a button's
+  words were paper on white and a film was an empty frame. One `@media print` block in each stylesheet; `tools/probe-arrival.py`
+  (`print`) holds all 24 pages.
+- On a 320 px phone two of ADII's invariants ran 23 px out of their list. `tools/probe-widths.py` is new: every page at thirteen
+  widths, 320 to 1920 px, every disclosure open (312 loads, no finding).
+- `tools/test-site.py` now holds every link to a place on another page to an element of that page (397 links between the
+  site's pages, none broken).
+- `tools/probe-ink.py` told the page it was hidden from its first byte; such a page now loads no film, so the probe reports it
+  hidden once the page's script has run.
+
+`./verify.sh` passes. On the build: reading ink, 5,278 samples over 24 profiles, worst 4.99:1, and 4.95:1 with every scene frame
+replaced by its darkest; the settle, PASS; arrival, 450 of 450 (largest paint 0.41 s on a desktop link, 3.7 s on slow 4G, in
+both languages); interruptions, 131 of 131; a returning visitor from `0846617CE7689A82`, 33 of 33; the iOS Simulator's WebKit,
+40 of 40, its screenshots looked at; widths, 24 pages, no finding. The lean path is 756,247 bytes in English and 717,810 in
+Arabic; the worker's precache 888,377 bytes in 31 files.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

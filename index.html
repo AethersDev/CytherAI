@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="A rendering of CytherAI’s mark designed as a precision reference part, STANDARD No. 001 (a design, not a manufactured object), beside the line Every claim carries its check.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4f1ea">
-<meta name="build-hash" content="0846617CE7689A82">
+<meta name="build-hash" content="363DAC68B321831F">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/">
@@ -31,26 +31,29 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
-<!-- the film's first frame, which waits for it to play: asked for here, not when the script runs (on a slow phone link 2.3 s, not 3.0) -->
-<link rel="preload" href="film/still-open.jpg" as="image" media="(prefers-reduced-motion: no-preference)">
+<!-- the scene's first frame, which waits for it to play, in the composition the window takes (css/film.css): asked for here, not
+     when the script runs (on a slow phone link 2.3 s, not 3.0, for the film before it) -->
+<link rel="preload" href="film/scene-en-desktop-open.jpg" as="image" media="(prefers-reduced-motion: no-preference) and (orientation: landscape) and (min-height: 301px)">
+<link rel="preload" href="film/scene-en-phone-open.jpg" as="image" media="(prefers-reduced-motion: no-preference) and (orientation: portrait), (prefers-reduced-motion: no-preference) and (max-height: 300px)">
 <link rel="preload" href="adii/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="adii/fonts/public-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CytherAI","url":"https://cytherai.com/","logo":"https://cytherai.com/assets/icons/icon-512.png","email":"contact@cytherai.com","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-<!-- STILL plays once beside the statement, its sound off until asked. The page is on paper throughout: the principle, the systems, the invitation. -->
-<link rel="stylesheet" href="css/film.css?v=ff30a9412209" integrity="sha384-rGZLh5vHL014X5GzKOxU9SPG7jBbuGQ4pRcJihyQr9VpCX046hIXr26Ct0BcvMyt" crossorigin="anonymous">
-<script src="js/film.js?v=31412ceb2398" defer integrity="sha384-tH1Kc7VM5xKZNlcuwP7+mzPpINrS1ZBYo1cPl3XAGTdM/udPO9J7MGpBvXAWv6ps" crossorigin="anonymous"></script>
+<!-- STILL's scene plays once behind the statement, on the page's own paper and without sound; the whole film, with its sound, is its room's
+     (pages/still.html). The page is on paper throughout: the principle, the systems, the invitation. -->
+<link rel="stylesheet" href="css/film.css?v=2f4f7eabdd7a" integrity="sha384-eSSWXS0V2W8+9toNphzrW2zZkc9C10JvSx72pA1bJ6uAQBs/3x5Jrl88/Lex3EIL" crossorigin="anonymous">
+<script src="js/film.js?v=9a0a7065897b" defer integrity="sha384-p3uHDe1FV+bpTkxMzxskjeZmtA+jwEjhLeJwxjhaRe4Iuc9Z+rSq9zUq+vo3CiHF" crossorigin="anonymous"></script>
 </head>
 <body data-state="film">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="wordmark" href="./" aria-label="CytherAI home" dir="ltr"><img class="logo" src="assets/logo/cytherai.svg?v=b6d98fce2e04" width="131" height="34" alt=""></a><nav class="side" aria-label="Site"><a class="top" href="pages/brief.html">What we build</a><a class="top" href="pages/about.html">About</a><a class="top talk" href="contact.html">Talk to us</a><a class="top" href="ar/" hreflang="ar" lang="ar">العربية</a></nav></header>
 <main id="main" tabindex="-1">
 <div class="stage">
+<video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
 <section class="landing on"><h1>Let AI change things.<br>Keep control of what&nbsp;changes.</h1><nav aria-label="Start here"><a class="solid" href="#principle">Explore our work ↓</a><a class="plain" href="contact.html">Talk to us →</a></nav></section>
 <div class="reel">
-<video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
-<p class="sr">Still, a short film with sound. A white disc has eight numbered positions round it, each with a line of seats, and eight black balls in the seats. Every so often it rearranges itself by one rule: each position takes as many balls as there are positions holding its number. The first disc never settles: it swings between two arrangements, faster and faster. The second moves twice and comes to rest, lit from inside. Then every way to place the eight balls, side by side: most swing for ever, and the rest settle on that one arrangement. The balls of one at rest become CytherAI’s mark.</p>
-<div><p class="note mono">Still · A short film</p><span><button id="sound" class="mono" data-off="Turn sound off" hidden>Turn sound on</button><button id="replay" class="mono" data-play="Play the film" data-stop="Stop the film" hidden>Replay</button></span></div>
+<p class="sr">A scene from the film Still. On a white disc, eight black balls stand in numbered positions. They rearrange twice by one rule, then settle, and the disc lights from within.</p>
+<div><button id="replay" class="mono" data-play="Play scene" data-stop="Stop scene" hidden>Replay</button><a class="mono" href="pages/still.html">Watch Still · 46 s</a></div>
 </div>
 </div>
 <div class="paper">
