@@ -1,8 +1,8 @@
 # CytherAI — cytherai.com
 
 The public site of CytherAI: a static site with no framework, package manager or build step, published by GitHub
-Pages from the `gh-pages` branch. The front door is STILL, a film of 46 seconds with sound, the statement beside it as HTML,
-in English (`/`) and Arabic (`/ar/`), followed by the systems.
+Pages from the `gh-pages` branch. The front door opens on STILL's scene, 11 seconds of the film's instrument coming to rest, behind the statement, which is
+HTML, in English (`/`) and Arabic (`/ar/`), followed by the systems; STILL whole, 46 seconds with sound, is its room's.
 
 ## Layout
 

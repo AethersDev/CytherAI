@@ -7,21 +7,22 @@ contact pages). Real input throughout: CDP mouse and touch events and elementFro
 
 paint    First paint, under Lighthouse's presets as DevTools applies them, no cache and no worker: the statement and its links
          stand before the film; the largest contentful paint is within GOOD on the desktop; no layout shift.
-opening  On an ordinary link, the frame shown before the film plays is the film's first, not its last: until 2026-11-25 the
-         film's ending stood there, so it showed before its opening.
-stop     The film can be stopped where it plays (WCAG 2.2, 2.2.2: it starts by itself and runs 46 s beside the statement). Its
-         one control is on show while it plays, named *Stop the film*, and is what a pointer reaches there; a keyboard reaches it by
+opening  On an ordinary link, the frame shown before the scene plays is its first, not its last (until 2026-11-25 the film's
+         ending stood there, so it showed before its opening), and each is the composition the page's language and window take:
+         film/scene-<en|ar>-<desktop|phone>, first -open.jpg, then .jpg once it will not play (since 2026-12-06).
+stop     The scene can be stopped where it plays (WCAG 2.2, 2.2.2: it starts by itself and runs 11 s behind the statement; STILL
+         whole ran 46 s beside it from 2026-12-03 to 2026-12-06). Its one control is on show while it plays, named *Stop scene*
+         (*Stop the film* until 2026-12-06), and is what a pointer reaches there; a keyboard reaches it by
          Tab, Enter stops the film and Enter again plays it, the focus still on it; a mouse or a finger does the same; once the
          film has ended by itself the control says *Replay* and a press plays it; a film that has not started yet is stopped
          too and the control then offers to play it; and to a visitor who asked for less motion it offers the film, plays it
          and stops it. Until the review of 2026-12-01 the control was hidden while the film played.
-sound    The film starts muted, and its sound control, pressed by a mouse or a finger while it plays, turns the sound on and says
-         that a press turns it off, the film playing on; pressed again, off (STILL has sound since 2026-12-03; Nightfall had none).
 route    *Explore our work*, pressed while the film plays (0.3 s and 5 s in), brings the principle
          in under the bar and, the film out of view, stops it.
 read     Read on in the film's company: the film plays while any of it is in view; under it the principle, each system and the
          invitation stand on paper (since 2026-12-03; from 2026-12-01 the principle and the invitation stood on Nightfall's night),
-         with no film behind any of them, and each system's words and route are on show and what a pointer reaches, in the page's
+         with no film behind any of them (since 2026-12-06 the principle stands beside the scene's last frame, an image on the same
+         paper, whose ink tools/probe-ink.py measures), and each system's words and route are on show and what a pointer reaches, in the page's
          own order.
 plates   Each system's picture is there once the visitor reaches it, and a pointer on it opens the room its row's route names.
          And what ADII's shows: on a phone the recording's Sign-off panel, its sentence and the investigator's line in view at 13 px
@@ -38,7 +39,7 @@ nav      Every page, arriving at its top, then halfway and at its foot, on a des
          by design; what it must keep is its links' ink, which tools/test-site.py holds over the brightest ground there is and
          tools/probe-ink.py measures over the film.)
 lean     Save-Data, a connection the browser calls 2G, and one it estimates under 1 Mbit/s fetch no film and no worker, and the
-         film's last frame stands; "3g", which Chrome reports on a loopback server, still plays the film.
+         scene's last frame stands, in the composition the page's language and window take; "3g", which Chrome reports on a loopback server, still plays the film.
 slow     The same under real throttling, where Chrome itself names the link and calls even 50 kbit/s "3g": Slow 3G and 2G fetch no
          film, Slow 4G does, and the statement stands on all three. Both films were fetched on the first two until 2026-11-06.
 edges    The opening's foot meets the page under it with no line, and under the footer's top the paper is unbroken: neighbouring
@@ -46,11 +47,12 @@ edges    The opening's foot meets the page under it with no line, and under the 
          the film ended on paper, at a line meant to be there. The lines meant to be there now are the systems' and the footer's.)
 contact  A draft of nothing opens nothing and asks again, at the question it takes the visitor to and in view there; a draft says what should be happening; a long one drops the links to
          webmail that would refuse it. The hand-off to the OS is the one seam stubbed: no email app opens.
-layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statement whole on its stage and clear of the film, the
-         film clear of the bar, its row of title and controls inside the stage, the note and Replay clear of each other and of the
-         statement's links, each system's words clear of each other, no sideways scroll; and, opened on the principle, none
-         of the film under the header, the film's note nowhere beside it (the bar floats since 2026-12-01: the note is off the
-         window, or wholly behind the glass) and the principle's label clear of it, however many rows the header's words take; and,
+layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statement whole on its stage and clear of the bar, the
+         scene's controls inside the stage and clear of the statement, each system's words clear of each other, no sideways
+         scroll; and, opened on the principle, none of the stage under the header and the principle's label clear of it (until
+         2026-12-06 the statement stood clear of the film, the film clear of the bar and its note beside neither: since then the
+         scene stands behind the words, its paper under them and under the floating bar, and tools/probe-ink.py measures their
+         ink over every second of it), however many rows the header's words take; and,
          opened on a system or the invitation, the section before it has left the window (its last words are above the window's top,
          where the page can scroll that far) and the section's first words are clear of the header. On the first build of the
          floating bar a phone kept a cut line of the row before in the 8 px above the bar at every such address.
@@ -180,7 +182,8 @@ def opening(tab, origin):
             poster = "document.getElementById('film').poster.split('/').pop()"
             waits = tab.js(poster)
             ps.until(tab, "document.body.dataset.state === 'still'", 8)   # GUARD: it never starts
-            record("opening", waits == "still-open.jpg" and tab.js(poster) == "still.jpg", page=lang, device=name, waits_on=waits, stands_on=tab.js(poster))
+            scene = f"scene-{'ar' if 'ar' in lang else 'en'}-{name}"
+            record("opening", waits == f"{scene}-open.jpg" and tab.js(poster) == f"{scene}.jpg", page=lang, device=name, waits_on=waits, stands_on=tab.js(poster))
             tab.send("Page.removeScriptToEvaluateOnNewDocument", identifier=script)
 
 
@@ -225,19 +228,6 @@ def stop(tab, origin):
         tab.send("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "no-preference"}])
         record("stop", bool(halt) and on_it(rest, "still", play, True) and on_it(asked, "film", halt, False) and on_it(stopped, "still", again, True), page=lang, case="less motion asked for", at_rest=rest, played=asked, pressed=stopped)
 
-
-SOUND = """(b => ({label: b.textContent, muted: document.getElementById('film').muted, state: document.body.dataset.state}))(document.getElementById('sound'))"""
-def sound(tab, origin):
-    playing = "(v => !v.paused && v.currentTime > 0.2)(document.getElementById('film'))"
-    for lang, _ in LANGS:
-        off, on = re.search(r'<button id="sound" class="mono" data-off="([^"]+)" hidden>([^<]+)<', (DIST / lang.strip("/") / "index.html").read_text(encoding="utf-8")).group(1, 2)
-        for name, spec, touch in (("desktop", DESK, False), ("phone", PHONE, True)):
-            fresh(tab, spec, origin + lang); ps.until(tab, playing, 8)
-            first = tab.js(SOUND)
-            hit = press(tab, "#sound", touch); time.sleep(0.4); turned, plays = tab.js(SOUND), tab.js(playing)
-            press(tab, "#sound", touch); time.sleep(0.4); back = tab.js(SOUND)
-            record("sound", first == {"label": on, "muted": True, "state": "film"} and hit and turned == {"label": off, "muted": False, "state": "film"} and plays
-                   and back == {"label": on, "muted": True, "state": "film"}, page=lang, device=name, at_first=first, pressed=turned, plays_on=plays, pressed_again=back)
 
 
 def route(tab, origin):
@@ -391,6 +381,7 @@ def nav(tab, origin):
 
 def lean(origin):
     for lang, _ in LANGS:
+        scene = f"scene-{'ar' if 'ar' in lang else 'en'}-desktop"
         for name, link, plays in (("Save-Data", "{saveData: true, effectiveType: '4g'}", False), ("2g", "{saveData: false, effectiveType: '2g'}", False),
                                   ("slow-2g", "{saveData: false, effectiveType: 'slow-2g'}", False), ("under 1 Mbit/s", "{saveData: false, effectiveType: '3g', downlink: 0.4}", False),
                                   ("3g", "{saveData: false, effectiveType: '3g'}", True), ("3g at 1.65 Mbit/s", "{saveData: false, effectiveType: '3g', downlink: 1.65}", True)):
@@ -404,13 +395,13 @@ def lean(origin):
                 state, films = tab.js("document.body.dataset.state"), [u for u in tab.requests if u.endswith(".mp4")]
                 workers = tab.js("navigator.serviceWorker.getRegistrations().then(r => r.length)")
                 if plays:
-                    passed = state == "film" and any(u.split("?")[0].endswith("/film/still.mp4") for u in films)
+                    passed = state == "film" and any(u.split("?")[0].endswith(f"/film/{scene}.mp4") for u in films)
                     record("lean", passed, page=lang, link=name, state=state, films=len(films))
                 else:
                     tab.js("document.documentElement.scrollTo(0, document.documentElement.scrollHeight)"); time.sleep(0.5)
                     poster = tab.js("document.getElementById('film').poster.split('/').pop()")
                     size = tab.js("performance.getEntriesByType('resource').reduce((n, r) => n + r.transferSize, performance.getEntriesByType('navigation')[0].transferSize)")
-                    passed = state == "still" and not films and not workers and poster == "still.jpg" and size < 1_000_000
+                    passed = state == "still" and not films and not workers and poster == f"{scene}.jpg" and size < 1_000_000
                     record("lean", passed, page=lang, link=name, state=state, films=len(films), workers=workers, still=poster, bytes=size,
                            label=tab.js("document.getElementById('replay').textContent"))
                 proc.terminate(); proc.wait()
@@ -458,7 +449,7 @@ def contact(tab, origin):
 
 LAYOUT = """(() => { const r = s => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
   const ink = s => { const g = document.createRange(); g.selectNodeContents(document.querySelector(s)); const b = g.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
-  return {stage: r('.stage'), landing: r('.landing'), film: r('#film'), row: r('.reel>div'), nav: ink('.landing nav'), note: ink('.note'), replay: r('#replay'), bar: r('.bar'), fixed: getComputedStyle(document.querySelector('.bar')).position === 'fixed',
+  return {stage: r('.stage'), landing: r('.landing'), film: r('#film'), row: r('.reel>div'), bar: r('.bar'), fixed: getComputedStyle(document.querySelector('.bar')).position === 'fixed',
           systems: [...document.querySelectorAll('.system')].map(s => ['small', 'h3', 'div'].map(q => { const g = document.createRange(); g.selectNodeContents(s.querySelector(q)); const b = g.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; })), width: document.documentElement.scrollWidth}; })()"""
 ARRIVED = """(t => { const words = e => { const out = []; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n; n = w.nextNode();) { if (!n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); out.push(...[...r.getClientRects()].filter(q => q.width > 2)); } return out; };
   return [Math.max(...words(t.previousElementSibling).map(q => q.bottom)), Math.min(...words(t).map(q => q.top)), Math.max(0, document.querySelector('.bar').getBoundingClientRect().bottom), scrollY + innerHeight < document.documentElement.scrollHeight - 1]; })(document.querySelector(location.hash))"""
@@ -471,20 +462,15 @@ def layout(tab, origin):
         for w, h in WINDOWS:
             fresh(tab, (w, h, 1, False), origin + lang + "#principle")   # still: Replay is shown
             time.sleep(0.15); foot, edge, label = tab.js("[document.querySelector('.stage'), document.querySelector('.bar'), document.querySelector('#principle small')].map((e, i) => e.getBoundingClientRect()[i < 2 ? 'bottom' : 'top'])")
-            beside = tab.js("((n, b) => n.bottom > 0.5 && !(n.left >= b.left && n.right <= b.right && n.top >= b.top - 0.5 && n.bottom <= b.bottom))(...['.note', '.bar'].map(q => document.querySelector(q).getBoundingClientRect()))")
             edge = max(0, edge)   # a bar that scrolls away has gone above the window
             tab.js("scrollTo(0, 0)"); time.sleep(0.15)
             g, bad = tab.js(LAYOUT), []
-            if foot > edge + 0.5: bad.append(f"{foot - edge:.0f} px of the film under the header")
+            if foot > edge + 0.5: bad.append(f"{foot - edge:.0f} px of the stage under the header")
             if label < edge: bad.append("the principle's label under the header")
-            if beside: bad.append("the film's note beside the header")
             if g["landing"][1] < g["stage"][1] or g["landing"][3] > g["stage"][3]: bad.append("statement cut")
             if meet(g["landing"], g["bar"]): bad.append("statement under the bar")
-            if meet(g["landing"], g["note"]): bad.append("statement on the note")
-            if meet(g["landing"], g["film"]): bad.append("statement on the film")
-            if meet(g["film"], g["bar"]): bad.append("the film under the bar")
-            if g["row"][3] > g["stage"][3] + 0.5: bad.append("the film's title and controls past the stage")
-            if meet(g["replay"], g["note"]) or meet(g["replay"], g["nav"]): bad.append("Replay on the note or the links")
+            if g["row"][3] > g["stage"][3] + 0.5: bad.append("the scene's controls past the stage")
+            if meet(g["row"], g["landing"]): bad.append("the scene's controls on the statement")
             if any(meet(a, b) for s in g["systems"] for i, a in enumerate(s) for b in s[i + 1:]): bad.append("a system's words on each other")
             if any(r[0] < -0.5 or r[2] > w + 0.5 for s in g["systems"] for r in s): bad.append("a system's words past the window")
             if g["width"] > w: bad.append(f"sideways scroll {g['width']}")
@@ -569,7 +555,7 @@ def contents(tab, origin):
 
 def targets(tab, origin):
     size = """(s => [...document.querySelectorAll(s)].filter(e => getComputedStyle(e).display !== 'none' && e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return [e.textContent.trim().slice(0, 18), Math.round(b.width), Math.round(b.height)]; }).filter(t => t[1] < 24 || t[2] < 24))(%s)"""
-    front = ".top, .solid, .plain, .route, .mail, #sound, #replay, body>footer a, .wordmark"
+    front = ".top, .solid, .plain, .route, .mail, .reel>div>*, body>footer a, .wordmark"
     room = ".top, .solid, .plain, .toc a, body>footer a, .wordmark"
     for spec in (DESK, PHONE):
         for path, what in (("/#principle", front), ("/ar/#principle", front), ("/contact.html", room), ("/ar/contact.html", room), ("/pages/brief.html", room), ("/ar/brief.html", room), ("/ar/privacy.html", room), ("/ar/terms.html", room), ("/pages/about.html", room), ("/ar/about.html", room), ("/adii/", room), ("/ar/adii.html", room)):
@@ -608,12 +594,35 @@ def swap(tab, origin):
         record("swap", not moved, page=path, loaded_vs_fallback_px=moved)
 
 
+# a page on paper (a browser's print, its Save as PDF), read under the print media type on a sheet's width: no header, skip link, film
+# or scene control on it, nothing fixed or sticky (a fixed element prints on every sheet, over the words: until 2026-12-06 the bar and
+# Skip to content did), the page's heading on show, and every word 4.5:1 on white, where no ground prints unless its element keeps it
+PRINTED = """(() => { const rgb = c => c.match(/[\\d.]+/g).map(Number);
+  const lum = c => { const [r, g, b] = c.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const shown = e => { for (let a = e; a; a = a.parentElement) { const s = getComputedStyle(a); if (s.display === 'none' || s.visibility === 'hidden') return false; } return e.getClientRects().length > 0; };
+  const ground = e => { for (let a = e; a; a = a.parentElement) { const s = getComputedStyle(a), g = rgb(s.backgroundColor); if (s.printColorAdjust === 'exact' && (g.length < 4 || g[3] === 1)) return g; } return [255, 255, 255]; };
+  const ratio = e => { const g = ground(e), c = rgb(getComputedStyle(e).color), a = c.length > 3 ? c[3] : 1, l = [lum(g), lum(c.slice(0, 3).map((v, i) => v * a + g[i] * (1 - a)))]; return (Math.max(...l) + .05) / (Math.min(...l) + .05); };
+  const name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/)[0] : '');
+  const all = [...document.querySelectorAll('body *')].filter(shown), h = document.querySelector('h1');
+  return {pinned: [...new Set(all.filter(e => /fixed|sticky/.test(getComputedStyle(e).position)).map(name))],
+          furniture: [...new Set(all.filter(e => e.matches('.skip, .bar, body > header, video, .reel')).map(name))],
+          faint: [...new Set(all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && ratio(e) < 4.5).map(name))],
+          heading: !!h && shown(h) && getComputedStyle(h.parentElement).opacity === '1'}; })()"""
+def printed(tab, origin):
+    for page in sorted(p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")):
+        fresh(tab, (718, 1000, 1, False), origin + "/" + page)   # A4 less a browser's default margins
+        tab.send("Emulation.setEmulatedMedia", media="print"); time.sleep(0.2)
+        seen = tab.js(PRINTED)
+        tab.send("Emulation.setEmulatedMedia", media="")
+        record("print", not (seen["pinned"] or seen["furniture"] or seen["faint"]) and seen["heading"], page=page, **seen)
+
+
 httpd = ps.serve(DIST, 0)
 origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, stop, sound, route, read, plates, anchor, bar, nav, edges, contact, layout, lines, skip, texts, contents, targets, arabic, swap):
+    for step in (paint, opening, stop, route, read, plates, anchor, bar, nav, edges, contact, layout, lines, skip, texts, contents, targets, arabic, swap, printed):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)

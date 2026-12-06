@@ -60,7 +60,7 @@ section{margin-top:96px;padding-top:40px;border-top:1px solid var(--rule)}
 /* the artifact as text, verbatim: quiet, opened on request */
 details{margin-top:24px;max-width:46rem}summary{cursor:pointer;display:inline-block;font-size:15px;border-bottom:1px solid var(--edge);padding-block:3px 4px}summary::after{content:" ↓";content:" ↓"/""}details[open]>summary::after{content:" ↑";content:" ↑"/""}summary:hover{color:var(--warm);border-color:var(--warm)}
 details h3{font-family:Public,sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin:32px 0 8px}
-details li,details p{font-size:15px;line-height:1.6;color:var(--soft);max-width:none}details ol,details ul{padding-inline-start:22px}
+details li,details p{font-size:15px;line-height:1.6;color:var(--soft);max-width:none;overflow-wrap:anywhere}details ol,details ul{padding-inline-start:22px}
 pre,code,table{font-family:Plex,monospace;font-size:12.5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);background:var(--lift);border:1px solid var(--rule);padding:12px 14px}
 table{display:block;overflow-x:auto;border-collapse:collapse;color:var(--soft);margin:8px 0}th,td{text-align:start;padding-block:5px;padding-inline:0 16px;border-bottom:1px solid var(--rule)}th{color:var(--dim);font-weight:400}
 /* an evidence room's record beside its arrival (CytherCAD's figures), on the lifted ground; words set as a table (an
@@ -107,3 +107,22 @@ body>footer{display:flex;justify-content:space-between;align-items:center;gap:16
 :lang(ar) p{line-height:1.85}:lang(ar) .words td{font-family:Arabic,Public,sans-serif;line-height:1.85}:lang(ar) textarea{font-family:Arabic,Public,sans-serif}
 :lang(ar) .legal h2{font-size:18px;font-weight:400}:lang(ar) .legal .dates{font-family:Plex,Arabic,monospace}:lang(ar) .legal li{line-height:1.85}:lang(ar) .legal strong{font-weight:400}
 :lang(ar) [lang=en]{unicode-bidi:isolate}
+
+/* Append to css/room.css. Measured figures (2026-12-06): each figure over the line that says what it is; under that, in
+   the record's own type, its absolute figures, which in the first band is also the way to its evidence further down
+   the page. Paper and ink only, no motion: the figures are the loudest thing in their section. `five` is the
+   execution-control band. */
+.measured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 40px;margin:40px 0 0}
+.measured.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 32px}
+.measured div{border-top:1px solid var(--ink);padding-top:14px}
+.measured dt{font-family:News,Arabic,serif;font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.measured.five dt{font-size:clamp(36px,3.9vw,56px)}
+.measured dd{margin:14px 0 0;font-size:17px;line-height:1.4;color:var(--ink)}
+.measured :is(a,small){display:block;margin-top:10px;font-family:Plex,monospace;font-size:12px;line-height:1.55;letter-spacing:.04em;color:var(--dim)}.measured a{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}.measured a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+:is(#measured,#execution,#research)>p{max-width:62ch}
+@media(max-width:1100px){.measured,.measured.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.measured,.measured.five{gap:32px 20px}.measured dd{font-size:15px}}
+:lang(ar) .measured dt{letter-spacing:0}:lang(ar) .measured dd{line-height:1.7}:lang(ar) .measured :is(a,small){font-family:Plex,Arabic,monospace;letter-spacing:0;line-height:1.8}
+/* on paper (a browser's print, its Save as PDF): the words and the pictures; no header or Skip to content, which printed over the words
+   until 2026-12-06, and no film, an empty frame there (its caption and its text stay); a button is its outline (tools/probe-arrival.py, print) */
+@media print{header,.skip,video{display:none}.solid{background:none;color:var(--ink);border:1px solid var(--ink)}}

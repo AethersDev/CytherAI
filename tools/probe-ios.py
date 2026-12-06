@@ -7,8 +7,9 @@ iOS Safari offers no CDP, so a throwaway copy of the artifact carries a script t
 worker is emptied (a reused port must not answer from an old cache). Its presses are a script's, since the simulator takes no
 scripted touch; hit-testing is reported beside them. The first load after a boot measures the boot, and is not judged.
 
-film     The statement and links shown, the film playing beside them at real time, the bar fixed and what a pointer reaches, no
-         error; then the still state (by 50 s: STILL runs 46; Nightfall, until 2026-12-03, 15, read at 18).
+film     The statement and links shown, the film playing behind them at real time, the bar fixed and what a pointer reaches, no
+         error; then the still state (by 16 s: STILL's scene runs 11; STILL whole, 2026-12-03 to 2026-12-06, 46, read at 50;
+         Nightfall, until 2026-12-03, 15, read at 18).
 rest     With the film over, the frame holds: the middle of two screenshots four seconds apart differs by at most HOLD levels,
          on each of TRIALS loads. No script can see this: until 2026-11-05 a clip reported itself paused at 0 and went on showing
          frames on 8 of 10 loads (the passage, retired on 2026-11-25; Both looked flat's is sought after its pause, and held below).
@@ -75,7 +76,7 @@ def visit(origin, device, path, tag, steps):
     sim("openurl", device, origin + path)
     got = {}
     for step in steps:
-        end = time.time() + 60   # a report may come 44 s after the one before it (STILL's 46 s)
+        end = time.time() + 30   # a report may come 10 s after the one before it (STILL's scene, 11 s; 60 for STILL whole, 46)
         while time.time() < end and step not in got:
             got.update({r["step"]: r for r in REPORTS if r["tag"] == tag})
             time.sleep(0.2)
@@ -121,11 +122,11 @@ with tempfile.TemporaryDirectory() as t:
     for lang, base in (("en", "/"), ("ar", "/ar/")):
         for trial in range(TRIALS):
             tag = f"{lang}-film{trial}"
-            got = visit(origin, device["udid"], f"{base}?t={tag}&at=2,6,50,54", tag, ("2", "6", "50", "54"))
-            first, mid, end = got.get("2"), got.get("6"), got.get("50")
+            got = visit(origin, device["udid"], f"{base}?t={tag}&at=2,6,16,20", tag, ("2", "6", "16", "20"))
+            first, mid, end = got.get("2"), got.get("6"), got.get("16")
             passed = first and mid and end and first["statement"] and first["bar"] == "fixed" and first["talk"] and abs(mid["film"] - 6) < 1.5 and end["state"] == "still" and not end["errors"] and end["overflow"] <= 0
-            record("film", passed, page=base, at_2s=first and {k: first[k] for k in ("state", "statement", "bar", "talk", "film")}, film_at_6s=mid and mid["film"], at_50s=end and end["state"], errors=end and end["errors"])
-            moved = drift(OUT / f"{tag}-50.png", OUT / f"{tag}-54.png") if "50" in got and "54" in got else None
+            record("film", passed, page=base, at_2s=first and {k: first[k] for k in ("state", "statement", "bar", "talk", "film")}, film_at_6s=mid and mid["film"], at_16s=end and end["state"], errors=end and end["errors"])
+            moved = drift(OUT / f"{tag}-16.png", OUT / f"{tag}-20.png") if "16" in got and "20" in got else None
             record("rest", moved is not None and moved <= HOLD, page=base, trial=trial, moved_levels=moved, bound=HOLD)
         for frag in ("principle", "cythercad", "sijilos", "hidaa", "adii", "awc-os"):
             tag = f"{lang}-{frag}"

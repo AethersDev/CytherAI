@@ -205,6 +205,14 @@ def sri_for(relative: str) -> str:
     return "sha384-" + base64.b64encode(digest).decode("ascii")
 
 
+def film_seconds(relative: str) -> int:
+    """A film's length in whole seconds, as its own mvhd box states it."""
+    data = (ROOT / relative).read_bytes()
+    at = data.index(b"mvhd") + 4
+    scale, length = struct.unpack(">IQ", data[at + 20:at + 32]) if data[at] == 1 else struct.unpack(">II", data[at + 12:at + 20])
+    return round(length / scale)
+
+
 class SiteContractTests(unittest.TestCase):
     maxDiff = None
 
@@ -505,19 +513,22 @@ class SiteContractTests(unittest.TestCase):
                 self.assertEqual((width, height), declared, relative)
 
     def test_every_film_the_front_door_names_ships(self) -> None:
-        """js/film.js names the film, its first frame and its last, and no resolver above reads those paths. Each must be a
-        deployed file, or the page shows an empty frame where the film was. Each front door holds one film and no other (the
-        owner, 2026-11-25: *when you first enter you see the new film but when you scroll it changes to the old one*; the passage
-        that went on under the scroll is backup/passage-v1/): STILL since 2026-12-03, one master for every window, and before it
-        Nightfall (2026-11-23 to 2026-12-03, a master for each orientation: backup/nightfall-v1/). The frame that waits for the
-        film to play is its first: until 2026-11-25 it was its last, so its ending showed before its opening. The film's one other
-        frame on the page, its instrument at rest beside the invitation, the front doors name themselves."""
-        named = set(re.findall(r'"(film/[^"]+)"', (ROOT / "js/film.js").read_text(encoding="utf-8")))   # resolved at the site's root
+        """Each front door holds one film and no other (the owner, 2026-11-25: *when you first enter you see the new film but when
+        you scroll it changes to the old one*; the passage that went on under the scroll is backup/passage-v1/). Since 2026-12-06 it
+        is STILL's scene, composed for each language round its own words and for a wide window and an upright one: js/film.js
+        names it film/scene-<lang>-<desktop|phone>, with its first frame (-open.jpg), which waits for it to play, and its last
+        (.jpg), on which it rests (until 2026-11-25 the waiting frame was the film's last, so its ending showed before its opening).
+        STILL whole, with its first frame, is its room's (pages/still.html, ar/still.html), and its instrument at rest stands beside
+        the invitation. Each must be a deployed file, or a frame stands empty, and every film/ file shipped is named."""
+        self.assertIn('"film/scene-"', (ROOT / "js/film.js").read_text(encoding="utf-8"))
+        named = {f"film/scene-{lang}-{layout}{end}" for lang in ("en", "ar") for layout in ("desktop", "phone") for end in (".mp4", "-open.jpg", ".jpg")}
         for page in ("index.html", "ar/index.html"):
             tags = parse_page(page).tags
             self.assertEqual([attrs.get("id") for tag, attrs in tags if tag == "video"], ["film"], page)
             named |= {local_target(page, a["src"]) for t, a in tags if t == "img" and "film/" in a.get("src", "")}
-        self.assertLessEqual({"film/still.mp4", "film/still-open.jpg", "film/still.jpg"}, named)
+        for page in ("pages/still.html", "ar/still.html"):
+            named |= {local_target(page, a[k]) for t, a in parse_page(page).tags if t in ("video", "source") for k in ("src", "poster") if k in a}
+        self.assertLessEqual({"film/still.mp4", "film/still-open.jpg", "film/still-rest.jpg"}, named)
         self.assertEqual(sorted(named - set(DEPLOY_FILES)), [], "named but not shipped")
         self.assertEqual(sorted(p for p in DEPLOY_FILES if p.startswith("film/") and p not in named), [],
                          "shipped but named by nothing")
@@ -624,7 +635,8 @@ class SiteContractTests(unittest.TestCase):
         for page, up in (("index.html", ""), ("ar/index.html", "../")):
             html = (ROOT / page).read_text(encoding="utf-8")
             stage = re.search(r'<div class="stage">(.*?)\n</div>\n<div class="paper">', html, re.S).group(1)
-            self.assertRegex(stage, r'^\n<section class="landing on">.*</section>\n<div class="reel">\n<video id="film" ', f"{page}: the statement, then the film")
+            self.assertRegex(stage, r'^\n<video id="film" [^>]*></video>\n<section class="landing on">.*</section>\n<div class="reel">\n<p class="sr">',
+                             f"{page}: the scene, under the statement and its own row")
             talk = re.search(r'<section id="talk".*?</section>', html, re.S).group(0)
             self.assertRegex(talk, rf'^<section id="talk" aria-labelledby="talk-h"><img src="{up}film/still-rest\.jpg" [^>]*alt=""><div><h2 id="talk-h">',
                              f"{page}: the invitation beside the instrument at rest")
@@ -787,6 +799,19 @@ class SiteContractTests(unittest.TestCase):
                 self.assertIn(target, parsed.ids, f"{page}: #{target}")
                 if page in ("index.html", "ar/index.html"):
                     self.assertRegex((ROOT / page).read_text(encoding="utf-8"), rf'<section [^>]*id="{target}"[^>]*><small [^>]*>[^<]+</small><h', f"{page}: #{target}")
+
+    def test_every_link_to_a_place_on_another_page_names_one_there(self) -> None:
+        """A link to a place on another of the site's pages names an element of that page, as one to a place on its own page
+        does: a section renamed in one room (HIDĀ's took five new parts on 2026-12-06) must not leave the brief's link, or a
+        front door's, at the top of the room."""
+        for page in HTML_FILES:
+            for href in (a["href"] for t, a in parse_page(page).tags if t == "a" and "#" in a.get("href", "")[1:]):
+                link = urlsplit(href)
+                if link.scheme not in ("", "https") or link.netloc not in ("", "cytherai.com"):
+                    continue   # another site's page is not this site's to hold
+                path = posixpath.normpath(posixpath.join("/" + posixpath.dirname(page), link.path)).lstrip("/")
+                target = path if path.endswith(".html") else posixpath.join(path, "index.html")
+                self.assertIn(link.fragment, parse_page(target).ids, f"{page}: {href}")
 
     def test_a_keyboard_can_pass_the_header(self) -> None:
         """Until the review of 2026-12-02 a keyboard reached what a page is for after the header's five stops, on every page.
@@ -1015,37 +1040,54 @@ class SiteContractTests(unittest.TestCase):
             if "::" not in selector:
                 self.assertNotRegex(body, r"position:(?:fixed|absolute|sticky)|opacity|visibility|display:none|z-index", selector)
         js = re.sub(r"/\*.*?\*/|//[^\n]*", "", (ROOT / "js/film.js").read_text(encoding="utf-8"), flags=re.S)
-        self.assertEqual(set(re.findall(r'getElementById\("([^"]+)"\)', js)), {"film", "replay", "sound"})
+        self.assertEqual(set(re.findall(r'getElementById\("([^"]+)"\)', js)), {"film", "replay"})
         self.assertEqual(set(re.findall(r'querySelector\("([^"]+)"\)', js)), {".bar"}, "and the header the film passes under")
         self.assertNotRegex(js, r"querySelectorAll|scrollTo|\"scroll\"|fetch\(")
 
     def test_the_film_can_be_stopped_where_it_plays(self) -> None:
-        """The film starts by itself and runs beside the statement (Nightfall 15 s, STILL 46), so a visitor can stop it (WCAG 2.2, 2.2.2, Level A).
+        """The film starts by itself and runs beside the statement (Nightfall 15 s, STILL 46, since 2026-12-06 STILL's scene 11), so a visitor can stop it (WCAG 2.2, 2.2.2, Level A).
         Until the review of 2026-12-01 its one control was hidden until the film had ended. It is one button in one place,
         named for what a press does: it stops the film while it plays and plays it once it is still, and the script never
         hides it, so a press keeps the keyboard's focus. tools/probe-arrival.py (`stop`) presses it."""
-        for page, play, stop, again in (("index.html", "Play the film", "Stop the film", "Replay"),
-                                        ("ar/index.html", "شغّل الفيلم", "أوقف الفيلم", "إعادة العرض")):
+        for page, play, stop, again in (("index.html", "Play scene", "Stop scene", "Replay"),
+                                        ("ar/index.html", "شغّل المشهد", "أوقف المشهد", "أعد عرض المشهد")):
             self.assertIn(f'<button id="replay" class="mono" data-play="{play}" data-stop="{stop}" hidden>{again}</button>',
                           (ROOT / page).read_text(encoding="utf-8"), page)
         js = re.sub(r"/\*.*?\*/|//[^\n]*", "", (ROOT / "js/film.js").read_text(encoding="utf-8"), flags=re.S)
         self.assertIn("replay.dataset.stop", js)
         self.assertNotIn("replay.hidden = true", js, "a control that hides under the hand loses the focus")
 
-    def test_the_film_s_sound_is_the_visitor_s_to_turn_on(self) -> None:
-        """STILL has sound (Nightfall had none). A browser starts a film by itself only muted, and a visitor has not asked for
-        sound, so the film starts muted, and only a press of its sound control, beside Stop, turns the sound on or off. The control
-        says what a press does, as Stop does, and the script never hides it. The film's file carries the sound it offers."""
-        for page, on, off in (("index.html", "Turn sound on", "Turn sound off"), ("ar/index.html", "شغّل الصوت", "اكتم الصوت")):
+    def test_the_scene_plays_in_its_stills_tones(self) -> None:
+        """The scene plays on the page's own paper, beside stills of itself, so a browser must show a film's tones as it shows a
+        JPEG's. A film that leaves its transfer function unsaid, or says BT.709, is converted on its way to the screen: Chrome 158
+        showed its paper 3 levels lighter than the page's and its shadows lighter still, a frame round the scene and a jump where
+        a still took its place (2026-12-06, before the scene was published). Each film says sRGB in its colour box: BT.709
+        primaries and matrix, transfer 13, limited range."""
+        for scene in (f"film/scene-{lang}-{layout}.mp4" for lang in ("en", "ar") for layout in ("desktop", "phone")):
+            self.assertTrue(b"colrnclx" + struct.pack(">HHHB", 1, 13, 1, 0) in (ROOT / scene).read_bytes(), f"{scene}: no sRGB colour box")
+
+    def test_still_s_sound_is_its_room_s(self) -> None:
+        """STILL has sound (Nightfall had none). From 2026-12-03 it played whole beside the statement, muted, with a control
+        beside Stop to turn its sound on. Since 2026-12-06 the front door plays its scene, which reads with the sound off and has
+        no sound to offer: no sound track and no sound control. The whole film, with its sound, plays in its room under the
+        browser's own controls, which the visitor starts, stops and turns up. Its room's caption and the front door's way to it
+        say the film's own length (its mvhd box)."""
+        for page in ("index.html", "ar/index.html"):
             html = (ROOT / page).read_text(encoding="utf-8")
             self.assertIn('<video id="film" muted ', html, page)
-            self.assertIn(f'<button id="sound" class="mono" data-off="{off}" hidden>{on}</button>', html, page)
-        js = re.sub(r"/\*.*?\*/|//[^\n]*", "", (ROOT / "js/film.js").read_text(encoding="utf-8"), flags=re.S)
-        self.assertEqual(re.findall(r"v\.muted = [^;]+;", js), ["v.muted = !v.muted;"], "only the control's press touches it")
-        self.assertRegex(js, r'sound\.addEventListener\("click", \(\) => \{ v\.muted = !v\.muted;')
-        self.assertNotIn("sound.hidden = true", js)
+            self.assertNotIn('id="sound"', html, page)
+        for scene in (f"film/scene-{lang}-{layout}.mp4" for lang in ("en", "ar") for layout in ("desktop", "phone")):
+            data = (ROOT / scene).read_bytes()
+            self.assertNotIn(b"soun", data[data.index(b"moov"):], f"{scene}: no sound track")
         film = (ROOT / "film/still.mp4").read_bytes()
         self.assertIn(b"soun", film[film.index(b"hdlr", film.index(b"trak", film.index(b"trak") + 4)):][:20], "its second track is sound")
+        seconds = film_seconds("film/still.mp4")
+        for page, words in (("index.html", f">Watch Still · {seconds} s<"), ("ar/index.html", f" · {seconds} ثانية<"),
+                            ("pages/still.html", f" · {seconds} seconds · "), ("ar/still.html", f" · {seconds} ثانية · ")):
+            self.assertIn(words, (ROOT / page).read_text(encoding="utf-8"), page)
+        for page in ("pages/still.html", "ar/still.html"):
+            self.assertIn('<figure id="film"><video controls playsinline preload="metadata" poster="../film/still-open.jpg">'
+                          '<source src="../film/still.mp4" type="video/mp4"></video><figcaption>', (ROOT / page).read_text(encoding="utf-8"), page)
 
     def test_cythercad_promises_the_same_in_arabic(self) -> None:
         """CytherCAD restricts invalid geometry as it generates; it does not prevent it: the kernel's check afterwards is what
@@ -1078,12 +1120,9 @@ class SiteContractTests(unittest.TestCase):
         """HIDĀ's film is captioned with its length, in each language, and the length is the file's own (its mvhd box). On
         2026-12-03 the kit's 60-second final master replaced the launch film, whose caption said 48 seconds while
         docs/deploy.md recorded 47.7 s and another file's size."""
-        data = (ROOT / "hidaa/media/hidaa-film.mp4").read_bytes()
-        at = data.index(b"mvhd") + 4
-        scale, length = struct.unpack(">IQ", data[at + 20:at + 32]) if data[at] == 1 else struct.unpack(">II", data[at + 12:at + 20])
         for page, unit in (("hidaa/index.html", "seconds"), ("ar/hidaa.html", "ثانية")):
             caption = re.search(r'<figure id="film">.*?<figcaption>(.*?)</figcaption>', (ROOT / page).read_text(encoding="utf-8"), re.S).group(1)
-            self.assertIn(f" {round(length / scale)} {unit} ", caption, page)
+            self.assertIn(f" {film_seconds('hidaa/media/hidaa-film.mp4')} {unit} ", caption, page)
 
     def test_hidaa_describes_what_its_gate_checks(self) -> None:
         """The user's transcript supplies the amount and payee. Confirmation is bound to the draft."""

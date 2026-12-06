@@ -91,7 +91,7 @@ def browser(root, ink, settle, history):
         sampled = list(next(iter(profiles.values()))["samples"]); film_seconds = [k[1:] for k in sampled if re.fullmatch(r"t[\d.]+", k)]
         rest = ", ".join(k for k in sampled if not re.fullmatch(r"t[\d.]+", k))
         observe(ledger, ink_name, {
-            "surface": "STILL and, beside it on paper, the HTML statement, links and header, under it its title and its two controls, and beneath it the principle, the five featured systems, the invitation and the footer, all on paper, on the English and Arabic homepages.",
+            "surface": "STILL's scene and, on its paper, the HTML statement, links and header and the scene's two controls, and beneath it the principle beside the scene's last frame, the five featured systems, the invitation and the footer, all on paper, on the English and Arabic homepages.",
             "method": "Chrome holds playback at each requested film second and confirms the seek within 0.05 s. The probe samples the statement, the final still, each section on the paper and the page's foot. Paired transparent and magenta glyph captures identify the ground beneath the text for the WCAG contrast measurement.",
             "samples": f"film seconds {', '.join(film_seconds)}; {rest}; each in English and Arabic, under dark and light device settings, at six viewports",
             "bound": "contrast_ratio_min 4.5 at every glyph-support pixel of every measured element",
@@ -104,7 +104,7 @@ def browser(root, ink, settle, history):
             "method": "before any page script, requestAnimationFrame calls and setTimeout/setInterval callbacks are counted, the callbacks when they fire, and a video counts as playing if it played at any moment of the window; autoplay allowed; wait for the film's still state; read the page section by section to its foot, reset the counts and wait 3 s; then press Replay at the top (the stimulus) and, a second later, read on to the foot, where the film out of view must stop; reset and count 3 s again. Each page then checks the worker's caches, control after reload, and a reload with the server stopped (from /ar/ the worker registers at the site's root).",
             "bound": "0 frames requested, 0 timer callbacks and 0 media playing for 3 s once settled, in every profile of both pages; the stimulus is answered (the film plays, and nothing else does) and the page settles again; no request leaves the origin and no console error",
             "artifact_build": build, "build_identity": build, "observed_at": settle["observed_at"], "runtime": runtime(settle),
-            "harness": f"tools/probe-settle.py (sha256 {settle['harness_version']}…); film_settled_after_s is counted from navigation start (the film is 15.125 s)",
+            "harness": f"tools/probe-settle.py (sha256 {settle['harness_version']}…); film_settled_after_s is counted from navigation start (the scene is 11 s)",
             "result": "PASS", "history": history,
             "profiles": {p + " · " + k: v for p in ("/", "/ar/") for k, v in settle[p].items() if k != "worker"},
             "worker": {p: settle[p]["worker"] for p in ("/", "/ar/")}})

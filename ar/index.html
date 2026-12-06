@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://cytherai.com/ar/">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:locale:alternate" content="en_US">
-<!-- The Arabic front door: the same film and claims as index.html, in Arabic. The card is ILLUSTRATIVE:
+<!-- The Arabic front door: the same scene, composed round its own words, and the same claims as index.html, in Arabic. The card is ILLUSTRATIVE:
      docs/asset-promotion-log.md records it (IMG-032, tools/render-og-film.py ar). -->
 <meta property="og:image" content="https://cytherai.com/assets/og/og-card-ar.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="صورة مولَّدة بالحاسوب لعلامة CytherAI مصمَّمةً قطعةً مرجعيةً دقيقة، STANDARD No. 001 (تصميم، لا قطعة مصنوعة)، وإلى جانبها العبارة: مع كلّ ادّعاء طريقة للتحقّق منه.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4f1ea">
-<meta name="build-hash" content="0846617CE7689A82">
+<meta name="build-hash" content="363DAC68B321831F">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/">
@@ -31,24 +31,25 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
-<link rel="preload" href="../film/still-open.jpg" as="image" media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="../film/scene-ar-desktop-open.jpg" as="image" media="(prefers-reduced-motion: no-preference) and (orientation: landscape) and (min-height: 301px)">
+<link rel="preload" href="../film/scene-ar-phone-open.jpg" as="image" media="(prefers-reduced-motion: no-preference) and (orientation: portrait), (prefers-reduced-motion: no-preference) and (max-height: 300px)">
 <link rel="preload" href="../fonts/ibm-plex-sans-arabic-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CytherAI","url":"https://cytherai.com/","logo":"https://cytherai.com/assets/icons/icon-512.png","email":"contact@cytherai.com","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-<link rel="stylesheet" href="../css/film.css?v=ff30a9412209" integrity="sha384-rGZLh5vHL014X5GzKOxU9SPG7jBbuGQ4pRcJihyQr9VpCX046hIXr26Ct0BcvMyt" crossorigin="anonymous">
-<script src="../js/film.js?v=31412ceb2398" defer integrity="sha384-tH1Kc7VM5xKZNlcuwP7+mzPpINrS1ZBYo1cPl3XAGTdM/udPO9J7MGpBvXAWv6ps" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../css/film.css?v=2f4f7eabdd7a" integrity="sha384-eSSWXS0V2W8+9toNphzrW2zZkc9C10JvSx72pA1bJ6uAQBs/3x5Jrl88/Lex3EIL" crossorigin="anonymous">
+<script src="../js/film.js?v=9a0a7065897b" defer integrity="sha384-p3uHDe1FV+bpTkxMzxskjeZmtA+jwEjhLeJwxjhaRe4Iuc9Z+rSq9zUq+vo3CiHF" crossorigin="anonymous"></script>
 </head>
 <body data-state="film">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="bar"><a class="wordmark" href="./" aria-label="الصفحة الرئيسية لـ CytherAI" dir="ltr"><img class="logo" src="../assets/logo/cytherai.svg?v=b6d98fce2e04" width="131" height="34" alt=""></a><nav class="side" aria-label="الموقع"><a class="top" href="brief.html">ما نبنيه</a><a class="top" href="about.html">من نحن</a><a class="top talk" href="contact.html">تحدّث معنا</a><a class="top" href="../" hreflang="en" lang="en">English</a></nav></header>
 <main id="main" tabindex="-1">
 <div class="stage">
+<video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
 <section class="landing on"><h1>دع الذكاء الاصطناعي يغيّر الأشياء.<br>واحتفظ بزمام ما يتغيّر.</h1><nav aria-label="من هنا"><a class="solid" href="#principle">اكتشف أعمالنا ↓</a><a class="plain" href="contact.html">تحدّث معنا ←</a></nav></section>
 <div class="reel">
-<video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
-<p class="sr">سكون، فيلم قصير بصوت. قرص أبيض حوله ثمانية مواضع مرقّمة، في كلٍّ منها صفّ من المقاعد، وفي المقاعد ثماني كرات سوداء. بين حين وآخر يعيد القرص ترتيب نفسه بقاعدة واحدة: يأخذ كلّ موضع من الكرات بعدد المواضع التي تحمل رقمه. القرص الأول لا يستقرّ أبدًا: يتأرجح بين ترتيبين، أسرع فأسرع. والثاني يتحرّك مرّتين ثم يستقرّ، مضاءً من داخله. ثم كلّ الطرق الممكنة لوضع الكرات الثماني، جنبًا إلى جنب: أكثرها يتأرجح بلا نهاية، والباقي يستقرّ على ذلك الترتيب نفسه. وتصير كرات واحدٍ منها مستقرٍّ علامةَ <span lang="en">CytherAI</span>.</p>
-<div><p class="note mono">سكون · فيلم قصير</p><span><button id="sound" class="mono" data-off="اكتم الصوت" hidden>شغّل الصوت</button><button id="replay" class="mono" data-play="شغّل الفيلم" data-stop="أوقف الفيلم" hidden>إعادة العرض</button></span></div>
+<p class="sr">مشهد من فيلم «سكون». على قرص أبيض ثماني كرات سوداء موزّعة على مواضع مرقّمة. يتغيّر توزيع الكرات مرّتين وفق القاعدة نفسها، ثم تستقرّ في أماكنها ويضيء القرص من الداخل.</p>
+<div><button id="replay" class="mono" data-play="شغّل المشهد" data-stop="أوقف المشهد" hidden>أعد عرض المشهد</button><a class="mono" href="still.html">شاهد «سكون» كاملًا · 46 ثانية</a></div>
 </div>
 </div>
 <div class="paper">
