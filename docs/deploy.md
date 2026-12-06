@@ -4199,6 +4199,8 @@ both languages); interruptions, 131 of 131; a returning visitor from `0846617CE7
 40 of 40, its screenshots looked at; widths, 24 pages, no finding. The lean path is 756,247 bytes in English and 717,810 in
 Arabic; the worker's precache 888,377 bytes in 31 files.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_363DAC68B321831F`), 77 of 77 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
