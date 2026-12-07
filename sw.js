@@ -3,7 +3,7 @@
  * reads what is published; a file named by its bytes (?v=) from the cache. No install prompts. No app-store energy. Just offline capability.
  */
 
-var CACHE = 'cytherai-substrate-FDEFFDF950B97EC3';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
+var CACHE = 'cytherai-substrate-92BDAF0C74772B10';   /* hash stamped by generate-integrity.sh; -rN = worker-logic revision at an unchanged build */
 
 /* "/" when the worker is served from the origin root, as docs/deploy.md requires. */
 var SCOPE = new URL('./', self.location).pathname;
@@ -25,7 +25,7 @@ var ASSETS = [
   // the front door: its script, its stylesheet, the last frame of the scene in each composition, which it stands on when
   // the scene cannot play (offline included), and the fonts it draws its type with (shared with adii/)
   'js/film.js?v=9a0a7065897b',
-  'css/film.css?v=961d01bd2c7d',
+  'css/film.css?v=6bb64753dbba',
   'film/scene-en-desktop.jpg',
   'film/scene-en-phone.jpg',
   'film/scene-ar-desktop.jpg',

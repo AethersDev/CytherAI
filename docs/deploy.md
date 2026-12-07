@@ -4242,6 +4242,30 @@ Simulator's WebKit, 40 of 40, its screenshots looked at; widths, 24 pages, no fi
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_FDEFFDF950B97EC3`), 76 of 76 served paths matching the artifact.
 
+## 5bi. The opening clear of the scene in every window — 2026-12-07
+
+Build `92BDAF0C74772B10` (`#reading_ink_92BDAF0C74772B10`, `#film_settle_92BDAF0C74772B10`). It follows the live
+`FDEFFDF950B97EC3`.
+
+The owner approved the fix §5bh left open: move the instrument clear of the statement in windows near square. Measured first on
+the live build, every word's box over each composition's darkest pixel at any moment, 1,140 windows a language, 320 to 2560 px
+wide and 256 to 1472 tall: 188 failing in English and 128 in Arabic, near square on either side of it and in small windows. At
+glyph level, half of a 1440×900 laptop's screen, 720×800, reads *Talk to us* at 4.04:1 in English and 3.49:1 in Arabic.
+
+**What changed**, in `css/film.css` alone. Wide, the scene is no taller than 56vw, nor so tall that its instrument comes within
+330 px of the leading edge, and where that makes it short it is lifted until the paper under the instrument holds the controls.
+Upright, its box is at most .82 of its height wide (.726 at most 480 px tall), and a short stage grows to hold the words over the
+disc. At every window the probes measured before, 1440×900 to 320×844, and at the iPads upright, the scene's box is unchanged
+to the pixel; at 320×568 and at 400% zoom (320×256) the stage is now taller than the window, the disc under the words.
+
+**The guard.** `tools/probe-arrival.py` (`clear`) is that sweep, in both languages; it failed on the live build as above and
+passes here. The ink probe reads two more windows, 800×700 and 720×800: worst 4.99:1 at both, the list's label on paper.
+
+`./verify.sh` passes. On the build: reading ink, 8,176 samples over 36 profiles, worst 4.99:1; the settle, PASS; arrival,
+452 of 452 (largest paint 0.43 s on a desktop link and 3.7 s on slow 4G in English, 0.44 s and 3.9 s in Arabic); interruptions,
+131 of 131; a returning visitor from `FDEFFDF950B97EC3`, 33 of 33; the iOS Simulator's WebKit, 40 of 40, its screenshots looked
+at; widths, 24 pages, no finding. The worker's precache is 889,890 bytes in 31 files.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

@@ -66,7 +66,8 @@
     "62C70E34A866DBB4",
     "0846617CE7689A82",
     "363DAC68B321831F",
-    "FDEFFDF950B97EC3"
+    "FDEFFDF950B97EC3",
+    "92BDAF0C74772B10"
   ],
   "observed_at": "2026-08-14",
   "evaluator": {
@@ -48953,6 +48954,911 @@
         24
       ],
       "headers_note": "the absences are the limits accepted in §7; Referrer-Policy is carried by every page instead"
+    },
+    "reading_ink_92BDAF0C74772B10": {
+      "surface": "STILL's scene and, on its paper, the HTML statement, links and header and the scene's two controls, and beneath it the principle, the five featured systems, the invitation on the scene's last frame and the footer, all on paper, on the English and Arabic homepages.",
+      "method": "Chrome holds playback at each requested film second and confirms the seek within 0.05 s. The probe samples the statement, the final still, each section on the paper and the page's foot. Paired transparent and magenta glyph captures identify the ground beneath the text for the WCAG contrast measurement.",
+      "samples": "film seconds 1.0, 2.6, 3.0, 3.4, 3.8, 4.2, 4.6, 5.0, 5.5, 6.0, 6.5, 9.0, 10.8; still, principle, cythercad, sijilos, hidaa, adii, awc-os, talk, foot; each in English and Arabic, under dark and light device settings, at 9 viewports",
+      "bound": "contrast_ratio_min 4.5 at every glyph-support pixel of every measured element",
+      "domain": "the declared seconds, sections, two languages, two device settings and 9 viewports only; a finite sweep licenses no universal proposition",
+      "artifact_build": "92BDAF0C74772B10",
+      "observed_at": "2026-12-07",
+      "runtime": "Headless Chrome/158.0.8127.108 (macOS 27.2.1, Apple Silicon) driven over the Chrome DevTools Protocol, against dist/ served as an origin root by the probe's own static server, which answers byte ranges",
+      "harness": "tools/probe-ink.py (sha256 844446ac6c7b…)",
+      "result": "PASS",
+      "elements_measured": 8176,
+      "worst_min": 4.99,
+      "history": "the opening's scene kept to the room its words leave it in windows near square (tools/probe-arrival.py clear; the ink probe at 800x700 and 720x800)",
+      "profiles": {
+        "/ · dark · 1440x900 · dpr 1": {
+          "elements_measured": 272,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 1280x720 · dpr 1": {
+          "elements_measured": 260,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 800x700 · dpr 1": {
+          "elements_measured": 225,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 720x800 · dpr 1": {
+          "elements_measured": 230,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 159,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 712,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 568x320 · dpr 2 · mobile, touch": {
+          "elements_measured": 156,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 702,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 242,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1505,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 218,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 702,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · dark · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 241,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 702,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 1440x900 · dpr 1": {
+          "elements_measured": 272,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 1280x720 · dpr 1": {
+          "elements_measured": 260,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 800x700 · dpr 1": {
+          "elements_measured": 225,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 720x800 · dpr 1": {
+          "elements_measured": 230,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 218,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 159,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 712,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 568x320 · dpr 2 · mobile, touch": {
+          "elements_measured": 156,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 702,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 242,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 1505,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 218,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 702,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ · light · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 241,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "Our work",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 702,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 1440x900 · dpr 1": {
+          "elements_measured": 282,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 1280x720 · dpr 1": {
+          "elements_measured": 268,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 800x700 · dpr 1": {
+          "elements_measured": 230,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 720x800 · dpr 1": {
+          "elements_measured": 228,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 167,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 341,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 568x320 · dpr 2 · mobile, touch": {
+          "elements_measured": 163,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 332,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 259,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 745,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 229,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 332,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · dark · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 259,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 332,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 1440x900 · dpr 1": {
+          "elements_measured": 282,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 1280x720 · dpr 1": {
+          "elements_measured": 268,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 800x700 · dpr 1": {
+          "elements_measured": 230,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 720x800 · dpr 1": {
+          "elements_measured": 228,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 99,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 844x390 · dpr 2 · mobile, touch": {
+          "elements_measured": 167,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 341,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 568x320 · dpr 2 · mobile, touch": {
+          "elements_measured": 163,
+          "below_4_5": [],
+          "worst": {
+            "sample": "principle",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 332,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 390x844 · dpr 3 · mobile, touch": {
+          "elements_measured": 259,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 745,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 375x667 · dpr 2 · mobile, touch": {
+          "elements_measured": 229,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 332,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        },
+        "/ar/ · light · 320x844 · dpr 2 · mobile, touch": {
+          "elements_measured": 259,
+          "below_4_5": [],
+          "worst": {
+            "sample": "t1.0",
+            "element": "small.mono",
+            "text": "أعمالنا",
+            "ink": [
+              107,
+              103,
+              95
+            ],
+            "glyph_px": 332,
+            "min": 4.99,
+            "p01": 4.99
+          }
+        }
+      }
+    },
+    "film_settle_92BDAF0C74772B10": {
+      "surface": "both front doors, / and /ar/ (index.html, ar/index.html, js/film.js, css/film.css, film/)",
+      "method": "before any page script, requestAnimationFrame calls and setTimeout/setInterval callbacks are counted, the callbacks when they fire, and a video counts as playing if it played at any moment of the window; autoplay allowed; wait for the film's still state; read the page section by section to its foot, reset the counts and wait 3 s; then press Replay at the top (the stimulus) and, a second later, read on to the foot, where the film out of view must stop; reset and count 3 s again. Each page then checks the worker's caches, control after reload, and a reload with the server stopped (from /ar/ the worker registers at the site's root).",
+      "bound": "0 frames requested, 0 timer callbacks and 0 media playing for 3 s once settled, in every profile of both pages; the stimulus is answered (the film plays, and nothing else does) and the page settles again; no request leaves the origin and no console error",
+      "artifact_build": "92BDAF0C74772B10",
+      "build_identity": "92BDAF0C74772B10",
+      "observed_at": "2026-12-07",
+      "runtime": "Headless Chrome/158.0.8127.108 (macOS 27.2.1, Apple Silicon) driven over the Chrome DevTools Protocol, against dist/ served as an origin root by the probe's own static server, which answers byte ranges",
+      "harness": "tools/probe-settle.py (sha256 dd100787fe49…); film_settled_after_s is counted from navigation start (the scene is 11 s)",
+      "result": "PASS",
+      "history": "the opening's scene kept to the room its words leave it in windows near square (tools/probe-arrival.py clear; the ink probe at 800x700 and 720x800)",
+      "profiles": {
+        "/ · 1440x900 · dpr 1": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 11.12,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 19,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ · 390x844 · dpr 3 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 11.04,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 390,
+          "overflow_x": 0,
+          "requests_observed": 17,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ · 320x844 · dpr 2 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 11.04,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 320,
+          "overflow_x": 0,
+          "requests_observed": 17,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ · 1440x900 · reduced motion": {
+          "state_at_1s": "still",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 0.02,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 17,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 1440x900 · dpr 1": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 11.12,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 17,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 390x844 · dpr 3 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 11.04,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 390,
+          "overflow_x": 0,
+          "requests_observed": 15,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 320x844 · dpr 2 · mobile, touch": {
+          "state_at_1s": "film",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 11.05,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 320,
+          "overflow_x": 0,
+          "requests_observed": 15,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        },
+        "/ar/ · 1440x900 · reduced motion": {
+          "state_at_1s": "still",
+          "no_js_class_removed": true,
+          "film_settled_after_s": 0.03,
+          "settled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "after_stimulus": {
+            "raf": 0,
+            "timers": 12,
+            "playing": 1,
+            "state": "film"
+          },
+          "resettled_3s": {
+            "raf": 0,
+            "timers": 0,
+            "playing": 0,
+            "state": "still"
+          },
+          "doc_width": 1440,
+          "overflow_x": 0,
+          "requests_observed": 15,
+          "external_requests": [],
+          "console_errors": [],
+          "pass": true
+        }
+      },
+      "worker": {
+        "/": {
+          "caches": [
+            "cytherai-substrate-92BDAF0C74772B10"
+          ],
+          "controlled_after_reload": true,
+          "offline_reload_with_the_server_stopped": {
+            "build": "92BDAF0C74772B10",
+            "state": "still",
+            "statement_visible": true,
+            "poster_shown": "film/scene-en-desktop.jpg",
+            "fonts_loaded": "News,Plex,Plex,Public,Public",
+            "console_errors_besides_the_unreachable_film": []
+          }
+        },
+        "/ar/": {
+          "caches": [
+            "cytherai-substrate-92BDAF0C74772B10"
+          ],
+          "controlled_after_reload": true,
+          "offline_reload_with_the_server_stopped": {
+            "build": "92BDAF0C74772B10",
+            "state": "still",
+            "statement_visible": true,
+            "poster_shown": "film/scene-ar-desktop.jpg",
+            "fonts_loaded": "Arabic,Arabic,Plex",
+            "console_errors_besides_the_unreachable_film": []
+          }
+        }
+      }
     }
   }
 }
