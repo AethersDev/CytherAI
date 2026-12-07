@@ -9,9 +9,10 @@ The homepage is **the film** (since 2026-10-12; since 2026-12-06 STILL's scene, 
 rest, rendered for the page on its paper in a composition for each language and for wide and upright windows; from 2026-12-03 STILL
 whole, 46 seconds with sound, the owner's film of the mark, `backup/still-reel-v1/`, now its room's, `pages/still.html`; Nightfall
 from 2026-11-23, `backup/nightfall-v1/`, and a twelve-second film before it, `backup/front-door-film-v1/`), with its statement as
-HTML over it, on the identity's paper; then, in the page's own flow (since 2026-11-25), on the same paper, the principle beside the
-scene's last frame, the systems, each with its words, one route into its evidence and a frame of that evidence, and the
-invitation beside the film's instrument at rest (from 2026-12-01 to 2026-12-03 the principle and the invitation stood on
+HTML over it, on the identity's paper; then, in the page's own flow (since 2026-11-25), on the same paper, one list: the principle as its
+title, the systems, each with its words, one route into its evidence and a frame of that evidence, no line between them, and the
+invitation on the scene's last frame (since 2026-12-07; until then the principle had a screen of its own beside that frame and the
+invitation stood beside the film's cover frame, `backup/principle-screen-v1/`; from 2026-12-01 to 2026-12-03 the principle and the invitation stood on
 Nightfall's night). From 2026-10-20 until then a second scene, the passage, went on under the scroll (`backup/passage-v1/`). Its
 predecessors are retired whole, each a verbatim snapshot with every verifier that established its laws and its own
 `verify.sh`: **THE UNHAPPENED** to `backup/unhappened-v1/` (commit `011ffd0`; this guide as
@@ -61,11 +62,11 @@ run them under jsc, the manifest first. Their public surface is an inventory
 
 | Path | Role | Public artifact? | Change rule |
 |---|---|---|---|
-| `index.html` | The statement over STILL's scene and the scene's two controls; on paper, the principle beside the scene's last frame, the five systems, each with its route and (but SijilOS) a frame of its evidence, and the invitation beside the film's instrument at rest | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints the record's one figure and its date, projected, and no other (`tools/test-projection.py`) |
+| `index.html` | The statement over STILL's scene and the scene's two controls; on paper, the principle as the title of the five systems, each with its route and (but SijilOS) a frame of its evidence, and the invitation on the scene's last frame | Yes | Every HTML byte moves the build identity: re-stamp after any edit; it prints the record's one figure and its date, projected, and no other (`tools/test-projection.py`) |
 | `ar/index.html`, `ar/contact.html`, `ar/adii.html`, `ar/awc-os.html`, `ar/cythercad.html` | The front door, the contact page and each system's evidence, in Arabic (AWC-OS with its Arabic film and text; ADII's run and CytherCAD's record in their original English) | Yes | Every HTML byte moves the build identity; the Arabic front door keeps the English one's film, sections, routes and figures (`tools/test-site.py`) |
 | `fonts/` | IBM Plex Sans Arabic 300 and 400, with its licence | Yes | Shipped unmodified (the licence reserves the name "Plex"); precached |
 | `css/film.css`, `js/film.js` | The front door's style and its script | Yes | Hashed (SRI); a change requires `./generate-integrity.sh` and re-stamping; reading ink over the film is a browser observation (CY-SEM-003) |
-| `film/` | The scene in four compositions (`scene-<en|ar>-<desktop|phone>.mp4`), each with its first frame (shown until it plays) and its last (shown when it will not, and beside the principle); STILL whole (`still.mp4`, 4:5, with sound) and its first frame, for its room; its instrument at rest (beside the invitation) | Yes | The scene is rendered and composed in the owner's study (IMG-035) and STILL encoded from the owner's delivery (IMG-034), both outside the repository (`docs/asset-promotion-log.md`); every file the pages and the script name ships and every shipped file is named (`tools/test-site.py`) |
+| `film/` | The scene in four compositions (`scene-<en|ar>-<desktop|phone>.mp4`), each with its first frame (shown until it plays) and its last (shown when it will not, and under the invitation); STILL whole (`still.mp4`, 4:5, with sound) and its first frame, for its room | Yes | The scene is rendered and composed in the owner's study (IMG-035) and STILL encoded from the owner's delivery (IMG-034), both outside the repository (`docs/asset-promotion-log.md`); every file the pages and the script name ships and every shipped file is named (`tools/test-site.py`) |
 | `js/manifest.js`, `js/instrument.js` | The record and the boundary engine | No | Loaded by no page; the corpus binds their paths (`record_hash`, `kernel_hash`), so a change re-stamps |
 | `css/room.css` | The rooms (2026-10-21): the front door's type, tokens, lockup and footer for the pages a visitor reaches from it | Yes | Hashed (SRI) and precached; its tokens must stay the front door's and its inks hold (`tools/test-site.py`, the rooms law); its rule for *Skip to content*, every page's first stop since 2026-12-02, is `css/film.css`'s to the character (`tools/test-site.py`, `test_a_keyboard_can_pass_the_header`) |
 | `contact.html` | The contact room: three plain questions composed into one email draft for the visitor's own email app, the draft copied whole when no app opens or carried to Gmail or Outlook on the web by a link the visitor follows, and a way back through the history, in the page's one inline script | Yes | Preserve the explicit `mailto:`/no-backend semantics unless hosting changes; never claim a message was sent; edit the script and its CSP hash follows |
@@ -107,12 +108,12 @@ run them under jsc, the manifest first. Their public surface is an inventory
    it (an anchor, a restored scroll) never plays it.
 5. Once the film is still, the service worker registers from the root and is asked to take
    over; its cache name carries the build hash. Its install fetches the precache past the HTTP
-   cache (0.89 MB: 31 files, 888,377 bytes; 0.64 MB until 2026-12-06, when the scene's four last frames took the place of
+   cache (0.89 MB: 31 files, 888,532 bytes; 0.64 MB until 2026-12-06, when the scene's four last frames took the place of
    the mark's one), which on a first visit would take the link from the film as it starts.
 
 Nothing under the film is moved by a script: the principle, the systems and the invitation are in the page's flow, whole without one.
 Where scripting is off the scene's last frame is the stylesheet's (`@media(scripting:none)`), for the window and the language, and the
-principle stands beside the same frame whatever runs. At steady state nothing runs: no frame is
+invitation stands on the same frame whatever runs. At steady state nothing runs: no frame is
 requested, no media plays and no timer fires (CY-TEMP-001, `docs/deploy.md` §5i). Replay starts it again; a turn of the device only
 changes the still frame to the other composition.
 

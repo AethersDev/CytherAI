@@ -4,7 +4,9 @@ Run: .venv/bin/python tools/probe-widths.py dist <out-dir> [path-substring ...] 
 For each page and width, every disclosure open: (1) the document is no wider than the window; (2) nothing that shows words or a
 picture is cut by the window's side, unless what holds it scrolls sideways by design; (3) no block's words are wider than the block
 (until 2026-12-06 two of ADII's invariants, identifiers of some forty letters, ran 23 px out of their list on a 320 px phone);
-(4) every link into the page has its target. Motion is reduced, so a film stands on its last frame."""
+(4) no words are cut by a box that clips what leaves it (until 2026-12-07 the Arabic front door's figure, sized by the window and not
+by its plate, took two lines in a plate grown narrower and lost the second); (5) every link into the page has its target. Motion is
+reduced, so a film stands on its last frame."""
 import importlib.util, json, sys, tempfile, threading
 from functools import partial
 from pathlib import Path
@@ -33,6 +35,11 @@ LOOK = r"""(W => { const bad = [], seen = new Set();
     if (e.closest('.sr, .skip') || s.clip !== 'auto' && s.position === 'absolute') continue;       // off the window by design
     if (e.tagName === 'VIDEO' && e.id === 'film') continue;                                         // the scene is a background, cut by its stage
     if ((r.right > W + 1 && r.left < W || r.left < -1 && r.right > 0) && !scrolls(e)) say('cut by the window', e, {});
+    for (let a = e.parentElement; a && a !== document.body && e.tagName !== 'VIDEO' && e.tagName !== 'IMG'; a = a.parentElement) {   // the words, by the nearest box that hides what leaves it
+      if (!/hidden|clip/.test(getComputedStyle(a).overflowX + getComputedStyle(a).overflowY)) continue;
+      const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), b = a.getBoundingClientRect();
+      if (t.width && (t.left < b.left - 1 || t.right > b.right + 1 || t.top < b.top - 1 || t.bottom > b.bottom + 1)) say('words cut by the box that clips them', e, {box: [Math.round(b.width), Math.round(b.height)], words: [Math.round(t.width), Math.round(t.height)]});
+      break; }
     if (s.display !== 'inline' && s.overflowX === 'visible' && !scrolls(e)) {                     // the words themselves, not a hit area round them
       const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect();
       if (t.width && (t.right > r.right + 1 || t.left < r.left - 1)) say('text wider than its box', e, {box: Math.round(r.width), needs: Math.round(t.width)});
