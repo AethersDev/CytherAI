@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CY-SEM-003, reading ink over the film and on the paper: WCAG 2.1 contrast of each reading element's computed ink against
 every ground pixel at its glyph support, on both front doors (/ and /ar/), under a dark and a light device setting (the
-front door is the same in both), at seven viewports (a small phone on its side since 2026-12-07: there the invitation's address stood on the instrument's shadow, and no window of the six saw it). Since 2026-12-06 the statement stands on STILL's scene, the instrument and its
+front door is the same in both), at nine viewports (a small phone on its side since 2026-12-07: there the invitation's address stood on the instrument's shadow, and no window of the six saw it; and the same day two windows near square, 800×700 and 720×800, half of a laptop's screen, where the scene ran under the statement and *Talk to us*: tools/probe-arrival.py, clear, holds every window's shape to the scene's darkest). Since 2026-12-06 the statement stands on STILL's scene, the instrument and its
 shadows laid on the page's paper behind it, and since 2026-12-07 the invitation on the scene's last frame; from 2026-12-03 it stood beside STILL
 whole, on paper; until then over every frame of Nightfall, and each frame's crop differed (a laptop's, a short phone's and a phone
 on its side each put it over something bright, 2026-11-05). The declared seconds sample the scene's opening arrangement, its two
@@ -44,7 +44,7 @@ SAID = {"harness_version": hashlib.sha256(Path(__file__).read_bytes()).hexdigest
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGES = (("/", ""), ("/ar/", "ar/"))
-VIEWPORTS = ((1440, 900, 1, False), (1280, 720, 1, False), (844, 390, 2, True), (568, 320, 2, True), (390, 844, 3, True), (375, 667, 2, True), (320, 844, 2, True))
+VIEWPORTS = ((1440, 900, 1, False), (1280, 720, 1, False), (800, 700, 1, False), (720, 800, 1, False), (844, 390, 2, True), (568, 320, 2, True), (390, 844, 3, True), (375, 667, 2, True), (320, 844, 2, True))
 SECONDS = (1.0, 2.6, 3.0, 3.4, 3.8, 4.2, 4.6, 5.0, 5.5, 6.0, 6.5, 9.0, 10.8)   # STILL whole's, 2026-12-03 to 2026-12-06: 1.0 to 45.0, twelve; Nightfall's: 1.0 to 15.0, sixteen
 BOUND, SUPPORT, INF = 4.5, 64, float("inf")
 

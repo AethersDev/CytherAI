@@ -22,14 +22,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
    the window less --peek, the strip of the page it leaves under it, so a first view never looks like the whole page (104 px in a wide
    window, 92 on a phone); upright, or too short for both, its disc stands whole at the lower trailing edge under the statement, every ball in view. Each language
    has its own composition, the instrument opposite its words. The words stand in the flow on the scene's open paper, where its shadow
-   has faded (tools/probe-ink.py reads them over every second of it). 100vh first, for an engine without svh */
+   has faded (tools/probe-ink.py reads them over every second of it). In a window near square the scene keeps to the room the
+   words leave it: no taller than 56% of the window's width, nor so tall that its instrument comes within 330 px of the leading edge
+   (a phone's statement), and where that makes it short it is lifted until the paper under the instrument holds the controls (84 px);
+   until 2026-12-07 it was the stage's height whatever the window's shape, and ran under the words wherever the window was near
+   square (*Talk to us* 4.04:1 at 720×800, the statement 1.41:1 at 480×320; tools/probe-arrival.py, clear). 100vh first, for an
+   engine without svh */
 [data-state]{--peek:104px;--open:url(../film/scene-en-desktop-open.jpg);--rest:url(../film/scene-en-desktop.jpg)}
 :lang(ar)[data-state]{--open:url(../film/scene-ar-desktop-open.jpg);--rest:url(../film/scene-ar-desktop.jpg)}
 .stage{position:relative;isolation:isolate;overflow:clip;display:flex;align-items:center;justify-content:space-between;gap:clamp(32px,5vw,96px);height:calc(100vh - var(--peek));padding:98px 5vw 24px}
 @supports(height:1svh){.stage{height:calc(100svh - var(--peek))}}
 .landing{flex:1 1 0;max-width:860px;margin:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 .on{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
-#film{position:absolute;z-index:-1;bottom:0;inset-inline-end:0;height:100%;width:auto;aspect-ratio:1920/1000;object-fit:cover;pointer-events:none}
+#film{position:absolute;z-index:-1;--h:min(100%,56vw,calc((100vw - 330px)*1.39));bottom:max(0px,calc(84px - var(--h)*.244));inset-inline-end:0;height:var(--h);width:auto;aspect-ratio:1920/1000;object-fit:cover;pointer-events:none}
 /* before the script runs the frame the scene will open on stands in its place, and where it will not play, or scripting is off, its last */
 .no-js #film{background:var(--open) center/cover}
 @media(prefers-reduced-motion:reduce),(scripting:none){.no-js #film{background-image:var(--rest)}}
@@ -115,16 +120,21 @@ body>footer{background:var(--ground);border-top:1px solid var(--hairline);displa
  .paper{padding:0 20px}#principle{padding-bottom:68px}.system{padding-block:40px 64px}.system p{font-size:16px}
  #talk{margin-inline:-20px;padding-inline:20px}body>footer{padding:32px 20px 32px}}
 /* upright, or too short for both side by side (400% zoom), the statement stands over the scene, its disc at the lower trailing
-   edge, and the stage is at least the window less --peek; the scene's row stands at its foot, on the trailing side */
+   edge, and the stage is at least the window less --peek; the scene's row stands at its foot, on the trailing side. The scene's
+   box is at most .82 of its height wide (its frame at most 1.58 times the stage's height; .726 where the words and the row stand
+   stacked, at most 480 px tall), and a short stage grows to hold the words over the disc (72vw is the room the disc takes under
+   them): until 2026-12-07 the frame was as wide as the window, and in a window near square its disc rose into the words */
 @media(orientation:portrait),(max-height:300px){[data-state]{--open:url(../film/scene-en-phone-open.jpg);--rest:url(../film/scene-en-phone.jpg)}
  :lang(ar)[data-state]{--open:url(../film/scene-ar-phone-open.jpg);--rest:url(../film/scene-ar-phone.jpg)}
- .stage{flex-direction:column;align-items:stretch;height:auto;min-height:calc(100vh - var(--peek));min-height:calc(100svh - var(--peek));padding-block:116px 24px}
+ .stage{flex-direction:column;align-items:stretch;height:auto;min-height:max(calc(100vh - var(--peek)),min(calc(72vw + 290px),620px));min-height:max(calc(100svh - var(--peek)),min(calc(72vw + 290px),620px));padding-block:116px 24px}
  #talk{min-height:calc(100vw + 250px);padding-block:72px 0;background-size:cover}
  .landing{flex:none;max-width:none}.reel{align-self:stretch;margin-top:auto;padding-top:40px}.reel>div{justify-content:flex-end}
- #film{inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:right bottom}:lang(ar) #film{object-position:left bottom}
+ #film{bottom:0;height:100%;max-width:100%;aspect-ratio:.82;object-position:right bottom}:lang(ar) #film{object-position:left bottom}
  .no-js #film{background-position:right bottom}:lang(ar) .no-js #film{background-position:left bottom}}
-/* a phone on its side: the bar scrolls away, and the scene's row follows the statement, clear of the instrument */
-@media(max-height:480px){[data-state]{--peek:0px}.bar{position:absolute}.stage{display:block;height:auto;padding-block:90px 16px}.reel{margin-top:14px;padding-top:0}.reel>div{justify-content:flex-start}}
+/* a phone on its side: the bar scrolls away, and the scene's row follows the statement, clear of the instrument; upright there,
+   or at 400% zoom, the disc stands under the words and the row */
+@media(max-height:480px){[data-state]{--peek:0px}.bar{position:absolute}.stage{display:block;height:auto;padding-block:90px 16px}.reel{margin-top:14px;padding-top:0}.reel>div{justify-content:flex-start}#film{bottom:0}}
+@media(orientation:portrait) and (max-height:480px),(max-height:300px){.stage{padding-bottom:min(calc(72vw + 16px),300px)}#film{aspect-ratio:.726}}
 /* Arabic (ar/): the Arabic type, never letter-spaced (it breaks the joins), taller lines for its marks; Latin names keep their own */
 :lang(ar) body{font-family:Arabic,Public,sans-serif}
 :lang(ar) .mono{font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}

@@ -27,7 +27,7 @@ nothing of their design is carried into the front door.
 flowchart TD
   I["index.html — the statement over STILL's scene; the principle, the systems and the invitation on paper"] --> CSS2["css/film.css"]
   I --> F["js/film.js — the scene for the window and the language, the worker"]
-  F --> MED["film/ — the scene's four compositions with their first and last frames, STILL whole and its instrument at rest"]
+  F --> MED["film/ — the scene's four compositions with their first and last frames, STILL whole and its first frame"]
   F --> SW["sw.js registration"]
   RF["STILL: the study, outside the repository"] -.-> MED
 
@@ -108,7 +108,7 @@ run them under jsc, the manifest first. Their public surface is an inventory
    it (an anchor, a restored scroll) never plays it.
 5. Once the film is still, the service worker registers from the root and is asked to take
    over; its cache name carries the build hash. Its install fetches the precache past the HTTP
-   cache (0.89 MB: 31 files, 888,532 bytes; 0.64 MB until 2026-12-06, when the scene's four last frames took the place of
+   cache (0.89 MB: 31 files, 889,890 bytes; 0.64 MB until 2026-12-06, when the scene's four last frames took the place of
    the mark's one), which on a first visit would take the link from the film as it starts.
 
 Nothing under the film is moved by a script: the principle, the systems and the invitation are in the page's flow, whole without one.
@@ -238,8 +238,9 @@ muted inline autoplay and VoiceOver.
   (`~/Desktop/cyther-studies/cytherai/still/`, outside the repository), and the scene is rendered from the film's own score
   in its `home/` (`home.py --cut`, then `compose.sh`, which lays each frame on the page's paper); `docs/asset-promotion-log.md`
   gives every command (IMG-034, IMG-035). Replace a composition's film and its two frames together, record their digests,
-  regenerate integrity, and observe reading ink and the settle again; a composition that moves the instrument towards the words
-  needs the ink read over its darkest frame (the study's `darkest.py`). The films the front door showed before are
+  regenerate integrity, and observe reading ink and the settle again; a composition that moves the instrument towards the words,
+  or a change to how `css/film.css` sizes or places the scene, needs `tools/probe-arrival.py`'s `clear`, which reads every
+  window's shape over each composition's darkest frame (since 2026-12-07; the study's `darkest.py` read one window). The films the front door showed before are
   `backup/still-reel-v1/` (STILL whole, 2026-12-03 to 2026-12-06), `backup/nightfall-v1/` (2026-11-23 to 2026-12-03) and
   `backup/front-door-film-v1/`.
 - Change the mark: never by hand. `python3 tools/render-mark.py` writes the logo, the icon, the favicon and the app icons

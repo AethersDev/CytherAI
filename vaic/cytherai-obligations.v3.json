@@ -3,14 +3,14 @@
   "corpus": "cytherai-current-artifact",
   "version": 4,
   "candidate": {
-    "build_identity": "FDEFFDF950B97EC3",
+    "build_identity": "92BDAF0C74772B10",
     "artifact": "dist/",
     "canonical_record": "js/manifest.js",
     "record_hash": "a31fe5651b58190d27c2d5ad6ffc2cc2013bad8ffa624786c770fb4420af25ef",
     "kernel_hash": "4c2cef4f7ec1aaf7376fabc26054c3768e68f847aac2e30544d7b3a416b9c707",
-    "grammar_hash": "4c5b28223526e4e2302f89bd29801a86727ce401d7ecb6f903c69e3616549bd0",
+    "grammar_hash": "f0b306c1c9ca3fb55056588f4f86a59364dc40f0521fd8a33500a88b2af7ab28",
     "policy_hash": "23770bc176ecc06aa75a10d59944b501053bbf38cb73ead5f07c031a44dfafa5",
-    "artifact_manifest_hash": "d0288c34dbd7af96b1edfda69f729f4c94c8f751b9f00a863030208f1af71482",
+    "artifact_manifest_hash": "8b751185069a6311f55491a9198e90a2cbebe366e597ed557f5e822140c67bf1",
     "verification_identity": "ee49b8f9e0ee38e893433616e46cda97d78f35294c86f839f9b9592608c582e7"
   },
   "semantics": {
@@ -2251,6 +2251,35 @@
             "result": "PASS",
             "evidence": [
               "vaic/evidence/current-browser-observations.v0.json#reading_ink_FDEFFDF950B97EC3"
+            ],
+            "observed_at": "2026-12-07"
+          },
+          {
+            "evaluator": "BROWSER_HARNESS",
+            "coverage": "SAMPLED",
+            "artifact_build": "92BDAF0C74772B10",
+            "artifact_manifest_hash": "8b751185069a6311f55491a9198e90a2cbebe366e597ed557f5e822140c67bf1",
+            "record_hash": "a31fe5651b58190d27c2d5ad6ffc2cc2013bad8ffa624786c770fb4420af25ef",
+            "grammar_hash": "f0b306c1c9ca3fb55056588f4f86a59364dc40f0521fd8a33500a88b2af7ab28",
+            "policy_hash": "23770bc176ecc06aa75a10d59944b501053bbf38cb73ead5f07c031a44dfafa5",
+            "verification_identity": "EXTERNAL",
+            "environment": {
+              "capability_profile": "desktop_full, mobile_bounded",
+              "device": "local_host",
+              "viewport": "1440x900, 1280x720, 844x390, 390x844, 375x667, 320x844",
+              "runtime": "Headless Chrome/158.0.8127.108 (macOS 27.2.1, Apple Silicon) driven over the Chrome DevTools Protocol, against dist/ served as an origin root by the probe's own static server, which answers byte ranges",
+              "accessibility_mode": "default"
+            },
+            "harness_identity": "tools/probe-ink.py",
+            "harness_version": "844446ac6c7b",
+            "method": {
+              "measurement": "WCAG contrast of each measured reading element at glyph support across 13 film times and still, principle, cythercad, sijilos, hidaa, adii, awc-os, talk, foot, on both homepages in both theme settings; 8176 element samples",
+              "threshold": "minimum ≥ 4.5:1 at every glyph-support pixel; observed worst 4.99:1",
+              "units": "contrast ratio"
+            },
+            "result": "PASS",
+            "evidence": [
+              "vaic/evidence/current-browser-observations.v0.json#reading_ink_92BDAF0C74772B10"
             ],
             "observed_at": "2026-12-07"
           }
@@ -9868,6 +9897,37 @@
               "deploy.sh#artifact-source-allowlist"
             ],
             "observed_at": "2026-12-07"
+          },
+          {
+            "evaluator": "ARTIFACT_VERIFIER",
+            "coverage": "EXHAUSTIVE",
+            "artifact_build": "92BDAF0C74772B10",
+            "artifact_manifest_hash": "8b751185069a6311f55491a9198e90a2cbebe366e597ed557f5e822140c67bf1",
+            "record_hash": "a31fe5651b58190d27c2d5ad6ffc2cc2013bad8ffa624786c770fb4420af25ef",
+            "grammar_hash": "f0b306c1c9ca3fb55056588f4f86a59364dc40f0521fd8a33500a88b2af7ab28",
+            "policy_hash": "23770bc176ecc06aa75a10d59944b501053bbf38cb73ead5f07c031a44dfafa5",
+            "verification_identity": "ee49b8f9e0ee38e893433616e46cda97d78f35294c86f839f9b9592608c582e7",
+            "environment": {
+              "capability_profile": "release_artifact",
+              "device": "local_host",
+              "viewport": null,
+              "runtime": "POSIX shell and Python integration",
+              "accessibility_mode": null
+            },
+            "harness_identity": "deploy.sh plus tools/test-site.py",
+            "harness_version": "92BDAF0C74772B10",
+            "method": {
+              "measurement": "deploy.sh builds the artifact into a temporary directory; its files are compared with deploy.paths, each byte for byte with its source; the allowlist is checked for forbidden trees, the project pages' reviewed sets and the worker's precache",
+              "threshold": "exactly the 76 deploy.paths files, each byte-identical to its source; no backup/, docs/ or awc-os/live/; every precached asset shipped",
+              "units": "files and bytes"
+            },
+            "result": "PASS",
+            "evidence": [
+              "tools/test-site.py#test_declared_deploy_set_is_exactly_what_deploy_ships",
+              "tools/test-site.py#test_deploy_allowlist_and_service_worker_cannot_drift",
+              "deploy.sh#artifact-source-allowlist"
+            ],
+            "observed_at": "2026-12-07"
           }
         ]
       },
@@ -11972,6 +12032,35 @@
             "result": "PASS",
             "evidence": [
               "vaic/evidence/current-browser-observations.v0.json#film_settle_FDEFFDF950B97EC3"
+            ],
+            "observed_at": "2026-12-07"
+          },
+          {
+            "evaluator": "BROWSER_HARNESS",
+            "coverage": "BOUNDED",
+            "artifact_build": "92BDAF0C74772B10",
+            "artifact_manifest_hash": "8b751185069a6311f55491a9198e90a2cbebe366e597ed557f5e822140c67bf1",
+            "record_hash": "a31fe5651b58190d27c2d5ad6ffc2cc2013bad8ffa624786c770fb4420af25ef",
+            "grammar_hash": "f0b306c1c9ca3fb55056588f4f86a59364dc40f0521fd8a33500a88b2af7ab28",
+            "policy_hash": "23770bc176ecc06aa75a10d59944b501053bbf38cb73ead5f07c031a44dfafa5",
+            "verification_identity": "EXTERNAL",
+            "environment": {
+              "capability_profile": "desktop_full, mobile_bounded, reduced_motion",
+              "device": "local_host",
+              "viewport": "1440x900, 390x844, 320x844",
+              "runtime": "Headless Chrome/158.0.8127.108 (macOS 27.2.1, Apple Silicon) driven over the Chrome DevTools Protocol, against dist/ served as an origin root by the probe's own static server, which answers byte ranges",
+              "accessibility_mode": "default; prefers-reduced-motion: reduce"
+            },
+            "harness_identity": "tools/probe-settle.py",
+            "harness_version": "dd100787fe49",
+            "method": {
+              "measurement": "frame requests, timer callbacks and playing media counted for 3 s once the film has ended and the page has been read to its foot, in four profiles (desktop, two phone widths, reduced motion) on both front doors (/ and /ar/); then Replay, left for the foot, and counted again",
+              "threshold": "0 frames, 0 timer callbacks, 0 media playing once settled in every profile of both pages; Replay plays the film and nothing else, and the page settles again once the film is out of view",
+              "units": "frame requests, timer callbacks, playing media"
+            },
+            "result": "PASS",
+            "evidence": [
+              "vaic/evidence/current-browser-observations.v0.json#film_settle_92BDAF0C74772B10"
             ],
             "observed_at": "2026-12-07"
           }

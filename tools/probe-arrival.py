@@ -60,6 +60,12 @@ layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statemen
          opened on a system or the invitation, the section before it has left the window (its last words are above the window's top,
          where the page can scroll that far) and the section's first words are clear of the header. On the first build of the
          floating bar a phone kept a cut line of the row before in the 8 px above the bar at every such address.
+clear    The opening's words stand clear of the scene at every window, 320 to 2560 px wide and 256 to 1472 tall: no word's
+         box (the statement's lines, *Talk to us*, the scene's controls) over a pixel of the composition the window takes that is,
+         at any moment of the film or in either still, too dark for the word's ink at 4.5:1. A box is coarser than a glyph, so
+         this errs towards failing; tools/probe-ink.py measures the glyphs at its windows. Until 2026-12-07 the scene was as tall
+         as its stage whatever the window's shape, and in a window near square it ran under the words: *Talk to us* at 4.04:1
+         at 720×800, half of a laptop's screen, and the statement at 1.41:1 at 480×320. No window the ink probe measured was one.
 lines    On every page, a link with words of its sentence beside it is told from them by a line (an underline or a rule under it)
          that holds 3:1 on its ground (WCAG 2.2, 1.4.1: never by colour alone). Until the review of 2026-12-01 the seven published
          sources in each of HIDĀ's rooms had the ink of the words round them and no line.
@@ -86,7 +92,7 @@ arabic   Arabic, on every page that sets any, is never letter-spaced or upper-ca
 
 Serves <dist-dir> as probe-settle.py does. Writes <out-dir>/arrival.json; exits 0 on PASS, 1 on FAIL.
 """
-import base64, importlib.util, json, re, sys, tempfile, time
+import base64, importlib.util, json, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -491,6 +497,71 @@ def layout(tab, origin):
             record("layout", not bad, page=lang, window=f"{w}x{h}", defects=sorted(set(bad)))
 
 
+# the opening's words over the scene: the composition the window takes, the scene's box and how its frame is laid in it, and each
+# word's boxes, with its colour (the solid button carries its own ground)
+CLEAR = """(() => { const f = document.getElementById('film'), r = f.getBoundingClientRect(), st = document.querySelector('.stage').getBoundingClientRect();
+  const words = [...document.querySelectorAll('.landing h1, .landing nav .plain, .reel > div > *')].filter(e => e.getClientRects().length).map(e => {
+    const boxes = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n; n = w.nextNode();) { if (!n.data.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.width > 1) boxes.push([q.left, q.top, q.right, q.bottom]); }
+    return [e.tagName.toLowerCase() + ' ' + e.textContent.trim().slice(0, 16), getComputedStyle(e).color, boxes]; });
+  return {upright: matchMedia('(orientation: portrait), (max-height: 300px)').matches, box: [r.left, r.top, r.width, r.height],
+          at: getComputedStyle(f).objectPosition.split(' ').map(v => parseFloat(v) / 100), clip: [st.left, st.top, st.right, st.bottom], words}; })()"""
+
+
+def darkest(comp, cell=4):
+    """film/scene-<comp>'s darkest image, each pixel the darkest it is over the film's frames and its two stills, as luminance
+    pooled cell × cell (each cell its darkest pixel): (width, height, cell columns, cells)"""
+    f = DIST / "film" / f"scene-{comp}"
+    w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", f"{f}.mp4"], capture_output=True, text=True, check=True).stdout.split(","))
+    with tempfile.TemporaryDirectory() as d:   # negate, keep the brightest, negate: the darkest over time; -update keeps the last
+        subprocess.run(["ffmpeg", "-v", "error", "-i", f"{f}.mp4", "-i", f"{f}-open.jpg", "-i", f"{f}.jpg", "-filter_complex",
+                        f"[0]format=gbrp,negate,lagfun=decay=1,negate[a];[1]scale={w}:{h}:flags=area,format=gbrp[b];[2]scale={w}:{h}:flags=area,format=gbrp[c];"
+                        "[a][b]blend=all_mode=darken[ab];[ab][c]blend=all_mode=darken,format=rgb24", "-update", "1", f"{d}/dark.ppm"], check=True)
+        px = Path(d, "dark.ppm").read_bytes().split(b"\n", 3)[3]
+    lin = [ink.lum((v, 0, 0)) / 0.2126 for v in range(256)]
+    cols = -(-w // cell); cells = [1.0] * (cols * -(-h // cell))
+    for y in range(h):
+        row, base = (y // cell) * cols, y * w * 3
+        for x in range(w):
+            i = base + 3 * x; l = 0.2126 * lin[px[i]] + 0.7152 * lin[px[i + 1]] + 0.0722 * lin[px[i + 2]]
+            if l < cells[row + x // cell]: cells[row + x // cell] = l
+    return w, h, cols, cells, cell
+
+
+def worst(scene, lang, g):
+    """the lowest contrast of a word on the darkest ground under its boxes, and the word: the frame laid in the scene's box as
+    object-fit: cover lays it, at its object-position, clipped to the box and the stage"""
+    w, h, cols, cells, cell = scene[f"{lang}-{'phone' if g['upright'] else 'desktop'}"]
+    bx, by, bw, bh = g["box"]; s = max(bw / w, bh / h); left, top = bx + (bw - w * s) * g["at"][0], by + (bh - h * s) * g["at"][1]
+    cx0, cy0, cx1, cy1 = max(bx, g["clip"][0]), max(by, g["clip"][1]), min(bx + bw, g["clip"][2]), min(by + bh, g["clip"][3])
+    low = (99.0, "")
+    for name, color, boxes in g["words"]:
+        lt = ink.lum([float(v) for v in re.findall(r"[\d.]+", color)[:3]])
+        for x0, y0, x1, y1 in boxes:
+            x0, y0, x1, y1 = max(x0, cx0), max(y0, cy0), min(x1, cx1), min(y1, cy1)
+            if x1 <= x0 or y1 <= y0: continue
+            c0, c1 = int((x0 - left) / s / cell), min(cols - 1, int((x1 - left) / s / cell))
+            r0, r1 = int((y0 - top) / s / cell), min(len(cells) // cols - 1, int((y1 - top) / s / cell))
+            lg = min(cells[r * cols + c] for r in range(max(0, r0), r1 + 1) for c in range(max(0, c0), c1 + 1))
+            low = min(low, ((max(lg, lt) + .05) / (min(lg, lt) + .05), name))
+    return low
+
+
+def clear(tab, origin):
+    scene = {c: darkest(c) for c in ("en-desktop", "ar-desktop", "en-phone", "ar-phone")}
+    for lang, (page, _) in zip(("en", "ar"), LANGS):
+        tab.send("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])   # the still: no film to fetch
+        fresh(tab, DESK, origin + page); ps.until(tab, "document.fonts.status === 'loaded'", 10)
+        bad, n = [], 0
+        for w in range(320, 2600, 40):
+            for h in range(256, 1480, 64):
+                view(tab, (w, h, 1, False)); tab.js("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                ratio, word = worst(scene, lang, tab.js(CLEAR)); n += 1
+                if ratio < 4.5: bad.append(f"{w}x{h} {word} {ratio:.2f}")
+        tab.send("Emulation.setEmulatedMedia", features=[])
+        record("clear", not bad, page=page, windows=n, failing=len(bad), first=bad[:8])
+
+
 LINES = """(() => { const rgb = c => { const m = c.match(/[\\d.]+/g).map(Number); return [m[0], m[1], m[2], m.length > 3 ? m[3] : 1]; };
   const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   const ground = e => { for (let a = e; a; a = a.parentElement) { const c = rgb(getComputedStyle(a).backgroundColor); if (c[3] === 1) return c; } return [255, 255, 255, 1]; };
@@ -631,7 +702,7 @@ origin = f"http://127.0.0.1:{httpd.server_address[1]}"
 with tempfile.TemporaryDirectory() as profile:
     proc, _, url = ps.chrome(profile)
     tab = ps.Tab(url)
-    for step in (paint, opening, stop, route, read, plates, anchor, bar, nav, edges, contact, layout, lines, skip, texts, contents, targets, arabic, swap, printed):
+    for step in (paint, opening, stop, route, read, plates, anchor, bar, nav, edges, contact, layout, clear, lines, skip, texts, contents, targets, arabic, swap, printed):
         step(tab, origin)
     proc.terminate(); proc.wait()
 lean(origin)
