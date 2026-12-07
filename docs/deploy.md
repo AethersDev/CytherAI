@@ -4201,6 +4201,45 @@ Arabic; the worker's precache 888,377 bytes in 31 files.
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_363DAC68B321831F`), 77 of 77 served paths matching the artifact.
 
+## 5bh. One list under the opening — 2026-12-07
+
+Build `FDEFFDF950B97EC3` (`#reading_ink_FDEFFDF950B97EC3`, `#film_settle_FDEFFDF950B97EC3`). It follows the live
+`363DAC68B321831F`.
+
+The owner, 7 December: *why the website feels like pages when u scrol down rather than being one connected one*. Measured on the
+live build at 1440×900: the page 5.7 windows long; the opening and the principle each 0.88 of a window, one composition twice;
+each system's row under a hairline, 156 px from the words before it; the invitation under another, in a box, 0.80 of a window.
+Two mock-ups were shown, A (one sheet) and B (A with the principle pinned beside the systems); the owner chose A.
+
+**What changed.** The principle is the list's title, the first system's heading in the window with it. No line stands between
+the rows, which stand 88 px apart, their pictures a size down. The invitation stands on the scene's last frame, whole, on the
+page's paper, where STILL's cover frame stood in a box. What this replaces is `backup/principle-screen-v1/`. In English the page
+is 4.3 windows at 1440×900 and 5.4 at 390×844 (5.7 and 6.2 on the live build); the lean path is 624,554 bytes in English and
+586,114 in Arabic (756,247 and 717,810).
+
+**Found on the way**, each by a measurement, each with a check that failed before its fix:
+
+- The Arabic figure «1 من 384» was cut by its plate in windows 901 to 1280 px wide. It is sized to fit in both languages, and
+  `tools/probe-widths.py` now fails on words cut by a box that clips them (it had passed over everything inside one).
+- At 568×320 the invitation's address stood on the instrument's shadow, 1.5:1. The frame is never cropped on the words' side,
+  and that window is the ink probe's seventh.
+- Back from CytherCAD's room, 30 px of the list's title stood cut above the bar. The title has a row's foot, and
+  `tools/probe-arrival.py` (`layout`) holds the first row's address as it holds the others'; `edges` holds every row's top and
+  the invitation's to no line.
+- `tools/probe-return.py` subtracted the scroll margin the browser adds, unseen while that margin was 0.
+
+**Open, and live today.** In English only, the opening statement reads 3.25:1 at 800×700 (its last letters over a ball) and
+1.41:1 at 480×320: the scene is sized by the stage's height, so in a window squarer than its frame it runs under the words. No
+committed window covered either. Not fixed here: the fix moves the instrument in the opening, which is the owner's to direct.
+In the Simulator's screenshots a few landings show a dark status area in every battery, the live build's included, different
+ones from run to run; `status` passes them, the area being of one colour. Not investigated.
+
+`./verify.sh` passes. On the build: reading ink, 6,350 samples over 28 profiles, worst 4.99:1 (the invitation's heading and
+address 7.92:1 or better); the settle, PASS; arrival, 450 of 450 (largest paint 0.43 s on a desktop link and 3.7 s on slow 4G in
+English, 0.44 s and 3.8 s in Arabic); interruptions, 131 of 131; a returning visitor from `363DAC68B321831F`, 33 of 33; the iOS
+Simulator's WebKit, 40 of 40, its screenshots looked at; widths, 24 pages, no finding. The worker's precache is 888,532 bytes in
+31 files.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

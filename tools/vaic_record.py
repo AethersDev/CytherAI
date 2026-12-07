@@ -90,12 +90,13 @@ def browser(root, ink, settle, history):
         # what was sampled, as the run names it: the film's seconds, then the still, each section on the paper and the page's foot
         sampled = list(next(iter(profiles.values()))["samples"]); film_seconds = [k[1:] for k in sampled if re.fullmatch(r"t[\d.]+", k)]
         rest = ", ".join(k for k in sampled if not re.fullmatch(r"t[\d.]+", k))
+        windows = len({k.split(" · ")[2] for k in profiles})   # as the run names them: page · device setting · window · …
         observe(ledger, ink_name, {
-            "surface": "STILL's scene and, on its paper, the HTML statement, links and header and the scene's two controls, and beneath it the principle beside the scene's last frame, the five featured systems, the invitation and the footer, all on paper, on the English and Arabic homepages.",
+            "surface": "STILL's scene and, on its paper, the HTML statement, links and header and the scene's two controls, and beneath it the principle, the five featured systems, the invitation on the scene's last frame and the footer, all on paper, on the English and Arabic homepages.",
             "method": "Chrome holds playback at each requested film second and confirms the seek within 0.05 s. The probe samples the statement, the final still, each section on the paper and the page's foot. Paired transparent and magenta glyph captures identify the ground beneath the text for the WCAG contrast measurement.",
-            "samples": f"film seconds {', '.join(film_seconds)}; {rest}; each in English and Arabic, under dark and light device settings, at six viewports",
+            "samples": f"film seconds {', '.join(film_seconds)}; {rest}; each in English and Arabic, under dark and light device settings, at {windows} viewports",
             "bound": "contrast_ratio_min 4.5 at every glyph-support pixel of every measured element",
-            "domain": "the declared seconds, sections, two languages, two device settings and six viewports only; a finite sweep licenses no universal proposition",
+            "domain": f"the declared seconds, sections, two languages, two device settings and {windows} viewports only; a finite sweep licenses no universal proposition",
             "artifact_build": build, "observed_at": ink["observed_at"], "runtime": runtime(ink), "harness": f"tools/probe-ink.py (sha256 {ink['harness_version']}…)",
             "result": "PASS", "elements_measured": samples, "worst_min": worst, "history": history,
             "profiles": {k: {"elements_measured": p["elements_measured"], "below_4_5": p["below_4_5"], "worst": p["worst"]} for k, p in profiles.items()}})

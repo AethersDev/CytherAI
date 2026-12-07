@@ -21,8 +21,8 @@ route    *Explore our work*, pressed while the film plays (0.3 s and 5 s in), br
          in under the bar and, the film out of view, stops it.
 read     Read on in the film's company: the film plays while any of it is in view; under it the principle, each system and the
          invitation stand on paper (since 2026-12-03; from 2026-12-01 the principle and the invitation stood on Nightfall's night),
-         with no film behind any of them (since 2026-12-06 the principle stands beside the scene's last frame, an image on the same
-         paper, whose ink tools/probe-ink.py measures), and each system's words and route are on show and what a pointer reaches, in the page's
+         with no film behind any of them (since 2026-12-07 the invitation stands on the scene's last frame, an image on the same
+         paper, whose ink tools/probe-ink.py measures; from 2026-12-06 the principle did), and each system's words and route are on show and what a pointer reaches, in the page's
          own order.
 plates   Each system's picture is there once the visitor reaches it, and a pointer on it opens the room its row's route names.
          And what ADII's shows: on a phone the recording's Sign-off panel, its sentence and the investigator's line in view at 13 px
@@ -44,7 +44,8 @@ slow     The same under real throttling, where Chrome itself names the link and 
          film, Slow 4G does, and the statement stands on all three. Both films were fetched on the first two until 2026-11-06.
 edges    The opening's foot meets the page under it with no line, and under the footer's top the paper is unbroken: neighbouring
          pixel rows stay within EDGE levels. (From 2026-12-01 to 2026-12-03 Nightfall's foot met its night there; until 2026-12-01
-         the film ended on paper, at a line meant to be there. The lines meant to be there now are the systems' and the footer's.)
+         the film ended on paper, at a line meant to be there.) Nor does a line stand over a system's row or over the invitation,
+         whose picture has no edge to see (since 2026-12-07; a hairline stood over each): the one line meant to be there is the footer's.
 contact  A draft of nothing opens nothing and asks again, at the question it takes the visitor to and in view there; a draft says what should be happening; a long one drops the links to
          webmail that would refuse it. The hand-off to the OS is the one seam stubbed: no email app opens.
 layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statement whole on its stage and clear of the bar, the
@@ -53,6 +54,9 @@ layout   At twenty-one windows, 320×256 (400% zoom) to 2560×1440: the statemen
          2026-12-06 the statement stood clear of the film, the film clear of the bar and its note beside neither: since then the
          scene stands behind the words, its paper under them and under the floating bar, and tools/probe-ink.py measures their
          ink over every second of it), however many rows the header's words take; and,
+         opened on the principle, the first line of the first system's heading in the window with it, in a window taller than
+         480 px, where the bar stays in view (since 2026-12-07: the principle is the list's title, where it had a screen to
+         itself, the owner: the site *feels like pages*); and,
          opened on a system or the invitation, the section before it has left the window (its last words are above the window's top,
          where the page can scroll that far) and the section's first words are clear of the header. On the first build of the
          floating bar a phone kept a cut line of the row before in the 8 px above the bar at every such address.
@@ -418,8 +422,12 @@ def edges(tab, origin):
             tab.js("scrollTo(0, document.documentElement.scrollHeight)"); time.sleep(1.2)
             foot = tab.js("Math.round(document.querySelector('body>footer').getBoundingClientRect().top)")
             b = jump(tab, (foot + 14) * spec[2])                      # inside the footer's own paper, clear of its edge and above its words
+            tops = []                                                 # across each row's top and the invitation's, brought to the middle of the window
+            for i in range(tab.js("document.querySelectorAll('.system, #talk').length")):
+                top = tab.js(f"(e => (scrollBy(0, e.getBoundingClientRect().top - innerHeight / 2), Math.round(e.getBoundingClientRect().top)))(document.querySelectorAll('.system, #talk')[{i}])")
+                time.sleep(0.3); tops.append(jump(tab, top * spec[2]))
             paper = tab.js("getComputedStyle(document.querySelector('body>footer')).backgroundColor")
-            record("edges", a <= EDGE and b <= EDGE and paper == "rgb(244, 241, 234)", page=lang, device=name, across_the_opening_s_foot=a, footer_paper=b, ground=paper, bound=EDGE)
+            record("edges", a <= EDGE and b <= EDGE and max(tops) <= EDGE and paper == "rgb(244, 241, 234)", page=lang, device=name, across_the_opening_s_foot=a, footer_paper=b, across_each_row_s_top=tops, ground=paper, bound=EDGE)
 
 
 def contact(tab, origin):
@@ -461,12 +469,13 @@ def layout(tab, origin):
     for lang, _ in LANGS:
         for w, h in WINDOWS:
             fresh(tab, (w, h, 1, False), origin + lang + "#principle")   # still: Replay is shown
-            time.sleep(0.15); foot, edge, label = tab.js("[document.querySelector('.stage'), document.querySelector('.bar'), document.querySelector('#principle small')].map((e, i) => e.getBoundingClientRect()[i < 2 ? 'bottom' : 'top'])")
+            time.sleep(0.15); foot, edge, label, line = tab.js("(r => [document.querySelector('.stage').getBoundingClientRect().bottom, document.querySelector('.bar').getBoundingClientRect().bottom, document.querySelector('#principle small').getBoundingClientRect().top, (r.selectNodeContents(document.querySelector('.system h3')), r.getClientRects()[0].bottom)])(document.createRange())")
             edge = max(0, edge)   # a bar that scrolls away has gone above the window
             tab.js("scrollTo(0, 0)"); time.sleep(0.15)
             g, bad = tab.js(LAYOUT), []
             if foot > edge + 0.5: bad.append(f"{foot - edge:.0f} px of the stage under the header")
             if label < edge: bad.append("the principle's label under the header")
+            if h > 480 and line > h + 0.5: bad.append(f"the first system's heading {line - h:.0f} px below the window the principle opens in")
             if g["landing"][1] < g["stage"][1] or g["landing"][3] > g["stage"][3]: bad.append("statement cut")
             if meet(g["landing"], g["bar"]): bad.append("statement under the bar")
             if g["row"][3] > g["stage"][3] + 0.5: bad.append("the scene's controls past the stage")
@@ -474,7 +483,7 @@ def layout(tab, origin):
             if any(meet(a, b) for s in g["systems"] for i, a in enumerate(s) for b in s[i + 1:]): bad.append("a system's words on each other")
             if any(r[0] < -0.5 or r[2] > w + 0.5 for s in g["systems"] for r in s): bad.append("a system's words past the window")
             if g["width"] > w: bad.append(f"sideways scroll {g['width']}")
-            for frag in ("adii", "awc-os", "talk"):   # after the night, after a row, after the last row
+            for frag in ("cythercad", "adii", "awc-os", "talk"):   # after the list's title (where CytherCAD's room returns: until 2026-12-07 a screen of its own stood there), after a row, after the last row
                 fresh(tab, (w, h, 1, False), origin + lang + "#" + frag); time.sleep(0.15)
                 left, first, edge, more = tab.js(ARRIVED)
                 if more and left > 0.5: bad.append(f"#{frag}: {left:.0f} px of the words before it left in the window")

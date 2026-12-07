@@ -200,11 +200,13 @@ def anchor(origin, was, new, next_dir):
     v = Visitor(origin, ["/adii/"])
     publish(next_dir)
     v.open("/#adii"); time.sleep(0.5)
-    # where the page's own scroll padding puts the section, not a distance from the bar to its heading: until 2026-12-03 the heading
-    # was held under 120 px below the bar, and the row's own border, once ADII followed another row, took it 0.3 px past
-    top, put, edge = v.tab.js("""(s => [s.getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
-      - parseFloat(getComputedStyle(s).scrollMarginTop), document.querySelector('.bar').getBoundingClientRect().bottom])(document.querySelector('#adii'))""")
-    record("anchor", abs(top - put) <= 1.5 and top >= edge - 1, address="/#adii", section_top=round(top, 1), where_the_page_puts_it=put, bar_foot=round(edge))
+    # where the page's own scroll padding and the row's margin put the section, its label clear of the bar, not a distance from the
+    # bar to its heading: until 2026-12-03 the heading was held under 120 px below the bar, and the row's own border, once ADII
+    # followed another row, took it 0.3 px past. Until 2026-12-07 the row's edge too was held below the bar, and the margin, then
+    # nothing in a wide window, was taken off the padding where it is added to it
+    top, put, edge, label = v.tab.js("""(s => [s.getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      + parseFloat(getComputedStyle(s).scrollMarginTop), document.querySelector('.bar').getBoundingClientRect().bottom, s.querySelector('small').getBoundingClientRect().top])(document.querySelector('#adii'))""")
+    record("anchor", abs(top - put) <= 1.5 and label >= edge, address="/#adii", section_top=round(top, 1), where_the_page_puts_it=put, label_top=round(label, 1), bar_foot=round(edge))
     w = v.open("/adii")
     record("anchor", v.tab.js("location.pathname") == "/adii/" and whole(w, new), address="/adii", landed=v.tab.js("location.pathname"), build=w["build"])
     v.close()

@@ -518,8 +518,8 @@ class SiteContractTests(unittest.TestCase):
         is STILL's scene, composed for each language round its own words and for a wide window and an upright one: js/film.js
         names it film/scene-<lang>-<desktop|phone>, with its first frame (-open.jpg), which waits for it to play, and its last
         (.jpg), on which it rests (until 2026-11-25 the waiting frame was the film's last, so its ending showed before its opening).
-        STILL whole, with its first frame, is its room's (pages/still.html, ar/still.html), and its instrument at rest stands beside
-        the invitation. Each must be a deployed file, or a frame stands empty, and every film/ file shipped is named."""
+        STILL whole, with its first frame, is its room's (pages/still.html, ar/still.html). Each must be a deployed file, or a frame
+        stands empty, and every film/ file shipped is named."""
         self.assertIn('"film/scene-"', (ROOT / "js/film.js").read_text(encoding="utf-8"))
         named = {f"film/scene-{lang}-{layout}{end}" for lang in ("en", "ar") for layout in ("desktop", "phone") for end in (".mp4", "-open.jpg", ".jpg")}
         for page in ("index.html", "ar/index.html"):
@@ -528,7 +528,7 @@ class SiteContractTests(unittest.TestCase):
             named |= {local_target(page, a["src"]) for t, a in tags if t == "img" and "film/" in a.get("src", "")}
         for page in ("pages/still.html", "ar/still.html"):
             named |= {local_target(page, a[k]) for t, a in parse_page(page).tags if t in ("video", "source") for k in ("src", "poster") if k in a}
-        self.assertLessEqual({"film/still.mp4", "film/still-open.jpg", "film/still-rest.jpg"}, named)
+        self.assertLessEqual({"film/still.mp4", "film/still-open.jpg"}, named)
         self.assertEqual(sorted(named - set(DEPLOY_FILES)), [], "named but not shipped")
         self.assertEqual(sorted(p for p in DEPLOY_FILES if p.startswith("film/") and p not in named), [],
                          "shipped but named by nothing")
@@ -630,20 +630,23 @@ class SiteContractTests(unittest.TestCase):
         over the room that film left from. The invitation has the last word: the section ends on its ways to talk and nothing
         under it explains the picture (a line that did, on one build of 2026-12-01, took the last word from it). From 2026-12-01
         to 2026-12-03 the principle and the invitation stood on Nightfall's night, the invitation's words over its frame by a
-        darkness tied to them (backup/nightfall-v1/)."""
+        darkness tied to them (backup/nightfall-v1/). Since 2026-12-07 the invitation stands on the scene's last frame, the
+        opening's composition again on the same paper, and the principle is the title of the list under it, with no picture and
+        no screen of its own (the owner: the site *feels like pages*; backup/principle-screen-v1/)."""
         css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/film.css").read_text(encoding="utf-8"), flags=re.S)
-        for page, up in (("index.html", ""), ("ar/index.html", "../")):
+        for page in ("index.html", "ar/index.html"):
             html = (ROOT / page).read_text(encoding="utf-8")
             stage = re.search(r'<div class="stage">(.*?)\n</div>\n<div class="paper">', html, re.S).group(1)
             self.assertRegex(stage, r'^\n<video id="film" [^>]*></video>\n<section class="landing on">.*</section>\n<div class="reel">\n<p class="sr">',
                              f"{page}: the scene, under the statement and its own row")
             talk = re.search(r'<section id="talk".*?</section>', html, re.S).group(0)
-            self.assertRegex(talk, rf'^<section id="talk" aria-labelledby="talk-h"><img src="{up}film/still-rest\.jpg" [^>]*alt=""><div><h2 id="talk-h">',
-                             f"{page}: the invitation beside the instrument at rest")
-            self.assertRegex(talk, r'</nav></div></section>$', f"{page}: and it ends on its ways to talk (its way on to Both looked flat retired on 2026-12-03)")
+            self.assertRegex(talk, r'^<section id="talk" aria-labelledby="talk-h"><h2 id="talk-h">', f"{page}: the invitation, its picture the stylesheet's")
+            self.assertRegex(talk, r'</nav></section>$', f"{page}: and it ends on its ways to talk (its way on to Both looked flat retired on 2026-12-03)")
             self.assertNotIn("<small", talk, f"{page}: nothing under it explains the picture")
         self.assertNotIn("#talk small", css, "nor is a line under it styled")
-        for words in (".landing", ".reel>div", "#talk div"):
+        self.assertEqual({sel.strip() for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if "var(--rest)" in body and "--rest:" not in body},
+                         {".no-js #film", "#talk"}, "the last frame stands where the scene rests and under the invitation, nowhere else")
+        for words in (".landing", ".reel>div", "#talk"):
             self.assertNotRegex(css, re.escape(words) + r"\{[^}]*position:absolute", f"{words}: in the flow, over nothing")
         self.assertNotIn("text-shadow", css, "no ink needs a darkness to read by")
 
