@@ -4266,6 +4266,8 @@ passes here. The ink probe reads two more windows, 800×700 and 720×800: worst 
 131 of 131; a returning visitor from `FDEFFDF950B97EC3`, 33 of 33; the iOS Simulator's WebKit, 40 of 40, its screenshots looked
 at; widths, 24 pages, no finding. The worker's precache is 889,890 bytes in 31 files.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_92BDAF0C74772B10`), 76 of 76 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
