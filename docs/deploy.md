@@ -4240,6 +4240,8 @@ English, 0.44 s and 3.8 s in Arabic); interruptions, 131 of 131; a returning vis
 Simulator's WebKit, 40 of 40, its screenshots looked at; widths, 24 pages, no finding. The worker's precache is 888,532 bytes in
 31 files.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_FDEFFDF950B97EC3`), 76 of 76 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
