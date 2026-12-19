@@ -4268,6 +4268,26 @@ at; widths, 24 pages, no finding. The worker's precache is 889,890 bytes in 31 f
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_92BDAF0C74772B10`), 76 of 76 served paths matching the artifact.
 
+## 5bj. HIDĀ's rooms on its release — 2026-12-19
+
+Build `4181EFFB7267BFFF` (`#reading_ink_4181EFFB7267BFFF`, `#film_settle_4181EFFB7267BFFF`). It follows the live
+`92BDAF0C74772B10`.
+
+HIDĀ's session brought its launch materials to HIDĀ's release of 19 December 2026 (its commit `3d65571`) and handed the site
+`artifacts/release-candidate-3d65571/materials/site_update.py` in that project: sixteen find-and-replace pairs on
+`hidaa/index.html` and `ar/hidaa.html`, each anchor checked to occur once. The owner pointed this session at it. Gemma inside
+HIDĀ is 40 of 51 against 22 standalone (+81.8%, was 38 and +72.7%), its run paying no transfer twice; the speech figures and the
+six-model table stay November's and say so; the film as text says that on the release only the word drawn for the draft pays.
+Its figures and Arabic are HIDĀ's session's, not re-checked here. No other page prints them.
+
+Two changes beside the script's. Its Arabic said the nine scenarios neither way completed «في أيٍّ منهما», *in either*; it says
+«لم تكتمل في أيٍّ منهما». `tools/test-site.py` held the † note's Arabic to «نسخة لاحقة»; the note now says «نسخ لاحقة», as
+the English says *later builds*, and the law follows it.
+
+`./verify.sh` passes. On the build: reading ink, 8,176 samples over 36 profiles, worst 4.99:1; the settle, PASS; arrival,
+452 of 452 (largest paint 0.48 s on a desktop link and 4.0 s on slow 4G in English, 0.48 s and 4.2 s in Arabic); widths, 24
+pages, no finding. The changed passages were looked at in both languages at 1280 and 390 px.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner

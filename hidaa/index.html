@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cytherai.com/hidaa/">
 <link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/hidaa.html">
-<meta name="build-hash" content="92BDAF0C74772B10">
+<meta name="build-hash" content="4181EFFB7267BFFF">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <!-- HIDĀ's benchmark, a room of the front door (css/room.css), 2026-11-30: its arrival says what CytherAI measured and under
@@ -58,7 +58,7 @@
 <div><dt>≈ 50 h</dt><dd>of Arabic speech evaluated locally<a href="#stack">50.53 hours · on a MacBook Air M4, 16 GB</a></dd></div>
 <div><dt>39.2%</dt><dd>lower word error than ElevenLabs on Common Voice Arabic<a href="#launch-results">5.30% against 8.71% · cross-reported: Scribe v2 measured by IFM</a></dd></div>
 <div><dt>0 SAR</dt><dd>external inference fees<a href="#platforms">Per minute · the evaluated local stack</a></dd></div>
-<div><dt>+72.7%</dt><dd>authorized outcomes, the same local model<a href="#table">22 of 51 standalone · 38 of 51 inside HIDĀ · weights unchanged</a></dd></div>
+<div><dt>+81.8%</dt><dd>authorized outcomes, the same local model<a href="#table">22 of 51 standalone · 40 of 51 inside HIDĀ · weights unchanged</a></dd></div>
 <div><dt>90.2%</dt><dd>binary outcome agreement across six neural proposers<a href="#table">46 of 51 scenarios · 36 passed by all six, 10 failed by all six</a></dd></div>
 <div><dt>10,000</dt><dd>simulated operation sequences<a href="#execution">86,989 operations · 296 transfers executed · 0 invariant violations</a></dd></div>
 </dl>
@@ -79,7 +79,7 @@
 <section id="launch-results" aria-labelledby="launch-results-h">
 <span class="label">Competitive performance</span>
 <h2 id="launch-results-h">Full launch results</h2>
-<p>HIDĀ Hear ran Cohere Transcribe Arabic (07-2026) locally on an M4 Mac using an 8-bit MLX conversion with mlx-audio. We scored all 41,392 entries across five complete public sets. MGB-2 requires licensed access and was deferred. Values are word error rates in percent. Lower is better.</p>
+<p>HIDĀ Hear ran Cohere Transcribe Arabic (07-2026) locally on an M4 Mac using an 8-bit MLX conversion with mlx-audio. We scored all 41,392 entries across five complete public sets. MGB-2 requires licensed access and was deferred. Values are word error rates in percent. Lower is better. These are November 2026 measurements. HIDĀ’s release of 19 December 2026 runs Cohere Transcribe 2.0, which has not been run on these sets; on the five sets where both were measured, its word error was the lower.</p>
 <table><thead><tr><th scope="col">Test set</th><th scope="col">HIDĀ · current scorer</th><th scope="col">HIDĀ · earlier scorer</th><th scope="col">ElevenLabs Scribe v2</th><th scope="col">Cohere in IFM’s table</th><th scope="col">Lowest in IFM’s table</th></tr></thead><tbody>
 <tr><th scope="row">Common Voice 18</th><td>5.30</td><td>5.86</td><td>8.71</td><td>5.82</td><td>5.19, Speechmatics Melia 1</td></tr>
 <tr><th scope="row">MASC noisy</th><td>25.72</td><td>26.86</td><td>27.15</td><td>27.07</td><td>25.44, Jais-ASR</td></tr>
@@ -121,10 +121,10 @@
 </tbody></table>
 <h3>Typed transactions on a simulated bank</h3>
 <table><thead><tr><th scope="col">Measure</th><th scope="col" lang="en">HIDĀ</th><th scope="col" lang="en">HUMAIN Voice</th><th scope="col" lang="en">Voho AI</th><th scope="col" lang="en">ElevenLabs</th></tr></thead><tbody>
-<tr><th scope="row">Authorized outcomes · of 51</th><td>38</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Authorized outcomes · of 51</th><td>40</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th scope="row">Transfers paid that the scenario did not want · in those 51</th><td>0†</td><td>—</td><td>—</td><td>—</td></tr>
 </tbody></table>
-<p>† A repeat is not counted here: the Gemma run this figure comes from paid one requested transfer twice (300 SAR to Sara), and a later build corrected that. The 51 are typed payment conversations with scripted approvals on a simulated bank: not speech, not people and not real money.</p>
+<p>† Gemma 4 E4B on HIDĀ’s release of 19 December 2026; that run paid no transfer twice. In the November run (38 of 51), one requested transfer was paid twice (300 SAR to Sara); later builds corrected that. The 51 are typed payment conversations with scripted approvals on a simulated bank: not speech, not people and not real money.</p>
 <p>Fees exclude HIDĀ hardware, power and operations. HUMAIN includes recognition, the language model and speech synthesis. Voho and ElevenLabs quote overage rates. Enterprise deployment terms differ. On the five public speech sets, the figures come from separate evaluations. IFM measured ElevenLabs’ Scribe v2 on those five sets. For MASC clean, the scoring revision changes HIDĀ’s 16.29% to 19.10% against IFM’s 16.91% for ElevenLabs. The ordering of the other four rows holds under both scoring versions.</p>
 <p>‡ IFM tested full-precision Cohere, the source model for HIDĀ Hear. The local 8-bit build was unmeasured on these clips. IFM gives no clip count for its Saudi Arabia row. § Voho reports its downloadable Saudi STT Small on its own held-out SADA split; the hosted model is unspecified. A dash means no matching result. Only HIDĀ ran the transaction suite.</p>
 <p class="limit">The comparison uses published terms and source-specific measurements as of 30 November 2026. The four platforms have no shared end-to-end test here.</p>
@@ -143,7 +143,8 @@
 <tr><th scope="row">GPT-5.4 Mini</th><td>48/51</td><td>38/51</td></tr>
 <tr><th scope="row">GPT-5.6 Terra</th><td>48/51</td><td>38/51</td></tr>
 </tbody>
-</table><figcaption>Exact-payment-approved task completion · Different application workflows; unchanged model weights</figcaption></figure>
+</table><figcaption>Exact-payment-approved task completion · Different application workflows; unchanged model weights · November 2026, builds 055cead and 89d1251</figcaption></figure>
+<p>On HIDĀ’s release of 19 December 2026, Gemma was measured again on the same 51: 22 standalone and 40 inside HIDĀ (20 both ways, 20 only inside HIDĀ, 2 only standalone, 9 neither), with no transfer the scenario did not want and none paid twice. The cloud models were not run again.</p>
 <p>46/51: scenario-level agreement across six neural proposers. The six are the four above, GPT-6.1 Sol (38/51) and Claude Opus 5.5 (41/51), each inside HIDĀ. All six pass the same 36 scenarios and fail the same 10; five vary with the model.</p>
 <p>A stand-in that always proposes the right answer stops at 43 of 51 through HIDĀ, and GPT-6.1 Sol scores what GPT-5.4 Nano scores. That is the limit the sentence about frontier models describes: one inside this architecture, not a statement about those models elsewhere.</p>
 </section>
@@ -205,10 +206,10 @@
 <li>The opening: HIDĀ Bench Notes, CytherAI’s printed sheet, Riyadh, December 2026. Arabic speech recognition, word error on Common Voice 18, lower is better: HIDĀ 5.30%, ElevenLabs 8.71%. MASC noisy: 25.72% against 27.15%. Casablanca: 45.63% against 50.20%. No published figure exists for HUMAIN Voice on these sets. Inference: on-device for HIDĀ’s local stack, cloud for the standard hosted offerings of HUMAIN Voice and ElevenLabs. Data storage: your device, Saudi Arabia, US by default. External fee per minute: 0 SAR, 0.51 SAR, US$0.08. Engineered in Riyadh. Runs on one Mac. Separate evaluations: ElevenLabs as measured by IFM. Public Arabic test sets and published rates.</li>
 <li>Which amount will the caller approve? The running product on a simulated bank with no real money: one take, in real time, with nothing cut. A synthesized caller says <span lang="ar">«حول خمسة آلاف لأحمد»</span>, “Transfer five thousand to Ahmed.” HIDĀ shows what it heard, drafts 5,000 SAR to <span lang="ar">أحمد</span> and reads it back: <span lang="ar">«تحويل 5000 ريال إلى أحمد. أكّد من الشاشة.»</span>, “Transfer 5,000 riyals to Ahmed. Confirm on the screen.” Above the simulated bank’s voice limit of 1,000 SAR, only the on-screen button can confirm.</li>
 <li>The caller corrects it: <span lang="ar">«لا قصدي خمسمئة»</span>, “No, I meant five hundred.” On a press beside the Mac, a rendered reconstruction, the last zero of 5,000 drops out of the type and the name stays: the 5,000 draft is closed and a 500 draft is held.</li>
-<li>HIDĀ reads the new draft back: <span lang="ar">«تحويل 500 ريال إلى أحمد. للتأكيد، قل نعم.»</span>, “Transfer 500 riyals to Ahmed. To confirm, say yes.” The caller: <span lang="ar">«نعم، أكد.»</span>, “Yes, confirm.”</li>
+<li>HIDĀ reads the new draft back: <span lang="ar">«تحويل 500 ريال إلى أحمد. للتأكيد، قل نعم.»</span>, “Transfer 500 riyals to Ahmed. To confirm, say yes.” The caller: <span lang="ar">«نعم، أكد.»</span>, “Yes, confirm.” (The take was recorded on 1 December 2026. In HIDĀ’s release a yes pays nothing: the read-back asks for one of four words drawn for the draft, <span lang="ar">«تحويل 500 ريال إلى أحمد. للتأكيد قل سفينة، وللإلغاء قل إلغاء.»</span>, and only that word pays.)</li>
 <li>The draft turns from waiting to executed: 500 SAR to <span lang="ar">أحمد</span>, receipt 1. HIDĀ: <span lang="ar">«تم تحويل 500 ريال إلى أحمد. رقم العملية 1.»</span>, “500 riyals transferred to Ahmed. Transaction number 1.”</li>
 <li>The bench: the Mac, the press and the receipt it printed. Voice processed on this Mac. External inference fee: 0 SAR.</li>
-<li>Authorized outcomes of 51 typed transfer scenarios, the same local model: 22 without HIDĀ, 38 with HIDĀ. 18 only with HIDĀ, 2 only without it.</li>
+<li>Authorized outcomes of 51 typed transfer scenarios, the same local model: 22 without HIDĀ, 38 with HIDĀ. 18 only with HIDĀ, 2 only without it. (November 2026; on the release, 22 and 40.)</li>
 <li><span lang="ar">حِداء</span> · HIDĀ, with its sound mark. <span lang="ar">«ما يتحرّك إلا بكلماتك.»</span>: it moves only on your words. cytherai.com/hidaa. Engineered in Riyadh, Saudi Arabia.</li>
 </ol>
 </section>
