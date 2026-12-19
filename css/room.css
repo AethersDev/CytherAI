@@ -1,0 +1,128 @@
+/* The rooms: the pages a visitor reaches from the front door (an evidence page, the contact page). Quieter than the
+   front door and of the same company: its type, its logo, its header and its footer. On paper, in ink, in either
+   device theme (the owner, 2026-11-23: Nightfall is the main piece and the identity's paper and ink are merged round it, so the
+   site reads as an established company's and not as an all-dark page; until then the rooms were dark, the passage's world). The
+   quiet layout and the stillness give the change of pace. No motion; the artifact is the loudest thing in the room. */
+@font-face{font-family:Public;src:url(../adii/fonts/public-sans-variable.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:News;src:url(../adii/fonts/newsreader-variable.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Plex;src:url(../adii/fonts/ibm-plex-mono-400.woff2) format("woff2")}
+/* the same three faces' Latin Extended subsets, fetched only by a page that sets a letter of theirs (the Ā of HIDĀ, 2026-11-30) */
+@font-face{font-family:Public;src:url(../adii/fonts/public-sans-variable-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:News;src:url(../adii/fonts/newsreader-variable-ext.woff2) format("woff2");font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;src:url(../adii/fonts/ibm-plex-mono-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-300.woff2) format("woff2");font-weight:300}
+@font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-400.woff2) format("woff2");font-weight:400}
+/* the identity kit's Paper and Ink (cyther-studies/cyther-rod/cytherai/identity: #f4f1ea, #16161a), its graphite and slate as the softer inks;
+   the accent is ink (the kit keeps amber for what is being checked, red for what was found false); a lifted ground under a field or an
+   artifact, and a field's edge */
+:root{color-scheme:light;--ground:#f4f1ea;--ink:#16161a;--dim:#6b675f;--soft:#4a4741;--warm:#16161a;--rule:#16161a24;--hover:#4a4741;--lift:#ebe7dd;--edge:#807a70;--wrong:#b33a26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Public,sans-serif;-webkit-font-smoothing:antialiased}
+/* the first Tab on every page: past the header to what the page is for (the review of 2026-12-02 counted five stops before it), off the
+   window until it has the focus, then over everything, in the header's colours; the main it gives the focus to is no control, and draws no ring */
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:6;padding:10px 18px;border:1px solid #f8ead663;border-radius:22px;background:#242424;color:#faf5eb;font-size:15px;transform:translateY(calc(-100% - 16px))}.skip:focus{transform:none}main:focus{outline:none}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--warm);outline-offset:6px}
+/* the front door's header and lockup, the same links on every page (2026-11-07), kept in view: the films' bar of smoked glass, declaration
+   for declaration (css/film.css, 2026-12-01; a band of this paper until then), a dark capsule over the paper. Where its links do not fit
+   beside the brand they take a second row, and in a window too short to spare it, it scrolls away */
+header{position:sticky;top:16px;z-index:5;width:min(880px,calc(100% - 48px));min-height:58px;margin:16px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:8px 14px;padding-inline-start:22px;border:1px solid #f8ead663;border-radius:30px;background:linear-gradient(168deg,#f9eccd21,transparent 39%,#3329202b 72%,#eed9be19),#242424d9;box-shadow:inset 0 1px 0 #fff6df4f,inset 0 -1px 1px #fff4da26;-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
+header::before{content:"";position:absolute;inset:auto 0 100%;height:17px}   /* as the films' bar: it reaches the window's top edge unseen, so an iPhone draws nothing of the page under its status bar */
+html{scroll-padding-top:84px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){header{position:static}}
+@media(max-width:407px){.side:lang(en){flex-basis:100%}}@media(max-width:396px){.side:lang(ar){flex-basis:100%}:lang(ar) .top{line-height:19px}}   /* where the identity's type takes a second row, the links take it from the first paint: a first visit lays the page out in the
+   fallback face, narrower, which kept one row 10 px further and gave way when the face arrived, the whole page 35 px down; and the
+   Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28). In the glass bar the type needs the second row up
+   to 407 px in English and 396 in Arabic, the fallback up to 398 and 386 (2026-12-01; 451 and 439 in the band of paper) */
+.side{display:flex;align-items:center;gap:16px}
+.wordmark{display:inline-flex;align-items:center}.logo{display:block;height:28px;width:auto}
+.top{font-size:14px;color:#faf5eb;border-bottom:1px solid transparent;padding-block:3px 4px}.top:hover{color:#fff;border-color:#f5e0bb}
+.side .talk{border:1px solid #fff0d766;border-radius:20px;background:#fff1d914;padding:6px 14px}.top[aria-current]{border-color:#f5e0bb}
+header :focus-visible{outline-color:#faf5eb;outline-offset:3px}
+@media(prefers-reduced-transparency:reduce){header{background:#292725;-webkit-backdrop-filter:none;backdrop-filter:none}}@media(forced-colors:active){header{forced-color-adjust:none}}
+@media(max-width:620px){header{top:8px;margin-top:8px;width:calc(100% - 16px);gap:4px 12px;padding:8px 12px;border-color:#f8ead638;border-radius:20px;box-shadow:inset 0 1px 0 #fff6df26}.side{gap:10px}.logo{height:25px}.top{font-size:13px;padding-block:4px 5px}.side .talk{padding-inline:8px}}
+main{max-width:calc(1296px + 10vw);padding:48px 5vw 0}   /* from the edge the header, the footer and the front door start at */
+.label{display:block;font-family:Plex,monospace;font-size:12px;line-height:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}:lang(ar) .label{line-height:18px}   /* the height each face gives it: left to the face, it grew 3 px when the Arabic one arrived, and the page under it moved (2026-11-28) */
+h1{font-family:News,serif;font-weight:300;font-size:clamp(32px,3.2vw,46px);line-height:1.06;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance}h1 [data-m]{white-space:nowrap}
+.by{font-size:15px;margin-top:14px}.by a,.by [lang=en]{white-space:nowrap}   /* whose work the evidence is, under its headline; a name or its link kept whole */
+h2{font-family:News,serif;font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
+p{font-size:17px;line-height:1.55;color:var(--soft);margin:18px 0 0;max-width:48ch}
+.limit{font-size:14px;color:var(--dim);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+/* the arrival: what the evidence is, what it shows and its limit, beside the evidence itself; on a phone the evidence
+   comes straight after its headline and its limit, and what it shows follows it */
+.arrival{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head fig" "body fig" "limit fig";column-gap:56px;align-items:start}
+.arrival .head{grid-area:head}.arrival .body{grid-area:body}.arrival .limit{grid-area:limit}.arrival figure{grid-area:fig;margin-top:30px}
+figure{margin:0}video{display:block;width:100%;aspect-ratio:16/9;background:var(--lift);border:1px solid var(--rule)}
+.tall video{aspect-ratio:4/5;width:min(100%,62vh)}   /* a portrait film (HIDĀ's, 4:5): whole in the window, never taller than it */
+figcaption{margin-top:12px;font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+/* under a player's caption, its text a press away, in the page's own type (the review of 2026-12-02) */
+figcaption .plain{display:table;margin-top:16px;font-family:Public,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}:lang(ar) figcaption .plain{font-family:Arabic,Public,sans-serif}
+section{margin-top:96px;padding-top:40px;border-top:1px solid var(--rule)}
+/* the artifact as text, verbatim: quiet, opened on request */
+details{margin-top:24px;max-width:46rem}summary{cursor:pointer;display:inline-block;font-size:15px;border-bottom:1px solid var(--edge);padding-block:3px 4px}summary::after{content:" ↓";content:" ↓"/""}details[open]>summary::after{content:" ↑";content:" ↑"/""}summary:hover{color:var(--warm);border-color:var(--warm)}
+details h3{font-family:Public,sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin:32px 0 8px}
+details li,details p{font-size:15px;line-height:1.6;color:var(--soft);max-width:none;overflow-wrap:anywhere}details ol,details ul{padding-inline-start:22px}
+pre,code,table{font-family:Plex,monospace;font-size:12.5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);background:var(--lift);border:1px solid var(--rule);padding:12px 14px}
+table{display:block;overflow-x:auto;border-collapse:collapse;color:var(--soft);margin:8px 0}th,td{text-align:start;padding-block:5px;padding-inline:0 16px;border-bottom:1px solid var(--rule)}th{color:var(--dim);font-weight:400}
+/* an evidence room's record beside its arrival (CytherCAD's figures), on the lifted ground; words set as a table (an
+   engine's verdicts, a record's facts); a section's own numbered list */
+.record{background:var(--lift);border:1px solid var(--rule);padding:16px 20px 14px}.record table{display:table;width:100%;margin:0}.record td{color:var(--ink);text-align:end;white-space:nowrap;padding-inline-end:0}.record thead th+th{text-align:end;padding-inline-end:0}   /* a record with two columns of figures (HIDĀ's): each heading over its own */
+.words{max-width:46rem;margin-top:24px}.words th{color:var(--ink);vertical-align:top;white-space:nowrap}.words td{font:15px/1.55 Public,sans-serif}
+section>:is(ol,ul){max-width:46rem;padding-inline-start:22px;margin:16px 0 0;color:var(--soft)}section>:is(ol,ul)>li{font-size:15px;line-height:1.6;margin-top:8px}
+/* a room that is all words takes a picture too (2026-12-01): on About, the identity's own object, beside the words on a wide window and under the headline on a narrow one */
+.plate{float:inline-end;width:min(54%,700px);margin-block:12px 56px;margin-inline:72px 0}.plate img{display:block;width:100%;height:auto}#team{clear:both}
+@media(max-width:900px){.plate{float:none;width:auto;margin:24px 0 32px}}
+.team{list-style:none;margin:0;padding:0;max-width:46rem}.team li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.team strong{display:block;font-weight:600}.team span{display:block;font-size:15px;color:var(--dim);margin-top:2px}
+/* the ways on: the front door's two, a solid one and a plain one */
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:40px}
+.solid{display:inline-flex;align-items:center;background:var(--ink);color:var(--ground);font-size:15px;padding:16px 22px;min-height:52px}.solid:hover{background:var(--hover)}
+.plain{font-size:15px;border-bottom:1px solid var(--edge);padding-bottom:6px}.plain:hover{color:var(--warm);border-color:var(--warm)}
+/* a legal page's text as written, at a reading measure, with quiet headings; the brief's sections; the missing page */
+.legal{max-width:46rem}
+.legal h2{font:600 17px/1.4 Public,sans-serif;letter-spacing:0;color:var(--ink);margin:40px 0 0}
+.legal p,.legal li{font-size:16px;line-height:1.7;color:var(--soft);max-width:none}.legal p{margin-top:12px}
+.legal .dates{font-family:Plex,monospace;font-size:12px;color:var(--dim);margin-top:14px}.legal ul{margin:12px 0 0;padding-inline-start:22px}.legal li{margin-top:6px}.legal strong{color:var(--ink);font-weight:600}
+.legal a{border-bottom:1px solid var(--edge)}.legal a:hover{color:var(--warm);border-color:var(--warm)}
+.box{background:var(--lift);border:1px solid var(--rule);padding:6px 20px 18px;margin-top:20px}
+/* the brief's contents, under its introduction: whose each piece of work is, at a glance (the review of 2026-12-02) */
+.toc{max-width:46rem;margin-top:32px}.toc ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.toc li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px;padding-block:8px;border-bottom:1px solid var(--rule);font-size:15px}.toc .label{flex:0 0 15rem}@media(max-width:620px){.toc .label{flex-basis:100%}}:lang(ar) .brief p>[lang=en]{white-space:nowrap}   /* the Arabic overview's Latin names, each kept whole: «AWC-OS» broke at its hyphen on a phone */.toc a{display:inline-block;padding-block:3px;border-bottom:1px solid var(--edge)}.toc a:hover{color:var(--warm);border-color:var(--warm)}
+.brief .record,section>.record{max-width:46rem;margin-top:24px}.brief section>p{max-width:46rem}section>.label{margin-bottom:14px}cite{font-style:normal;color:var(--ink)}
+.missing section{margin-top:64px}
+/* the contact page: three short answers, handed to the visitor's own mail app */
+.ask{max-width:640px}.ask p{max-width:none}
+.field{display:block;margin-top:32px}.field b{display:block;font-weight:600;font-size:16px}.field i{display:block;font-style:normal;font-size:14px;color:var(--dim);margin-top:4px}
+textarea{display:block;width:100%;min-height:96px;margin-top:12px;padding:12px 14px;background:var(--lift);color:var(--ink);border:1px solid var(--edge);font:16px/1.5 Public,sans-serif;resize:vertical}
+textarea:focus-visible{outline-offset:2px}
+.error{font-size:15px;font-weight:600;color:var(--wrong);margin-top:10px;max-width:none}:is(.error,#status):empty{margin:0}textarea[aria-invalid]{border:2px solid var(--wrong);padding:11px 13px}
+#status{color:var(--ink);font-size:15px}.ways,.ways .webmail:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 28px}.ways{margin-top:14px}.ways .plain{padding-block:8px 6px}
+.note{font-size:14px;color:var(--dim);margin-top:16px}.note a{color:var(--soft);border-bottom:1px solid var(--edge)}.note a:hover{color:var(--warm);border-color:var(--warm)}
+.also{list-style:none;padding:0;margin:20px 0 0;font-size:15px;color:var(--soft)}.also li{margin-top:10px}.also a{border-bottom:1px solid var(--edge)}.also a:hover{color:var(--warm);border-color:var(--warm)}
+body>footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:120px;padding:0 5vw 40px;font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}body>footer a{display:inline-block;padding:6px 3px}body>footer a:hover{color:var(--ink)}
+@media(max-width:860px){.arrival{grid-template-columns:1fr;grid-template-areas:"head" "limit" "fig" "body"}.arrival figure{margin-top:28px}}
+@media(max-width:760px){main{padding:24px 20px 0}h1{font-size:32px}p{font-size:16px}section{margin-top:64px}body>footer{margin-top:80px;padding:0 20px 32px}}
+/* Arabic: its type, never letter-spaced, taller lines; a Latin name keeps its own order */
+:lang(ar) body,section:lang(ar){font-family:Arabic,Public,sans-serif}   /* and a block of Arabic on a page in another language: the 404's */
+:lang(ar) :is(.label,figcaption,body>footer){font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}
+:lang(ar) :is(h1,h2){font-family:Arabic,sans-serif;font-weight:300;letter-spacing:0;line-height:1.45;text-wrap:balance}
+:lang(ar) p{line-height:1.85}:lang(ar) .words td{font-family:Arabic,Public,sans-serif;line-height:1.85}:lang(ar) textarea{font-family:Arabic,Public,sans-serif}
+:lang(ar) .legal h2{font-size:18px;font-weight:400}:lang(ar) .legal .dates{font-family:Plex,Arabic,monospace}:lang(ar) .legal li{line-height:1.85}:lang(ar) .legal strong{font-weight:400}
+:lang(ar) [lang=en]{unicode-bidi:isolate}
+
+/* Append to css/room.css. Measured figures (2026-12-06): each figure over the line that says what it is; under that, in
+   the record's own type, its absolute figures, which in the first band is also the way to its evidence further down
+   the page. Paper and ink only, no motion: the figures are the loudest thing in their section. `five` is the
+   execution-control band. */
+.measured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 40px;margin:40px 0 0}
+.measured.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 32px}
+.measured div{border-top:1px solid var(--ink);padding-top:14px}
+.measured dt{font-family:News,Arabic,serif;font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.measured.five dt{font-size:clamp(36px,3.9vw,56px)}
+.measured dd{margin:14px 0 0;font-size:17px;line-height:1.4;color:var(--ink)}
+.measured :is(a,small){display:block;margin-top:10px;font-family:Plex,monospace;font-size:12px;line-height:1.55;letter-spacing:.04em;color:var(--dim)}.measured a{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}.measured a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+:is(#measured,#execution,#research)>p{max-width:62ch}
+@media(max-width:1100px){.measured,.measured.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.measured,.measured.five{gap:32px 20px}.measured dd{font-size:15px}}
+:lang(ar) .measured dt{letter-spacing:0}:lang(ar) .measured dd{line-height:1.7}:lang(ar) .measured :is(a,small){font-family:Plex,Arabic,monospace;letter-spacing:0;line-height:1.8}
+/* on paper (a browser's print, its Save as PDF): the words and the pictures; no header or Skip to content, which printed over the words
+   until 2026-12-06, and no film, an empty frame there (its caption and its text stay); a button is its outline (tools/probe-arrival.py, print) */
+@media print{header,.skip,video{display:none}.solid{background:none;color:var(--ink);border:1px solid var(--ink)}}
