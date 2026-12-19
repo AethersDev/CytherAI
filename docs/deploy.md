@@ -4288,6 +4288,8 @@ the English says *later builds*, and the law follows it.
 452 of 452 (largest paint 0.48 s on a desktop link and 4.0 s on slow 4G in English, 0.48 s and 4.2 s in Arabic); widths, 24
 pages, no finding. The changed passages were looked at in both languages at 1280 and 390 px.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_4181EFFB7267BFFF`), 76 of 76 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
