@@ -1104,13 +1104,14 @@ class SiteContractTests(unittest.TestCase):
 
     def test_hidaa_s_zero_stands_beside_what_it_leaves_out(self) -> None:
         """HIDĀ's 0 counts transfers paid that the scenario did not want (`wrong` in its scorer); a wanted transfer paid twice is
-        not one, and the run the figure comes from paid one twice. Until the review of 2026-12-01 the row said *Wrong payments*
-        (in Arabic, payments not asked for) and the repeat was said at the end of a paragraph a third of a phone's screen below
-        it. The row names the measure, and the paragraph under its table is the figure's own: the repeat, its correction, and
-        what the 51 are."""
+        not one, and the November run paid one twice. Until the review of 2026-12-01 the row said *Wrong payments* (in Arabic,
+        payments not asked for) and the repeat was said at the end of a paragraph a third of a phone's screen below it. The row
+        names the measure, and the paragraph under its table is the figure's own: the repeat, its correction, and what the 51
+        are. Since 2026-12-19 the figure is HIDĀ's release's, whose run paid none twice; the note keeps November's repeat and
+        says later builds corrected it."""
         for room, row, said in (
                 ("hidaa/index.html", "Transfers paid that the scenario did not want · in those 51", ("twice", "300 SAR", "later build", "typed", "simulated bank", "not real money")),
-                ("ar/hidaa.html", "تحويلات نُفّذت ولم يُرِدها السيناريو، في الحالات الـ51", ("مرّتين", "300 ريال", "نسخة لاحقة", "مكتوبة", "بنكٍ مُحاكى", "أموالًا حقيقية"))):
+                ("ar/hidaa.html", "تحويلات نُفّذت ولم يُرِدها السيناريو، في الحالات الـ51", ("مرّتين", "300 ريال", "نسخ لاحقة", "مكتوبة", "بنكٍ مُحاكى", "أموالًا حقيقية"))):
             html = (ROOT / room).read_text(encoding="utf-8")
             note = re.search(r'<tr><th scope="row">([^<]+)</th><td>0†</td>(?:<td>—</td>){3}</tr>\n</tbody></table>\n<p>† ([^<]+)</p>', html)
             self.assertIsNotNone(note, f"{room}: the paragraph after the table is the figure's own")
