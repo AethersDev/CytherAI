@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every colour counts</title>
+<meta name="claude:search" content="An immersive 3D piece about all 16,777,216 colours of 24-bit colour, #000000 to #FFFFFF, each drawn as one grain of pigment on a grey studio ground. The viewer watches them open into thousands of flowers, sets every colour counting its own digits until three are left, then flies among the flowers, finds any colour, hears it as an eight-note tune and follows it to its end. Generative art, data sculpture, WebGL, mathematics.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="All 16,777,216 colours as grains of pigment. Drag or use the arrow keys to look around, scroll or press + and - to move closer, press a grain to meet its colour."></canvas>
+<svg id="over" aria-hidden="true"></svg>
+<header>
+  <h1>Every colour counts</h1>
+  <div><button id="sound" class="quiet">Unmute</button><button id="how" class="quiet" aria-expanded="false" aria-controls="notes">How it works</button></div>
+</header>
+<main>
+  <section id="story">
+    <p id="big"></p>
+    <p id="say" aria-live="polite">This is one colour.</p>
+    <div id="sum" hidden></div>
+    <div id="acts"></div>
+  </section>
+  <section id="card" aria-label="A colour" tabindex="-1" hidden>
+    <button id="close" class="quiet">Close</button>
+    <div class="who"><svg id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg><div><p id="hex"></p><p id="digits"></p></div></div>
+    <p id="fate" aria-live="polite"></p>
+    <ol id="path"></ol>
+    <div class="row"><button id="follow">Follow it down</button><button id="play" class="plain">Hear it</button></div>
+  </section>
+  <form id="find" novalidate hidden>
+    <label for="hexin">Find a colour</label>
+    <input id="hexin" autocomplete="off" spellcheck="false" maxlength="12" placeholder="#0A84FF" size="8"><input id="pick" type="color" value="#0a84ff" aria-label="Choose a colour"><button id="go" type="button">Go</button><button id="any" type="button" class="plain">Random</button>
+  </form>
+</main>
+<p id="drawn"></p>
+<aside id="notes" hidden>
+  <button id="shut" class="quiet">Close</button>
+  <h2>Nothing here is made up</h2>
+  <p>A colour’s code has eight layers of red, green and blue, each counting for half as much as the one before. A layer has eight settings: 0 is dark, 4 is red, 2 is green, 1 is blue, and sums of these are their mixtures, up to 7, white. So a colour is eight digits from 0 to 7, and there are 8 × 8 × 8 × 8 × 8 × 8 × 8 × 8 = 16,777,216 of them, from #000000 to #FFFFFF. (Newer screens show some colours beyond these. They have no such code.)</p>
+  <p>The rule asks each colour how many 0s it has, how many 1s, and so on up to 7s. The eight answers are eight digits, so they are a colour too, which can be asked again.</p>
+  <p>Every grain is drawn at the place its number gives it. A flower holds all the colours that share an answer, and its stem ends on the grain of that answer, in the next flower in. It has a petal for each different digit in its colours. The largest holds the 40,320 colours whose eight digits are all different. It stands highest, and it has the furthest to go: eight counts.</p>
+  <p>Every colour was followed to its end. 2,116,800 stop on #804028, the only colour that describes itself: 4 2 1 0 1 0 0 0 has four 0s, two 1s, one 2, no 3s and one 4. The other 14,660,416 end up changing between #804044 and #8000D8 for ever.</p>
+  <p>Eight colours, black and white among them, answer with an 8, which no layer can show. For that one count there is no colour, and the next answer is one again. The 40,320 at the top meet the same thing on their second count.</p>
+  <p>To look around, drag, or scroll or pinch to go in; on a keyboard, use the arrows, + and −. Press any grain to meet its colour. The tunes are the digits, 0 to 7, on the eight notes of an octave.</p>
+  <p>Moving pictures show as many grains as your device can keep up with. Hold still, and all of them are drawn. The number is in the corner.</p>
+  <p>#804028 drawn as a ring, each digit a thickness, is the mark of CytherAI.</p>
+</aside>
+<p id="sorry" hidden>This piece needs WebGL 2, which this browser has turned off or does not have. A recent Chrome, Safari, Firefox or Edge can show it.</p>
+<script src="layout.js"></script>
+<script src="gl.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
