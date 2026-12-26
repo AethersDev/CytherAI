@@ -62,6 +62,7 @@ otherwise. Publishing uses your own git credentials for `origin`.
 | `tools/` | The tests (`test-*`), the browser probes (`probe-*`), the evidence recorder (`vaic_*`), the asset generators (`render-*`) |
 | `vaic/` | The verification corpus: obligations, receipts, release dispositions |
 | `docs/` | The architecture, the release contract and its record, operations, audits, asset provenance |
+| `every-colour-counts/` | A stand-alone 3D piece grown from the mark. Not part of the site and not published with it; its own `README.md` says how to run it |
 | `backup/` | Everything retired, whole; indexed in `backup/README.md`. Not the place to look for how the site works today |
 
 ## Changing something
