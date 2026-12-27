@@ -4338,6 +4338,8 @@ none at rest, no graphics error, no sound before the button.
 Not observed: a real phone, desktop Safari, Firefox, a screen reader. `tools/probe-return.py` was not run: the worker's logic
 did not change, and the piece's pages are the network's, with no copy for when it fails, as ADII's are.
 
+The live origin: CY-ORIGIN-001 PASS (`#origin_closure_2171BC9FE6373031`), 84 of 84 served paths matching the artifact.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
