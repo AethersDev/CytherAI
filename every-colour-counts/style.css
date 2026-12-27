@@ -1,0 +1,78 @@
+/* Every colour counts: an immersive piece grown from the mark, and a page of the site. It draws with the rooms' sheet (css/room.css: the
+   identity's paper and ink, its type, the one header) and adds its stage here: the picture fills the window under the header and the words
+   stand over it. Nothing scrolls: the way round the site that ends every page is at the end of How it works. Until it joined the site
+   (2026-12-26) it stood on a neutral grey in Host Grotesk; on the paper white still shows by its shading and its shadow. */
+:root{--g:max(20px,2.4vw);--bar:74px;--find:470px}   /* --bar: the header's foot, measured by the page (main.js) */
+*{min-width:0}
+html,body{height:100%}
+body{overflow:hidden;font-size:17px;line-height:1.45}
+main{max-width:none;padding:0}
+@media(max-height:480px){header.bar{position:relative;top:0}}   /* in a short window the rooms' header scrolls away with its page (css/room.css); here nothing scrolls, and it must stay over the picture */
+p,h1,h2,ol{margin:0;padding:0}p{max-width:none;color:inherit;font-size:inherit;line-height:inherit}section{margin:0;padding:0;border:0}
+canvas{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}canvas:active{cursor:grabbing}
+body:has(canvas:focus-visible)::after{content:"";position:fixed;inset:0;z-index:4;border:3px solid var(--ink);box-shadow:inset 0 0 0 3px #fff;pointer-events:none}
+#over{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#here{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}#rim{stroke:var(--ink);stroke-width:1}#over text{font-family:Plex,monospace;font-size:20px;text-anchor:middle;dominant-baseline:central}
+/* the piece's own row, under the site's header: its name, and its two switches */
+.tools{position:fixed;z-index:1;inset:calc(var(--bar) + 6px) var(--g) auto;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}.tools>div{display:flex;gap:22px}
+.tools h1{margin:0;font-weight:400;font-size:13px;line-height:44px;color:var(--ink);white-space:nowrap}:lang(ar) .tools h1{font-size:15px;line-height:44px}
+button,input{font:inherit;color:inherit;pointer-events:auto}
+/* buttons on paper are square, in ink (css/room.css, .solid); the second of two is its outline */
+button{min-height:48px;padding:0 22px;background:var(--ink);color:var(--ground);font-size:15px;white-space:nowrap}button:hover{background:var(--hover)}
+button.plain{background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}button.plain:hover{background:var(--lift)}
+button.quiet{min-height:44px;min-width:44px;padding:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--edge);text-underline-offset:5px}button.quiet:hover{background:none;text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff!important}#card:focus{outline:0;box-shadow:none!important}
+#story{position:fixed;inset-inline-start:var(--g);bottom:max(24px,3vw);max-width:min(520px,40vw);pointer-events:none}
+#big{font-family:News,serif;font-weight:300;font-size:clamp(44px,8vw,150px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;margin:0 0 .13em}#big:empty{display:none}
+#say{font-size:clamp(19px,1.75vw,26px);line-height:1.3;text-wrap:pretty}
+#acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}#acts:empty{display:none}
+/* among the flowers there is colour behind every word, so words stand on plates of the paper */
+.explore .tools :is(h1,button),.close .tools :is(h1,button),.explore #story,.close #story,#card,#more,#find{background:var(--ground);box-shadow:0 0 0 1px var(--rule)}
+.explore .tools :is(h1,button),.close .tools :is(h1,button){padding:0 14px}.explore .tools>div,.close .tools>div{gap:8px}
+.explore #story,.close #story{padding:18px 20px 20px}.explore #say:empty{display:none}.explore #say:empty+#sum+#acts{margin:0}.explore #story:has(#say:empty){background:none;box-shadow:none;padding:0}.met #story,.met #drawn{display:none}
+/* the count, done in front of you */
+#sum{margin:20px 0 4px;display:grid;grid-template-columns:repeat(8,1fr);gap:5px;width:min(440px,100%);font-family:Plex,monospace}
+#sum b{height:56px;display:grid;place-items:center;font-size:24px;font-weight:400;background:var(--c);color:var(--t);transition:opacity .15s,transform .15s}
+#sum b.dim{opacity:.28}#sum b.up{transform:translateY(-6px)}
+#sum hr{grid-column:1/-1;border:0;margin:0;height:10px}#sum i{font-style:normal;font-size:14px;text-align:center;line-height:1.5;color:var(--dim)}#sum i.up{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#card{position:fixed;inset-inline-end:var(--g);top:calc(var(--bar) + 58px);width:min(348px,calc(100vw - 2*var(--g)));max-height:calc(100% - var(--bar) - 76px);overflow:auto;padding:20px 22px 22px}
+#close,#shut{position:absolute;inset-inline-end:20px;top:8px}
+.who{display:flex;gap:16px;align-items:center}#ring{width:92px;height:92px;flex:none;border-radius:50%;background:var(--lift)}#ring path{stroke:#16161a40;stroke-width:.6}
+#hex{font-family:News,serif;font-weight:300;font-size:32px;letter-spacing:-.01em;line-height:1.1}#digits{font-family:Plex,monospace;font-size:14px;letter-spacing:.14em;padding-top:4px}
+#fate{margin:16px 0 12px;font-size:16px;line-height:1.5}
+#path{list-style:none;display:flex;gap:4px;max-width:none;margin:0;padding:0}#path li{flex:1;height:34px;margin:0;background:var(--c);box-shadow:inset 0 0 0 1px #16161a24}#path li.on{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:18px}.row button{padding:0 18px}
+#find{position:fixed;inset-inline-end:var(--g);bottom:max(44px,3vw);display:flex;gap:8px;align-items:center;padding:6px;padding-inline-start:18px;font-size:15px}
+#find label{padding-inline-end:4px;white-space:nowrap}#find input{height:48px;border:1px solid var(--edge);background:var(--lift)}#hexin{width:122px;padding:0 14px;font-family:Plex,monospace;font-size:15px}#hexin::placeholder{color:var(--dim);opacity:1}
+#pick{width:48px;padding:0;overflow:hidden;cursor:pointer}#pick::-webkit-color-swatch-wrapper{padding:0}#pick::-webkit-color-swatch{border:0}#pick::-moz-color-swatch{border:0}
+#find button{padding:0 16px}
+#drawn{position:fixed;inset-inline-end:var(--g);bottom:12px;font-family:Plex,monospace;font-size:12px;color:var(--soft);background:var(--ground);padding:1px 8px;pointer-events:none}#drawn:empty{display:none}
+/* how it works, and at its end the way round the site that every page ends with */
+#more{position:fixed;z-index:3;inset-inline-end:var(--g);top:calc(var(--bar) + 58px);bottom:var(--g);width:min(470px,calc(100vw - 2*var(--g)));overflow:auto;overscroll-behavior:contain;padding:26px 28px}
+#notes h2{font-size:28px;margin:18px 0 12px}#notes p{font-size:16px;line-height:1.55;color:var(--soft)}#notes p+p{margin-top:12px}
+#more footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}#more footer a{display:inline-block;padding:6px 3px}#more footer a:hover{color:var(--ink)}
+#sorry,noscript p{position:fixed;inset:0;z-index:2;display:grid;place-items:center;padding:10vw;text-align:center;font-size:22px;color:var(--ink);background:var(--ground)}
+.explore #story{bottom:max(44px,3vw);max-width:min(400px,calc(100vw - var(--find) - 2*var(--g) - 16px))}.explore #story #say{font-size:18px}
+/* Arabic: taller lines, nothing letter-spaced; a colour's digits and its code still run left to right */
+:lang(ar) #say{line-height:1.6}:lang(ar) :is(#fate,#notes p){line-height:1.85}:lang(ar) :is(#more footer,#drawn){font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}
+@media(max-width:900px){:root{--find:352px}#find{padding-inline-start:6px}#find label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* upright, or narrow: the scene above, the words below */
+@media(max-aspect-ratio:21/20){#story{width:min(560px,calc(100vw - 2*var(--g)));max-width:none;bottom:48px}#big{font-size:clamp(46px,12vw,110px)}.explore #story{bottom:112px;width:auto;max-width:calc(100vw - 2*var(--g))}
+  #card{top:auto;bottom:max(36px,3vw)}.met #find{display:none}}
+@media screen and (max-width:720px){.tools h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tools{justify-content:flex-end}.tools>div{gap:14px}
+  #card{padding:16px 18px}#ring{width:70px;height:70px}#hex{font-size:27px}#fate{margin:10px 0}
+  #find button{padding:0 14px}#hexin{flex:1;width:80px;padding:0 12px}#pick{flex:none}
+  .explore #story{inset-inline-start:12px;padding:12px 16px 14px}.explore #acts{margin-top:10px}#sum b{height:46px;font-size:21px}}
+@media(max-width:720px) and (max-aspect-ratio:21/20){#find{inset-inline:12px;bottom:40px;justify-content:space-between}}
+@media(max-width:720px) and (min-aspect-ratio:21/20){:root{--find:300px}.explore #story{max-width:calc(100vw - var(--find) - 44px)}}   /* a phone on its side: the search keeps the trailing corner, the words the room beside it */
+@media(max-width:380px){.tools button{font-size:14px}#acts{gap:8px}#acts button{padding:0 16px}}
+/* a short window: a phone on its side */
+@media screen and (max-height:560px){.tools h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tools{justify-content:flex-end}
+  #story{bottom:16px}#big{font-size:clamp(36px,13vh,72px)}#say{font-size:17px}#sum{margin-top:8px;max-width:340px}#sum b{height:30px;font-size:16px}#sum hr{height:2px}#sum i{font-size:13px}#acts{margin-top:10px}#acts button{min-height:44px}.explore #story{bottom:16px;padding:10px 14px 12px}.explore #story #say{font-size:16px}
+  #card{width:min(430px,calc(100vw - 2*var(--g)));padding:12px 18px;max-height:calc(100% - var(--bar) - 66px)}#ring{width:52px;height:52px}#fate,:lang(ar) #fate{margin:8px 0;line-height:1.35}:lang(ar) #fate{line-height:1.6}.row{margin-top:10px}.met #find{display:none}#find{bottom:16px}#drawn{display:none}}
+@media(max-height:560px) and (max-aspect-ratio:21/20){#card{top:auto}}
+/* the shortest windows (480 by 320): smaller words, so the story stands clear of the header; until 2026-12-26 its name printed over the mark's colour there, and Count again lay under the search */
+@media(max-height:400px){#story{max-width:min(520px,46vw)}#big{font-size:34px}#say,.explore #story #say{font-size:15px;line-height:1.25}:lang(ar) #say{line-height:1.5}#acts{gap:8px}#acts button{min-height:40px;padding:6px 12px;font-size:14px;line-height:1.15;white-space:normal}
+  .explore #story,.close #story{padding:10px 12px}#story:has(#sum:not([hidden])) #big{display:none}}
+/* on paper: the picture as it stands, the piece's name and how it works; no control, nothing held to the window */
+@media print{html,body{height:auto}body{overflow:visible}canvas{position:static;height:auto}.tools{position:static;margin:0 0 12px}.tools>div,#over,#story,#card,#find,#drawn,#sorry,#shut{display:none!important}
+  #more,#more[hidden]{display:block!important;position:static;width:auto;padding:12px 0 0;box-shadow:none;overflow:visible}body:has(canvas:focus-visible)::after{display:none}}

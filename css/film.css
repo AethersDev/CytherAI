@@ -1,0 +1,149 @@
+@font-face{font-family:Public;src:url(../adii/fonts/public-sans-variable.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:News;src:url(../adii/fonts/newsreader-variable.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Plex;src:url(../adii/fonts/ibm-plex-mono-400.woff2) format("woff2")}
+/* the same three faces' Latin Extended subsets, fetched only by a page that sets a letter of theirs (the Ā of HIDĀ, 2026-11-30) */
+@font-face{font-family:Public;src:url(../adii/fonts/public-sans-variable-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:News;src:url(../adii/fonts/newsreader-variable-ext.woff2) format("woff2");font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;src:url(../adii/fonts/ibm-plex-mono-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-300.woff2) format("woff2");font-weight:300}
+@font-face{font-family:Arabic;src:url(../fonts/ibm-plex-sans-arabic-400.woff2) format("woff2");font-weight:400}
+/* one environment whatever the device's theme (the owner, 2026-10-20): since 2026-12-03 the identity's paper, whole, round STILL, a
+   film in that paper's own light that ends on the mark on it. Until then Nightfall's night stood at the head of the page and, from
+   2026-12-01, under the principle and at the invitation (backup/nightfall-v1/). One set of inks, the rooms' (css/room.css) */
+:root{color-scheme:light;--ground:#f4f1ea;--ink:#16161a;--soft:#4a4741;--dim:#6b675f;--rule:#807a70;--hairline:#d4cec2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Public,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.mono{font-family:Plex,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+/* the opening: the statement on the page's paper, and behind it, on the same paper, STILL's second instrument: it moves twice, comes
+   to rest and its light comes up, then holds (the scene, 11 s, film/scene-*). Each frame is the instrument and its shadows laid on the
+   page's own paper, so there is no frame to see. In a wide window the scene stands to the statement's trailing side, the height of
+   the window less --peek, the strip of the page it leaves under it, so a first view never looks like the whole page (104 px in a wide
+   window, 92 on a phone); upright, or too short for both, its disc stands whole at the lower trailing edge under the statement, every ball in view. Each language
+   has its own composition, the instrument opposite its words. The words stand in the flow on the scene's open paper, where its shadow
+   has faded (tools/probe-ink.py reads them over every second of it). In a window near square the scene keeps to the room the
+   words leave it: no taller than 56% of the window's width, nor so tall that its instrument comes within 330 px of the leading edge
+   (a phone's statement), and where that makes it short it is lifted until the paper under the instrument holds the controls (84 px);
+   until 2026-12-07 it was the stage's height whatever the window's shape, and ran under the words wherever the window was near
+   square (*Talk to us* 4.04:1 at 720×800, the statement 1.41:1 at 480×320; tools/probe-arrival.py, clear). 100vh first, for an
+   engine without svh */
+[data-state]{--peek:104px;--open:url(../film/scene-en-desktop-open.jpg);--rest:url(../film/scene-en-desktop.jpg)}
+:lang(ar)[data-state]{--open:url(../film/scene-ar-desktop-open.jpg);--rest:url(../film/scene-ar-desktop.jpg)}
+.stage{position:relative;isolation:isolate;overflow:clip;display:flex;align-items:center;justify-content:space-between;gap:clamp(32px,5vw,96px);height:calc(100vh - var(--peek));padding:98px 5vw 24px}
+@supports(height:1svh){.stage{height:calc(100svh - var(--peek))}}
+.landing{flex:1 1 0;max-width:860px;margin:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.on{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
+#film{position:absolute;z-index:-1;--h:min(100%,56vw,calc((100vw - 330px)*1.39));bottom:max(0px,calc(84px - var(--h)*.244));inset-inline-end:0;height:var(--h);width:auto;aspect-ratio:1920/1000;object-fit:cover;pointer-events:none}
+/* before the script runs the frame the scene will open on stands in its place, and where it will not play, or scripting is off, its last */
+.no-js #film{background:var(--open) center/cover}
+@media(prefers-reduced-motion:reduce),(scripting:none){.no-js #film{background-image:var(--rest)}}
+/* at the stage's foot, on the trailing side, its controls, each saying what a press does: Stop, Replay or Play, and the whole film */
+.reel{flex:none;align-self:flex-end}
+.reel>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;min-height:56px;padding-top:4px}
+.reel>div>*{position:relative;color:var(--soft);border-bottom:1px solid var(--rule);padding-block:10px 6px}.reel>div>:hover{color:var(--ink);border-color:var(--ink)}
+.reel>div>::after{content:"";position:absolute;inset:-6px -9px}   /* a finger's target, 44 px tall */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the first Tab on every page: past the header to what the page is for (the review of 2026-12-02 counted five stops before it), off the
+   window until it has the focus, then over everything, in the header's colours; the main it gives the focus to is no control, and draws no ring */
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:6;padding:10px 18px;border:1px solid #f8ead663;border-radius:22px;background:#242424;color:#faf5eb;font-size:15px;transform:translateY(calc(-100% - 16px))}.skip:focus{transform:none}main:focus{outline:none}
+.landing h1,.paper h2{font-family:News,serif;font-weight:300;font-size:clamp(34px,4.4vw,66px);line-height:1.04;letter-spacing:-.02em;margin:0}
+.landing nav{display:flex;gap:28px;align-items:center;margin-top:28px;flex-wrap:wrap}
+/* on paper a solid button is square, in ink, as in the rooms (on Nightfall's ground it was of the header's family, 2026-12-01 to 2026-12-03) */
+.solid{display:inline-flex;align-items:center;font-size:15px;padding:16px 22px;min-height:52px;background:var(--ink);color:var(--ground)}.solid:hover{background:var(--soft)}
+.plain{font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:6px}.plain:hover{border-color:var(--ink)}
+/* every page's one header (2026-11-07; the rooms' is css/room.css's, the same bar): smoked glass, floating clear of the window's
+   edges, so the film fills the first screen round it (2026-12-01, the owner, on the reviewer's study; from 2026-11-23 a band of the
+   identity's paper, opaque). Its dark body carries its words, 4.5:1 over the brightest thing that can pass under it, and it
+   casts no shadow, which would take the ink of the paper's words under its edge (tools/test-site.py). Where its links do not fit
+   beside the brand they take a second row; where the window is too short to spare it, it scrolls away. Where transparency is to
+   be reduced its body is solid; where colours are forced it keeps its own, its logo being a picture no palette repaints */
+.bar{position:fixed;top:16px;inset-inline:0;z-index:3;width:min(880px,calc(100% - 48px));min-height:58px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:8px 14px;padding-inline-start:22px;border:1px solid #f8ead663;border-radius:30px;background:linear-gradient(168deg,#f9eccd21,transparent 39%,#3329202b 72%,#eed9be19),#242424d9;box-shadow:inset 0 1px 0 #fff6df4f,inset 0 -1px 1px #fff4da26;-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
+.bar::before{content:"";position:absolute;inset:auto 0 100%;height:17px}   /* the bar reaches the window's top edge by a part of itself that paints nothing: iOS draws a page on under the status bar unless a fixed element it can hit stands at that edge, and the first build of the floating bar left *Play the film* over an iPhone's Wi-Fi and battery marks (tools/probe-ios.py, status) */
+.side{display:flex;align-items:center;gap:16px}
+.wordmark{display:inline-flex;align-items:center}.logo{display:block;height:28px;width:auto}
+.top{font-size:14px;color:#faf5eb;border-bottom:1px solid transparent;padding-block:3px 4px}.top:hover{color:#fff;border-color:#f5e0bb}
+.side .talk{border:1px solid #fff0d766;border-radius:20px;background:#fff1d914;padding:6px 14px}
+.bar :focus-visible{outline-color:#faf5eb;outline-offset:3px}
+@media(prefers-reduced-transparency:reduce){.bar{background:#292725;-webkit-backdrop-filter:none;backdrop-filter:none}}@media(forced-colors:active){.bar{forced-color-adjust:none}}
+@media(max-width:620px){.bar{top:8px;width:calc(100% - 16px);gap:4px 12px;padding:8px 12px;border-color:#f8ead638;border-radius:20px;box-shadow:inset 0 1px 0 #fff6df26}.side{gap:10px}.logo{height:25px}.top{font-size:13px;padding-block:4px 5px}.side .talk{padding-inline:8px}}   /* a phone's bar reaches nearly from edge to edge, in two rows where the words need them: its rim is quieter there (the study's review) */
+@media(max-width:407px){.side:lang(en){flex-basis:100%}}@media(max-width:396px){.side:lang(ar){flex-basis:100%}:lang(ar) .top{line-height:19px}}   /* where the identity's type takes a second row, the links take it from the first paint: a first visit lays the page out in the
+   fallback face, narrower, which kept one row 10 px further and gave way when the face arrived, the whole page 35 px down; and the
+   Arabic links' line is the face's own, which grew 1 px when it came (2026-11-28). In the glass bar the type needs the second row up
+   to 407 px in English and 396 in Arabic, the fallback up to 398 and 386 (2026-12-01; 451 and 439 in the band of paper) */
+html{scroll-padding-top:84px}@media(max-width:460px){html{scroll-padding-top:104px}}@media(max-height:480px){html{scroll-padding-top:0}}   /* what focus or an anchor brings in view stands clear of the bar, in one row or two; in a wide window a system's row stops 44 px down, the foot of the row before it, so nothing of that row shows beside the bar */
+:is(.system,#talk){scroll-margin-top:-40px}@media(max-width:760px){:is(.system,#talk){scroll-margin-top:-20px}}@media(max-width:460px){:is(.system,#talk){scroll-margin-top:-40px}}@media(max-height:480px){:is(.system,#talk){scroll-margin-top:0}}   /* in one column a row's address stops it 64 px down, its edge behind the bar: there the row before it, whose foot is 64 px, has just left the window, and its own label stands 104 px down, clear of two rows of the bar (88 px). At 104 px, where focus stops, a phone kept a cut line of the row before in the 8 px above the bar */
+/* the page under the film, on the same paper, one list and not a screen after a screen (2026-12-07, the owner: the site *feels like
+   pages*): the principle as the list's title, then each system as a row, its name, what it is for, what it does and its route, always
+   on show, beside a frame of its own evidence, no line between them; narrow, they stack. Then the invitation, on the scene's last frame */
+.paper{padding:0 5vw}
+.paper>section{max-width:1296px}.paper small{display:block;color:var(--dim)}
+/* its label stands in the strip under the film. Brought to the top, the principle stops 14 px down, the stage's margin above it and its
+   label under the bar; on a phone 24 px down, the stage's margin above it, so the film and its row are off the window, and its label
+   clear of the bar's two rows (until 2026-12-03 52 px down, Nightfall's note wholly behind the bar: STILL's row takes two lines there
+   in English, and its title stood cut above the bar). The first system's heading is in the window with it (tools/probe-arrival.py,
+   layout), and its foot is a row's and 4 px (an Arabic line's ink stands 2 px under its box), so the first system's address, where CytherCAD's room returns, leaves none of the title cut
+   above the bar: from 2026-12-06 to 2026-12-07 it stood the stage's height, beside the scene's last frame (backup/principle-screen-v1/) */
+#principle{padding:70px 0 48px;scroll-margin-top:-70px}#principle h2{margin-top:18px}@media(max-width:460px){[data-state]{--peek:92px}#principle{padding-top:72px;scroll-margin-top:-80px}}@media(max-height:480px){#principle{scroll-margin-top:0}}
+.system{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto auto 1fr;column-gap:72px;align-items:start;padding-block:44px}
+.system>:is(small,h3,div){grid-column:1}.system>div{margin-top:26px}
+/* a system's picture: a frame of its own evidence on the film's ground, or, where its room has no picture, its record's figure. A
+   pointer on it goes where the row's route goes; the route stays the row's one named link */
+.plate{grid-column:2;grid-row:1/span 3;margin:0}
+.plate div{position:relative;display:grid;place-items:center;aspect-ratio:16/10;overflow:hidden;background:#07070a}
+.plate img{display:block;height:auto}.plate a{position:absolute;inset:0}
+.plate figcaption{margin-top:12px;color:var(--dim);text-wrap:balance}
+#adii .plate img{width:86%;box-shadow:0 20px 70px #000c}
+/* on a phone the whole recording set its sentence about 4 px tall: there the plate shows its Sign-off panel at 3.1 times, from the same
+   frame (the owner, 2026-12-03, on the review of 2026-12-02); the picture still opens the room, where the whole frame stands */
+@media(max-width:620px){#adii .plate div{aspect-ratio:2.65}#adii .plate img{position:absolute;width:310%;max-width:none;left:-47.5%;top:-210%;box-shadow:none}}
+#awc-os .plate img{width:100%;height:100%;object-fit:cover}
+#hidaa .plate div{place-items:start center}#hidaa .plate img{width:60%;margin-top:7%;box-shadow:0 20px 70px #000c}
+#hidaa .plate div::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,#07070a 82%)}
+.fig{font-family:News,serif;font-weight:300;font-size:clamp(64px,7.6vw,112px);line-height:1;letter-spacing:-.03em;color:var(--ground)}
+.system h3{font-family:News,serif;font-weight:300;font-size:clamp(26px,2.7vw,40px);line-height:1.12;letter-spacing:-.01em;margin:22px 0 0;text-wrap:balance}
+.system p{font-size:17px;line-height:1.55;color:var(--soft);margin:0;max-width:52ch}@media(min-width:901px){#sijilos>div{grid-column:2;grid-row:2;margin-top:0}}
+.route{position:relative;display:inline-block;font-size:15px;border-bottom:1px solid var(--rule);padding-block:3px 4px}.route:hover{border-color:var(--ink)}
+.system .route{margin-top:18px}.paper .route::after{content:"";position:absolute;inset:-9px -8px}   /* a finger's target, 44 px tall */
+/* the invitation closes the page on the opening's composition: its words on the scene's last frame, the instrument at rest on the
+   trailing side, laid on the page's paper with no edge to see (tools/probe-arrival.py, edges; its ink, tools/probe-ink.py). The
+   frame stands whole, never cut on the words' side: as tall as the section, it ran out of a small window on its side and put the
+   address on the instrument's shadow, 1.5:1 at 568×320. Upright, it is as wide as the window and the section tall enough to keep
+   the words above the instrument. Until 2026-12-07 it stood
+   beside STILL's cover frame, a picture in a box under a line (backup/principle-screen-v1/) */
+#talk{max-width:none;min-height:66vh;margin-inline:-5vw;padding:140px 5vw 150px;background:var(--rest) no-repeat right bottom/contain}:lang(ar) #talk{background-position:left bottom}
+#talk nav{display:flex;gap:28px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.mail{font:13px Plex,monospace;color:var(--soft);border-bottom:1px solid var(--rule);padding-block:5px 4px}.mail:hover{color:var(--ink);border-color:var(--ink)}
+body>footer{background:var(--ground);border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:40px 5vw 40px;color:var(--dim)}body>footer a{display:inline-block;padding:6px 3px}body>footer a:hover{color:var(--ink)}
+@media(max-width:900px){.system{grid-template-columns:1fr;grid-template-rows:none}.system>h3{margin-top:10px}.plate{grid-column:1;grid-row:3;margin-top:22px}.system>div{grid-row:4;margin-top:22px}}
+@media(max-width:760px){.stage{padding-inline:20px}.landing h1,.paper h2{font-size:30px}.landing nav,#talk nav{gap:18px;margin-top:18px}.solid{font-size:14px;padding:13px 16px;min-height:46px}.plain{font-size:14px}
+ .paper{padding:0 20px}#principle{padding-bottom:68px}.system{padding-block:40px 64px}.system p{font-size:16px}
+ #talk{margin-inline:-20px;padding-inline:20px}body>footer{padding:32px 20px 32px}}
+/* upright, or too short for both side by side (400% zoom), the statement stands over the scene, its disc at the lower trailing
+   edge, and the stage is at least the window less --peek; the scene's row stands at its foot, on the trailing side. The scene's
+   box is at most .82 of its height wide (its frame at most 1.58 times the stage's height; .726 where the words and the row stand
+   stacked, at most 480 px tall), and a short stage grows to hold the words over the disc (72vw is the room the disc takes under
+   them): until 2026-12-07 the frame was as wide as the window, and in a window near square its disc rose into the words */
+@media(orientation:portrait),(max-height:300px){[data-state]{--open:url(../film/scene-en-phone-open.jpg);--rest:url(../film/scene-en-phone.jpg)}
+ :lang(ar)[data-state]{--open:url(../film/scene-ar-phone-open.jpg);--rest:url(../film/scene-ar-phone.jpg)}
+ .stage{flex-direction:column;align-items:stretch;height:auto;min-height:max(calc(100vh - var(--peek)),min(calc(72vw + 290px),620px));min-height:max(calc(100svh - var(--peek)),min(calc(72vw + 290px),620px));padding-block:116px 24px}
+ #talk{min-height:calc(100vw + 250px);padding-block:72px 0;background-size:cover}
+ .landing{flex:none;max-width:none}.reel{align-self:stretch;margin-top:auto;padding-top:40px}.reel>div{justify-content:flex-end}
+ #film{bottom:0;height:100%;max-width:100%;aspect-ratio:.82;object-position:right bottom}:lang(ar) #film{object-position:left bottom}
+ .no-js #film{background-position:right bottom}:lang(ar) .no-js #film{background-position:left bottom}}
+/* a phone on its side: the bar scrolls away, and the scene's row follows the statement, clear of the instrument; upright there,
+   or at 400% zoom, the disc stands under the words and the row */
+@media(max-height:480px){[data-state]{--peek:0px}.bar{position:absolute}.stage{display:block;height:auto;padding-block:90px 16px}.reel{margin-top:14px;padding-top:0}.reel>div{justify-content:flex-start}#film{bottom:0}}
+@media(orientation:portrait) and (max-height:480px),(max-height:300px){.stage{padding-bottom:min(calc(72vw + 16px),300px)}#film{aspect-ratio:.726}}
+/* Arabic (ar/): the Arabic type, never letter-spaced (it breaks the joins), taller lines for its marks; Latin names keep their own */
+:lang(ar) body{font-family:Arabic,Public,sans-serif}
+:lang(ar) .mono{font-family:Plex,Arabic,monospace;letter-spacing:0;text-transform:none}
+:lang(ar) :is(.landing h1,.paper h2,.paper h3,.fig){font-family:Arabic,sans-serif;font-weight:300;letter-spacing:0;line-height:1.45;text-wrap:balance}
+@media(max-width:760px){:lang(ar) :is(.landing h1,.paper h2){font-size:26px}}
+:lang(ar) .paper p{line-height:1.85}
+:lang(ar) [lang=en]{unicode-bidi:isolate;white-space:nowrap}   /* a Latin name in Arabic text stays whole, in its own order */
+@media(prefers-reduced-motion:reduce){.landing,.on{transition:none}}
+/* on paper (a browser's print, its Save as PDF): the words and the pictures, in the page's order. The bar and Skip to content, fixed,
+   printed on every sheet over the words until 2026-12-06; the scene and its controls do nothing there; a button is its outline; a
+   picture keeps the dark ground it was made on (tools/probe-arrival.py, print) */
+@media print{.bar,.skip,.reel,#film{display:none}.stage{display:block;height:auto;min-height:0;padding-block:0 32px}#talk{min-height:0;padding-block:40px;background:none}.solid{background:none;color:var(--ink);border:1px solid var(--ink)}.plate div{-webkit-print-color-adjust:exact;print-color-adjust:exact}.plate,#talk{break-inside:avoid}}
