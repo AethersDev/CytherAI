@@ -87,6 +87,9 @@ REVIEWED_PUBLICATION = {
     "cythercad/": {"cythercad/index.html"},
     # HIDĀ (2026-11-30): its room, the launch film (the film kit's out/hidaa_launch.mp4 at 720 by 900) and the film's first frame
     "hidaa/": {"hidaa/index.html", "hidaa/media/hidaa-film.mp4", "hidaa/media/poster.jpg"},
+    # Every colour counts (2026-12-26): its page, its stylesheet and the five scripts the page runs, in the order it runs them
+    "every-colour-counts/": {"every-colour-counts/index.html", "every-colour-counts/style.css", "every-colour-counts/words.js", "every-colour-counts/layout.js",
+                             "every-colour-counts/gl.js", "every-colour-counts/sound.js", "every-colour-counts/main.js"},
 }
 
 
@@ -1152,6 +1155,37 @@ class SiteContractTests(unittest.TestCase):
             self.assertIn('first.setAttribute("aria-invalid", "true")', html, page)
             self.assertIn('function () { compose(); say("", ""); }', html, f"{page}: answered, it is no longer said")
 
+    def test_every_colour_counts_is_a_page_of_the_site(self) -> None:
+        """Every colour counts (2026-12-26, the owner: *it should be included to this repo rather than staying there*) is a piece grown
+        from the mark: every colour from #000000 to #FFFFFF as a grain, asked the mark's rule. It is a page of the site, not a room: it
+        draws with the rooms' sheet and its own, on the identity's paper (its picture's ground is that paper, to the level), and its
+        picture fills the window, so the footer every page ends with stands at the end of How it works. What a browser would refuse or
+        a visitor would not expect is held here, and seen in one by tools/probe-colours.py: a style attribute written by a script is
+        refused by the page's policy without a word, so none is written; a frame is asked for in one place, which nothing reaches once
+        the picture stands (CY-TEMP-001's rule, kept by a page it does not name); sound is turned on and off in one place, by the
+        visitor's press (until that day the story's first press turned it on, under a button that said Unmute); the page publishes
+        nothing; and its figures are worked out, never typed (tools/test-colours.js counts them again)."""
+        scripts = ["every-colour-counts/" + name for name in ("words.js", "layout.js", "gl.js", "sound.js", "main.js")]
+        for page in ("every-colour-counts/index.html", "ar/every-colour-counts.html"):
+            tags, html = parse_page(page).tags, (ROOT / page).read_text(encoding="utf-8")
+            self.assertEqual([local_target(page, a["href"]) for t, a in tags if t == "link" and a.get("rel") == "stylesheet"], ["css/room.css", "every-colour-counts/style.css"], page)
+            self.assertEqual([local_target(page, a["src"]) for t, a in tags if t == "script"], scripts, page)
+            self.assertNotRegex(html, r'\sstyle="', page)
+            self.assertRegex(html, r'(?s)<div id="more" hidden>.*</aside>\n<footer>.*</footer>\n</div>', f"{page}: the footer, at the end of How it works")
+            self.assertRegex(html, r'<button id="sound" class="quiet">(Turn sound on|شغّل الصوت)</button>', f"{page}: silent until asked")
+        source = {path: (ROOT / path).read_text(encoding="utf-8") for path in scripts}
+        for path, text in source.items():
+            self.assertNotIn('style="', text, path)
+            self.assertNotRegex(text, r"\b(localStorage|sessionStorage|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|importScripts)", f"{path}: it stores nothing and asks for nothing")
+        main = source["every-colour-counts/main.js"]
+        self.assertEqual(main.count("requestAnimationFrame("), 1, "a frame is asked for in one place")
+        self.assertIn("let asked = 0; const kick = () => { asked ||= requestAnimationFrame(frame); };", main)
+        self.assertEqual(main.count("Sound.turn("), 1, "sound is turned on and off in one place")
+        self.assertIn("const hear = on => { Sound.turn(on);", main)
+        self.assertNotRegex(main, r"\bwindow\.\w+\s*=[^=]", "the page publishes nothing")
+        paper = re.search(r"const vec3 PAPER = vec3\(([\d., ]+)\);", source["every-colour-counts/gl.js"]).group(1)
+        self.assertEqual("#" + "".join(f"{round(float(v) * 255):02x}" for v in paper.split(",")), "#f4f1ea", "the picture's ground is the identity's paper")
+
     def test_every_page_names_itself_and_previews_deliberately(self) -> None:
         """One review of titles and link previews (2026-10-21): every page's title is "… — CytherAI" (the front doors lead
         with the name and their own statement, "CytherAI — …"), its theme is the ground, and every page a link can be
@@ -1216,7 +1250,8 @@ class SiteContractTests(unittest.TestCase):
                                       ("pages/privacy.html", "en", None), ("ar/privacy.html", "ar", "rtl"),
                                       ("pages/terms.html", "en", None), ("ar/terms.html", "ar", "rtl"),
                                       ("pages/about.html", "en", None), ("ar/about.html", "ar", "rtl"),
-                                      ("pages/brief.html", "en", None), ("ar/brief.html", "ar", "rtl")):
+                                      ("pages/brief.html", "en", None), ("ar/brief.html", "ar", "rtl"),
+                                      ("every-colour-counts/index.html", "en", None), ("ar/every-colour-counts.html", "ar", "rtl")):
             html = next(a for t, a in parse_page(page).tags if t == "html")
             self.assertEqual((html.get("lang"), html.get("dir")), (lang, direction), page)
 
@@ -1226,7 +1261,8 @@ class SiteContractTests(unittest.TestCase):
         for en, ar in (("index.html", "ar/index.html"), ("contact.html", "ar/contact.html"), ("adii/index.html", "ar/adii.html"),
                        ("awc-os/index.html", "ar/awc-os.html"), ("cythercad/index.html", "ar/cythercad.html"), ("hidaa/index.html", "ar/hidaa.html"),
                        ("pages/privacy.html", "ar/privacy.html"), ("pages/terms.html", "ar/terms.html"),
-                       ("pages/about.html", "ar/about.html"), ("pages/brief.html", "ar/brief.html")):
+                       ("pages/about.html", "ar/about.html"), ("pages/brief.html", "ar/brief.html"),
+                       ("every-colour-counts/index.html", "ar/every-colour-counts.html")):
             for page, other, lang in ((en, ar, "ar"), (ar, en, "en")):
                 tags = parse_page(page).tags
                 alternates = {a["hreflang"]: local_target(page, urlsplit(a["href"]).path)

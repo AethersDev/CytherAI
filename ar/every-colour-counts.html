@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1ea">
+<title>كلّ لون يعدّ — CytherAI</title>
+<meta name="description" content="عمل تفاعلي نشأ من علامة CytherAI. كلّ لون من الألوان الـ16,777,216 حبّة تعدّ أرقامها؛ وبعد ثماني عدّات تبقى ثلاثة ألوان، والوحيد الذي يصف نفسه، وهو #804028، يرسم العلامة.">
+<meta property="og:site_name" content="CytherAI">
+<meta property="og:title" content="كلّ لون يعدّ — CytherAI">
+<meta property="og:description" content="عمل تفاعلي نشأ من علامة CytherAI. كلّ لون من الألوان الـ16,777,216 حبّة تعدّ أرقامها؛ وبعد ثماني عدّات تبقى ثلاثة ألوان، والوحيد الذي يصف نفسه، وهو #804028، يرسم العلامة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cytherai.com/ar/every-colour-counts.html">
+<link rel="canonical" href="https://cytherai.com/ar/every-colour-counts.html">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://cytherai.com/assets/og/og-card-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="صورة مولَّدة بالحاسوب لعلامة CytherAI مصمَّمةً قطعةً مرجعيةً دقيقة، STANDARD No. 001 (تصميم، لا قطعة مصنوعة)، وإلى جانبها العبارة: مع كلّ ادّعاء طريقة للتحقّق منه.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://cytherai.com/every-colour-counts/">
+<link rel="alternate" hreflang="ar" href="https://cytherai.com/ar/every-colour-counts.html">
+<meta name="build-hash" content="2171BC9FE6373031">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<!-- Every colour counts, a piece grown from the mark (2026-12-26; until then a study outside the repository). The mark is one of 8⁸ rings, and
+     8⁸ is also the number of colours from #000000 to #FFFFFF, so the mark's rule can be asked of every colour. The picture is drawn by
+     ../every-colour-counts/gl.js in WebGL 2 from each grain's number alone; ../every-colour-counts/main.js directs it and ../every-colour-counts/words.js holds its words in both languages. It makes no
+     sound until asked, requests no frame once nothing is changing, and its ring for #804028 is icon.svg's path (tools/test-colours.js,
+     tools/probe-colours.py). The footer every page ends with is at the end of How it works. Its English is every-colour-counts/. -->
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../css/room.css?v=9224a9514900" integrity="sha384-RGgFZyImnlhOR+soHYXE8/AX2JReGOec/ew1mTHGLWv8hOt1Vs6SDoStegRYjHY0" crossorigin="anonymous">
+<link rel="stylesheet" href="../every-colour-counts/style.css?v=9f1105865bdf" integrity="sha384-eUwwuDuje4Pt60wC0S6VqhnltOmRvuC1H/YQfzavRjEkGF7uv7k6IxomPnsO9L1t" crossorigin="anonymous">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="bar"><a class="wordmark" href="./" aria-label="الصفحة الرئيسية لـ CytherAI" dir="ltr"><img class="logo" src="../assets/logo/cytherai.svg?v=b6d98fce2e04" width="131" height="34" alt=""></a><nav class="side" aria-label="الموقع"><a class="top" href="brief.html">ما نبنيه</a><a class="top" href="about.html">من نحن</a><a class="top talk" href="contact.html">تحدّث معنا</a><a class="top" href="../every-colour-counts/" hreflang="en" lang="en">English</a></nav></header>
+<main id="main" tabindex="-1">
+<div class="tools" id="tools"><h1 class="label">كلّ لون يعدّ</h1><div><button id="sound" class="quiet">شغّل الصوت</button><button id="how" class="quiet" aria-expanded="false" aria-controls="more">كيف يعمل</button></div></div>
+<canvas id="view" tabindex="0" aria-label="الألوان كلّها، وعددها 16,777,216، حبّات من الصبغة. اسحب أو استخدم مفاتيح الأسهم لتنظر حولك، ومرّر أو اضغط + و- لتقترب، واضغط حبّة لتتعرّف إلى لونها."></canvas>
+<svg id="over" aria-hidden="true"></svg>
+<section id="story">
+<p id="big"></p>
+<p id="say" aria-live="polite">هذا لون واحد.</p>
+<div id="sum" dir="ltr" hidden></div>
+<div id="acts"></div>
+</section>
+<section id="card" aria-label="لون" tabindex="-1" hidden>
+<button id="close" class="quiet">إغلاق</button>
+<div class="who"><svg id="ring" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><div><p id="hex" dir="ltr"></p><p id="digits" dir="ltr"></p></div></div>
+<p id="fate" aria-live="polite"></p>
+<ol id="path"></ol>
+<div class="row"><button id="follow">اتبعه إلى نهايته</button><button id="play" class="plain">اسمعه</button></div>
+</section>
+<form id="find" novalidate hidden>
+<label for="hexin">ابحث عن لون</label>
+<input id="hexin" dir="ltr" autocomplete="off" spellcheck="false" maxlength="12" placeholder="#0A84FF" size="8"><input id="pick" type="color" value="#0a84ff" aria-label="اختر لونًا"><button id="go" type="button">اذهب</button><button id="any" type="button" class="plain">عشوائي</button>
+</form>
+<p id="drawn"></p>
+<p id="sorry" hidden>يحتاج هذا العمل إلى <span lang="en">WebGL 2</span>، وهو معطّل في هذا المتصفّح أو غير متوفّر فيه. يعرضه إصدار حديث من <span lang="en">Chrome</span> أو <span lang="en">Safari</span> أو <span lang="en">Firefox</span> أو <span lang="en">Edge</span>.</p>
+<noscript><p>يرسم هذا العملَ برنامجٌ في الصفحة، والبرامج معطّلة في هذا المتصفّح.</p></noscript>
+</main>
+<div id="more" hidden>
+<button id="shut" class="quiet">إغلاق</button>
+<aside id="notes">
+<h2>لا شيء هنا مُختلَق</h2>
+<p>في رمز اللون ثماني طبقات من الأحمر والأخضر والأزرق، وزن كلّ طبقة نصف وزن التي قبلها. ولكلّ طبقة ثمانية أوضاع: 0 معتم، و4 أحمر، و2 أخضر، و1 أزرق، ومجاميعها أمزجتها، حتى 7 وهو الأبيض. فاللون إذن ثمانية أرقام من 0 إلى 7، وعدد الألوان <bdi>8 × 8 × 8 × 8 × 8 × 8 × 8 × 8 = 16,777,216</bdi>، من <bdi>#000000</bdi> إلى <bdi>#FFFFFF</bdi>. (تعرض الشاشات الأحدث ألوانًا خارج هذه، وليس لها رمز كهذا.)</p>
+<p>تسأل القاعدة كلّ لون: كم صفرًا فيه، وكم واحدًا، وهكذا حتى الرقم 7. والأجوبة الثمانية ثمانية أرقام، فهي لون أيضًا، يمكن أن يُسأل من جديد.</p>
+<p>تُرسم كلّ حبّة في الموضع الذي يحدّده رقمها. تجمع الزهرة كلّ الألوان التي لها الجواب نفسه، وتنتهي ساقها عند حبّة ذلك الجواب، في الزهرة التالية نحو الداخل. ولها بتلة عن كلّ رقم مختلف في ألوانها. أكبر الأزهار تضمّ 40,320 لونًا أرقامها الثمانية كلّها مختلفة. وهي الأعلى، وطريقها الأطول: ثماني عدّات.</p>
+<p>تُتُبّع كلّ لون إلى نهايته. يستقرّ 2,116,800 لون على <bdi>#804028</bdi>، وهو اللون الوحيد الذي يصف نفسه: في <bdi>4&nbsp;2&nbsp;1&nbsp;0&nbsp;1&nbsp;0&nbsp;0&nbsp;0</bdi> أربعة أصفار، واثنان من الرقم 1، وواحد من الرقم 2، ولا شيء من الرقم 3، وواحد من الرقم 4. أمّا الألوان الباقية، وعددها 14,660,416، فتنتهي إلى التناوب بين <bdi>#804044</bdi> و<bdi>#8000D8</bdi> إلى ما لا نهاية.</p>
+<p>ثمانية ألوان، منها الأسود والأبيض، جوابها فيه الرقم 8، ولا تستطيع أيّ طبقة أن تُظهره. في تلك العدّة وحدها لا يوجد لون، ثم يعود الجواب التالي لونًا. والألوان الـ40,320 في القمّة تمرّ بالأمر نفسه في عدّتها الثانية.</p>
+<p>لتنظر حولك اسحب، ومرّر أو قرّب بإصبعين لتدخل؛ وعلى لوحة المفاتيح استخدم الأسهم و+ و−. اضغط أيّ حبّة لتتعرّف إلى لونها. الألحان هي الأرقام، من 0 إلى 7، على النغمات الثماني في الأوكتاف. ولا يصدر أيّ صوت حتى تشغّله.</p>
+<p>أثناء الحركة يُرسم من الحبّات ما يستطيع جهازك مجاراته. وحين تتوقّف، تُرسم كلّها. والعدد في الزاوية.</p>
+<p><bdi>#804028</bdi> مرسومًا حلقةً، لكلّ رقم سماكة، هو علامة <span lang="en">CytherAI</span>.</p>
+</aside>
+<footer><span>© 2026 <span lang="en">CytherAI</span> · الرياض</span><span><a href="about.html">من نحن</a> · <a href="brief.html">الموجز</a> · <a href="contact.html">تواصل</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · بالإنجليزية: <a href="../pages/security.html" hreflang="en">الأمن</a></span></footer>
+</div>
+<script src="../every-colour-counts/words.js?v=a108318d5ca1" integrity="sha384-Tqi9UvcisHZE5A+P8QUsEVTZJs2+ztVUTQQXlQFjFpH7nVxRJOkWQNYrv8i5ATtz" crossorigin="anonymous"></script>
+<script src="../every-colour-counts/layout.js?v=45b229f1352d" integrity="sha384-JpawvDSHnua4syZ6o31sdNaqFjaJhKlXV73Z3MGZmw9oklRLA5xplc8Q17TmTyOP" crossorigin="anonymous"></script>
+<script src="../every-colour-counts/gl.js?v=10e017bd9864" integrity="sha384-N2KRL44mFPCRpKlRbplSF5BtKLdLeU3FxWaOT0L1okS5qklnSJZO0dPg17vSgm+p" crossorigin="anonymous"></script>
+<script src="../every-colour-counts/sound.js?v=a0496f65eff8" integrity="sha384-e46gup2SIVPSxut9mkspol0AacQ/ta7cKgkPXy+gp9wq7HJ+kHdLB9ZWtZFNsQHJ" crossorigin="anonymous"></script>
+<script src="../every-colour-counts/main.js?v=0b762d3690d9" integrity="sha384-8e9R3jg64/0e4cTIqX9z7CkJcnUHwefyyyQxrLw/dNDWYEmKSPWWkArPTmzIzi0w" crossorigin="anonymous"></script>
+</body>
+</html>

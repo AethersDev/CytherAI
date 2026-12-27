@@ -21,6 +21,9 @@ python3 tools/test-api.py
 echo "[verify] boundary engine"
 "$JSC" js/manifest.js js/instrument.js tools/test-boundary.js
 
+echo "[verify] Every colour counts: its figures over all 16,777,216 colours, its ring against the mark, its two languages"
+"$JSC" tools/test-colours.js
+
 echo "[verify] manifest projection"
 python3 tools/test-projection.py
 

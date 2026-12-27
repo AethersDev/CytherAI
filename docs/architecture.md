@@ -57,6 +57,7 @@ run them under jsc, the manifest first. Their public surface is an inventory
 | `js/film.js` | — | `index.html`, `ar/index.html` | The scene (source by language and window, its first frame until it plays, `still()`, `GUARD`, `STALL`, and stopped once out of view), `sw.js` registration and `take-over`; the films and the worker resolve against the site's root, so `ar/` shares them; DOM wiring behind `typeof document` |
 | `js/manifest.js` | `CytherManifest` | no page (jsc) | The public manifest: `project` (the `data-m` facts, for the projector), `MANIFEST`, `VALIDATION`, `CANON`, `ADMISSION_NONCE`, `CHECKSUM` for the verifiers and the derived assets (`tools/canon.py`) |
 | `js/instrument.js` | `CytherInstrument` | no page (jsc) | The boundary engine: `biEngine`, `audit` and `judge`, for the verifiers. Pure, DOM-free; `tools/test-boundary.js` pins the seed-02 stream |
+| `every-colour-counts/words.js`, `layout.js`, `gl.js`, `sound.js`, `main.js` | — (classic scripts sharing one page's global scope; `main.js` publishes nothing) | `every-colour-counts/index.html`, `ar/every-colour-counts.html` | Every colour counts (2026-12-26): its words in both languages; where its 6,435 flowers stand; the rule and the WebGL 2 renderer (`ringPath`, the mark's outline for any eight digits); its sound, silent until asked; the direction, which asks for a frame in one place (`kick`) and for none once the picture stands. `tools/test-colours.js` loads the first three under jsc |
 
 ## Directory and ownership map
 
@@ -79,6 +80,7 @@ run them under jsc, the manifest first. Their public surface is an inventory
 | `adii/` | ADII project page: the replay, its poster and fonts (shared with the homepage) | The reviewed set | Every URL its first publication served stays served but the team's CVs (withdrawn by the owner, 2026-10-30); a new file ships only once named in `REVIEWED_PUBLICATION` (`tools/test-site.py`) |
 | `awc-os/` | AWC-OS's evidence as a room (2026-10-21; the evaluation gateway it replaced is `backup/before-rooms/awc-os/`), its films and their posters | The reviewed set | As `adii/`; `awc-os/live/` redirects to an ephemeral tunnel, is gitignored, and never ships; no deployment is claimed (the Alinma plan, cancelled 2026-10-19) |
 | `cythercad/` | CytherCAD's evidence as a room (2026-10-21): its validation record, every figure a projection of `js/manifest.js` | The reviewed set | As `adii/`; the projector writes its figures and `tools/test-projection.py` holds it to print every validation identifier |
+| `every-colour-counts/` | Every colour counts (2026-12-26): a piece grown from the mark, every colour as a grain asked the mark's rule; its page, its stylesheet (over `css/room.css`) and five scripts; its Arabic page is `ar/every-colour-counts.html` | The reviewed set | As `adii/`; hashed (SRI), so a change requires `./generate-integrity.sh` and re-stamping; `tools/test-colours.js` and the page's law in `tools/test-site.py` run in `./verify.sh`; after any change run `tools/probe-colours.py`; `layout.js` is written by `tools/render-colours-layout.py` (numpy) |
 | `dist/` | Generated allowlisted release artifact | Generated | Rebuilt by `deploy.sh`, which replaces only what it built there (its record is `dist.sha256`, beside it); never hand-edit: an edited one is refused, to be renamed aside |
 
 ## Homepage boot and steady state
@@ -136,6 +138,7 @@ changes the still frame to the other composition.
 | `/` or `/index.html` | The film: `css/film.css` and `js/film.js`, both SRI'd; media from `film/` |
 | `/ar/` | The film in Arabic: the same stylesheet and script, the scene composed round the Arabic statement |
 | `/pages/still.html`, `/ar/still.html` | STILL whole, with its sound, under the browser's own controls, and the film as text (since 2026-12-06); `css/room.css`, no script |
+| `/every-colour-counts/`, `/ar/every-colour-counts.html` | Every colour counts (since 2026-12-26): `css/room.css` and its own stylesheet, five scripts, all SRI'd; a WebGL 2 picture that fills the window under the header; nothing fetched after load, nothing stored, no sound until asked, no frame once it stands; the footer at the end of *How it works* |
 | `/ar/contact.html` | The contact room in Arabic: `css/room.css` plus its one inline script, in Arabic |
 | `/contact.html` | The contact room: `css/room.css` plus one inline script that composes the draft, copies it and goes back |
 | `/adii/`, `/ar/adii.html` | ADII's evidence as a room, and its Arabic introduction: its recorded run, its paper and what it is; `css/room.css`, no script; their way back is `#adii-evidence` on the front door, the words that lead to them |
@@ -211,7 +214,7 @@ page/resource integration (everything a page or stylesheet fetches is a shipped 
 origin, every link that stays on the site lands on one, every film the front door names ships,
 and back), each page's least-privilege CSP, the retired register kept out of served files, the
 privacy policy naming exactly what the site stores, SRI/build/cache identity, deployment
-closure, the rooms law, the footers and the link previews, the derived-asset receipts (the film's included), and the VAIC-0
+closure, the rooms law, the footers and the link previews, Every colour counts' figures counted again over every colour with its ring held to the mark, the derived-asset receipts (the film's included), and the VAIC-0
 corpus (structure, retired-evidence resolution, every lineage, frozen obligation definitions,
 fail-closed controls, a regression recordable as a FAIL). The retired front doors: `backup/unhappened-v1/verify.sh`,
 `backup/drawing-set-v1/verify.sh`, `backup/instrument-v1/verify.sh`.
@@ -221,7 +224,7 @@ widths, each sentence in its window and the still state; reading ink over the fi
 local darkening at glyph support (CY-SEM-003; seeking a film needs a server that answers byte
 ranges); the settled state (no frame, media or timer once settled); reduced motion and a
 refused play; zero external requests; service-worker install/update/offline; Safari/WebKit
-muted inline autoplay and VoiceOver.
+muted inline autoplay and VoiceOver; and Every colour counts as it is drawn and used (`tools/probe-colours.py`).
 
 ## Change-impact recipes
 

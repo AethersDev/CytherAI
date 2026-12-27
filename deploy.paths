@@ -10,6 +10,7 @@ ar/terms.html
 ar/about.html
 ar/still.html
 ar/brief.html
+ar/every-colour-counts.html
 CNAME
 .nojekyll
 robots.txt
@@ -60,6 +61,13 @@ cythercad/index.html
 hidaa/index.html
 hidaa/media/hidaa-film.mp4
 hidaa/media/poster.jpg
+every-colour-counts/index.html
+every-colour-counts/style.css
+every-colour-counts/words.js
+every-colour-counts/layout.js
+every-colour-counts/gl.js
+every-colour-counts/sound.js
+every-colour-counts/main.js
 film/still.mp4
 film/still-open.jpg
 film/scene-en-desktop.mp4

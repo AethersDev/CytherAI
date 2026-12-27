@@ -4290,6 +4290,54 @@ pages, no finding. The changed passages were looked at in both languages at 1280
 
 The live origin: CY-ORIGIN-001 PASS (`#origin_closure_4181EFFB7267BFFF`), 76 of 76 served paths matching the artifact.
 
+## 5bk. Every colour counts joins the site — 2026-12-26
+
+Build `2171BC9FE6373031` (`#reading_ink_2171BC9FE6373031`, `#film_settle_2171BC9FE6373031`). It follows the live
+`4181EFFB7267BFFF`. Not committed and not published: the owner's.
+
+*Every colour counts* was a study outside the repository (`~/Desktop/cyther-studies/every-colour-counts`, another session's
+work, left there as it was). The owner pasted its report here on 2026-12-26; this session reviewed it (its figures true over
+every colour by an independent count, three defects, and what joining the site would need), and the owner answered: *fix all of
+them and i think it should be included to this repo rather than staying there*. It is served at `/every-colour-counts/` and
+`/ar/every-colour-counts.html`, listed in the sitemap, and linked from no page yet: where it is entered from is the owner's to say.
+
+What was wrong, and what was done:
+
+- **The ring was not the mark.** The piece began each of the eight places where the mark centres it, so its ring stood 22.5°
+  round. `ringPath` (`gl.js`) is `tools/render-mark.py`'s outline, and for 4 2 1 0 1 0 0 0 gives `icon.svg`'s path character
+  for character; the shader's ring and the digits round it are centred the same way.
+- **1,456 colours opened on a buried picture**, the mark's own among them: those that stand in one of the three hearts, where
+  every stem of a plant ends. The camera stood among the stems (mean light 59 of 255 for #804028). The stems fall away while
+  such a colour is met, and the camera stands back for its flower (100).
+- **Short windows.** At 480 by 320 *Count again* lay under the search and the piece's name printed over #804028; at 800 by 700
+  the hint ran under the search. Ten shapes of window, 320 by 568 to 1920 by 1080, now hold at every state, in both languages.
+- **Sound unasked.** The story's first press turned sound on, under a button that said *Unmute*. Nothing sounds until *Turn
+  sound on* or *Hear it* is pressed; turned off, the audio context stops.
+- **A frame at every refresh, for ever.** A frame is asked for in one place (`kick`), by whatever changes the picture, and by
+  nothing once it stands: no frame and no timer in three seconds at rest.
+- **Not of the site.** It draws with `css/room.css` and its own sheet: the identity's paper (the picture's ground too; the
+  study's was a neutral grey), the site's type (Host Grotesk dropped), the one header over the picture, square buttons in ink,
+  the skip link, a print sheet, link previews, and the footer at the end of *How it works*, since the page does not scroll.
+  Under the site's policy a style attribute written by a script is refused without a word: the piece's tiles and swatches are
+  built as elements. Its figures are worked out from the rule (`FIG`), none typed. `window.piece` and a leftover
+  `claude:search` tag are gone.
+- **No Arabic.** `words.js` holds both languages; the Arabic page reads right to left, the camera's room mirrored with the
+  words. Drafted here for the owner to refine.
+
+New tools: `tools/test-colours.js` (jsc, in `./verify.sh`, six seconds: every figure counted again over all 16,777,216 colours
+from the definition, the shader's shuffle and unrank, the ring against `icon.svg`, the two languages); `tools/probe-colours.py`
+(a browser: story, mark, met, windows, still, quiet, touch, lost); `tools/render-colours-layout.py` (the study's generator; needs
+numpy, so outside `./verify.sh`; it wrote `layout.js` again byte for byte).
+
+`./verify.sh` passes. On the build: reading ink, 8,176 samples over 36 profiles, worst 4.99:1; the settle, PASS; arrival, 468
+of 468; widths, 26 pages, no finding; `tools/probe-colours.py`, 159 of 159. With four of the fixes undone in a copy of the
+artifact (the ring's offset, the frame loop, the sound, the hearts' camera) that probe failed on each: mark, still, quiet, met.
+In the iOS 26.5 Simulator's WebKit (iPhone 16 Pro Max) both languages ran to the end: 38 to 51 frames a second while moving,
+none at rest, no graphics error, no sound before the button.
+
+Not observed: a real phone, desktop Safari, Firefox, a screen reader. `tools/probe-return.py` was not run: the worker's logic
+did not change, and the piece's pages are the network's, with no copy for when it fails, as ADII's are.
+
 ## 6. Launch gate
 
 All six must hold before the origin is public. Items 3, 4 and 6 are owner
